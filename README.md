@@ -1,108 +1,138 @@
-# 🏆 Polla Mundialista 2026 — FESANCHO
+# Polla Mundialista 2026 — FESANCHO
 
-Plataforma web de pronósticos del **Mundial FIFA 2026** para los afiliados del **Fondo de Empleados FESANCHO**.
-Los participantes registran sus pronósticos partido a partido, siguen su posición en la tabla general y compiten por los premios del fondo.
+Aplicación web para la gestión de una polla de pronósticos de la Copa Mundial de la FIFA 2026, desarrollada para el Fondo de Empleados FESANCHO. Permite a los afiliados registrar pronósticos de cada partido, acumular puntos según un sistema de puntuación definido y consultar su posición en una clasificación general, mientras un módulo de administración gestiona usuarios, resultados y fases del torneo.
 
-## ✨ Lo particular de FESANCHO
+## Características específicas de esta versión
 
-- **Acceso con correo institucional:** solo los correos institucionales autorizados en la tabla de trabajadores pueden registrarse.
-- **Registro con datos completos:** además del correo y la contraseña, el participante ingresa su **cédula de ciudadanía** y su **número de teléfono** (campos que solo aceptan números).
-- Indicador de **fortaleza de contraseña** y verificación de coincidencia al registrarse.
-- Identidad visual en negro y dorado con imagen propia del fondo.
+- **Acceso con correo institucional.** Solo pueden registrarse los correos institucionales presentes en la base de trabajadores habilitados.
+- **Registro con datos de identificación.** Además del correo y la contraseña, el formulario solicita cédula de ciudadanía y número de teléfono, con validación de entrada exclusivamente numérica.
+- **Validación de contraseña en el cliente**, con indicador de nivel de seguridad y verificación de coincidencia en tiempo real.
+- **Premiación en especie** para las tres primeras posiciones.
 
-## 🎁 Premios
+| Posición        | Premio                      |
+|-----------------|-----------------------------|
+| Primer lugar    | Televisor de 65 pulgadas    |
+| Segundo lugar   | Consola PlayStation 5       |
+| Tercer lugar    | Bono Sodexo por $300.000    |
 
-| Puesto | Premio |
-|---|---|
-| 🥇 Gran premio | Pantalla de 65" |
-| 🥈 Segundo lugar | PlayStation 5 |
-| 🥉 Tercer lugar | $300.000 en Sodexo |
+## Funcionalidades
 
-*Sujetos a cambios según las condiciones definidas por el fondo.*
+### Módulo de participantes
 
-## ⚽ Reglas de juego (resumen)
+- Registro con verificación del correo mediante código de un solo uso.
+- Recuperación de contraseña con código enviado por correo.
+- Pronóstico de marcadores en fase de grupos y en fase eliminatoria (dieciseisavos de final, octavos, cuartos, semifinales, tercer puesto y final).
+- Predicción del podio del torneo (campeón, subcampeón y tercer puesto).
+- Consulta de pronósticos propios, calendario de partidos, tablas de grupos y cuadro de eliminatorias.
+- Ranking y tabla general de posiciones actualizados con los resultados oficiales.
 
-| Pronóstico por partido | Puntos |
-|---|---|
-| Marcador exacto | **3** |
-| Ganador o empate correcto | **1** |
-| Pronóstico incorrecto / sin apuesta | 0 |
+### Módulo de administración
 
-| Podio del Mundial | Puntos |
-|---|---|
-| Campeón correcto | 30 |
-| Subcampeón correcto | 20 |
-| Tercer puesto correcto | 10 |
-| Bonus por acertar los 3 | +20 |
+- Panel con indicadores generales de participación.
+- Gestión de la base de trabajadores habilitados y de los usuarios registrados.
+- Registro de resultados de fase de grupos y de eliminatorias.
+- Creación, edición y eliminación de los cruces de cada fase eliminatoria.
+- Registro del podio oficial y reemplazo de equipos clasificados.
 
-- Las apuestas cierran **1 hora antes** de cada partido.
-- El podio se puede apostar hasta el **11 de junio de 2026, 6:00 a.m. (hora Colombia)**.
-- Cuenta el resultado de los 90 minutos (más adición); tiempos extra y penales no suman.
-- Desempate: más marcadores exactos → más aciertos de ganador/empate → criterio administrativo.
+## Sistema de puntuación
 
-## 🧩 Funcionalidades
+| Pronóstico por partido                     | Puntos |
+|--------------------------------------------|:------:|
+| Marcador exacto                            | 3      |
+| Ganador o empate acertado                  | 1      |
+| Pronóstico incorrecto o no registrado      | 0      |
 
-**Participantes**
-- Registro con verificación por código enviado al correo y recuperación de contraseña.
-- Pronósticos de fase de grupos y de eliminatorias (dieciseisavos → final, incluido tercer puesto).
-- Apuesta del podio (campeón, subcampeón, tercero).
-- "Mis apuestas", consulta de partidos, grupos y llaves, ranking y tabla general.
+| Predicción del podio                       | Puntos |
+|--------------------------------------------|:------:|
+| Campeón                                    | 30     |
+| Subcampeón                                 | 20     |
+| Tercer puesto                              | 10     |
+| Bonificación por acertar los tres puestos  | +20    |
 
-**Administrador**
-- Panel con estadísticas generales.
-- Gestión de trabajadores habilitados y de usuarios registrados.
-- Registro de resultados de grupos y eliminatorias, creación/edición de llaves.
-- Registro del podio real y reemplazo de equipos clasificados.
+Reglas de negocio principales:
 
-## 🛠️ Tecnologías
+- Los pronósticos se bloquean automáticamente una hora antes del inicio de cada partido.
+- La predicción del podio cierra el 11 de junio de 2026 a las 6:00 a. m. (hora de Colombia).
+- Se considera el resultado de los 90 minutos reglamentarios más el tiempo de adición; la prórroga y los penales no afectan la puntuación.
+- Criterios de desempate: mayor número de marcadores exactos, luego mayor número de aciertos de ganador o empate.
 
-- **Backend:** Python + Flask (Blueprint `routes`), `bcrypt` para contraseñas
-- **Base de datos:** MySQL (`mysql-connector-python`, pool de conexiones)
-- **Correo:** SMTP con SSL (`smtplib`)
-- **Frontend:** plantillas Jinja2, HTML, CSS y JavaScript (fetch / AJAX)
+## Seguridad
 
-## 📁 Estructura
+- Contraseñas almacenadas con hash `bcrypt`.
+- Verificación de correo y recuperación de cuenta mediante códigos de seis dígitos.
+- Bloqueo temporal de 15 minutos tras cinco intentos fallidos de inicio de sesión.
+- Sesiones con expiración por inactividad de 30 minutos.
+- Separación de roles entre participante y administrador.
+- Consultas SQL parametrizadas.
+- Credenciales y configuración sensible gestionadas mediante variables de entorno, excluidas del control de versiones.
+
+## Tecnologías
+
+| Capa            | Tecnología                                              |
+|-----------------|---------------------------------------------------------|
+| Backend         | Python 3, Flask (Blueprints)                            |
+| Base de datos   | MySQL, `mysql-connector-python` con pool de conexiones  |
+| Frontend        | Jinja2, HTML5, CSS3, JavaScript (Fetch API)             |
+| Correo          | SMTP sobre SSL (`smtplib`) con plantillas HTML          |
+| Seguridad       | `bcrypt`, `python-dotenv`                               |
+
+## Estructura del proyecto
 
 ```
-├── index.py           # Punto de entrada de la app Flask
-├── config.py          # Lee la configuración desde .env
-├── routes.py          # Rutas y API
-├── db.py              # Acceso a MySQL
-├── email_service.py   # Plantillas y envío de correos
-├── templates/         # Vistas HTML
-├── static/            # CSS, JS e imágenes
-├── requirements.txt
-└── .env.example       # Plantilla de variables de entorno
+.
+├── index.py            # Punto de entrada y configuración de la aplicación
+├── config.py           # Carga de variables de entorno
+├── routes.py           # Rutas web y endpoints de la API
+├── db.py               # Capa de acceso a datos (MySQL)
+├── email_service.py    # Envío de correos transaccionales
+├── templates/          # Vistas Jinja2
+├── static/             # Hojas de estilo, scripts e imágenes
+├── requirements.txt    # Dependencias
+└── .env.example        # Plantilla de configuración
 ```
 
-## 🚀 Instalación local
+## Instalación y ejecución
+
+Requisitos: Python 3.11 o superior y un servidor MySQL.
 
 ```bash
-# 1. Entorno virtual
-python -m venv venv
-venv\Scripts\activate          # Windows
-# source venv/bin/activate     # Linux / macOS
+# Clonar el repositorio
+git clone https://github.com/qbrino2/polla-mundialista-fesancho.git
+cd polla-mundialista-fesancho
 
-# 2. Dependencias
+# Crear y activar un entorno virtual
+python -m venv venv
+venv\Scripts\activate            # Windows
+source venv/bin/activate         # Linux / macOS
+
+# Instalar dependencias
 pip install -r requirements.txt
 
-# 3. Variables de entorno
-copy .env.example .env         # Windows  (cp en Linux/macOS)
-# completa SECRET_KEY, datos SMTP y datos de MySQL
+# Configurar variables de entorno
+cp .env.example .env             # En Windows: copy .env.example .env
 
-# 4. Ejecutar
+# Ejecutar la aplicación
 python index.py
 ```
 
 La aplicación queda disponible en `http://localhost:5000`.
 
-> La base de datos MySQL debe existir previamente con sus tablas (`trabajador`, `usuarios_registrados`, partidos, apuestas, etc.). El script de la base de datos no está incluido en este repositorio.
+### Variables de entorno
 
-## 🔒 Seguridad
+| Variable         | Descripción                                   |
+|------------------|-----------------------------------------------|
+| `SECRET_KEY`     | Clave secreta para la firma de sesiones Flask |
+| `SMTP_SERVER`    | Servidor SMTP para el envío de correos        |
+| `SMTP_PORT`      | Puerto SMTP (SSL)                             |
+| `EMAIL_FROM`     | Cuenta remitente                              |
+| `EMAIL_PASSWORD` | Contraseña o clave de aplicación del correo   |
+| `DB_HOST`        | Host de MySQL                                 |
+| `DB_USER`        | Usuario de MySQL                              |
+| `DB_PASSWORD`    | Contraseña de MySQL                           |
+| `DB_NAME`        | Nombre de la base de datos                    |
 
-- El archivo `.env` **no se sube** al repositorio (está en `.gitignore`).
-- Nunca publiques contraseñas de la base de datos ni del correo.
-- En producción desactiva `debug=True` en `index.py` y usa un servidor como `gunicorn`.
+> **Nota:** el esquema de la base de datos no se incluye en este repositorio. La aplicación requiere que las tablas existan previamente.
 
----
-Proyecto privado — uso exclusivo del Fondo de Empleados FESANCHO.
+### Despliegue en producción
+
+Se recomienda desactivar el modo `debug` en `index.py` y servir la aplicación con un servidor WSGI como `gunicorn` detrás de un proxy inverso.
