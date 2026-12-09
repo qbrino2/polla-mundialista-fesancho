@@ -58,13 +58,24 @@ Reglas de negocio principales:
 
 ## Seguridad
 
-- Contraseñas almacenadas con hash `bcrypt`.
+- Contraseñas almacenadas como hash con `werkzeug.security`.
 - Verificación de correo y recuperación de cuenta mediante códigos de seis dígitos.
 - Bloqueo temporal de 15 minutos tras cinco intentos fallidos de inicio de sesión.
 - Sesiones con expiración por inactividad de 30 minutos.
 - Separación de roles entre participante y administrador.
 - Consultas SQL parametrizadas.
+- Reglas de cierre de apuestas aplicadas también en la base de datos mediante triggers, independientemente del cliente.
 - Credenciales y configuración sensible gestionadas mediante variables de entorno, excluidas del control de versiones.
+
+## Base de datos
+
+El archivo [`database/schema.sql`](database/schema.sql) crea la base de datos `polla_fesancho` con:
+
+- **Tablas:** `trabajador`, `usuarios_registrados`, `grupos`, `equipos`, `partidos`, `apuestas`, `podio_real` y `apuestas_podio`.
+- **Datos iniciales:** los 12 grupos, las 48 selecciones con su bandera y los 72 partidos de la fase de grupos.
+- **Procedimientos almacenados:** cálculo de puntos por partido, cálculo de puntos del podio y ranking general.
+- **Triggers:** recálculo automático de puntos al registrar un resultado o el podio oficial, y bloqueo de pronósticos una hora antes de cada partido y del podio después de la fecha límite.
+- **Vista** `vista_puntos_usuario` con el puntaje consolidado de cada participante.
 
 ## Tecnologías
 
@@ -74,7 +85,7 @@ Reglas de negocio principales:
 | Base de datos   | MySQL, `mysql-connector-python` con pool de conexiones  |
 | Frontend        | Jinja2, HTML5, CSS3, JavaScript (Fetch API)             |
 | Correo          | SMTP sobre SSL (`smtplib`) con plantillas HTML          |
-| Seguridad       | `bcrypt`, `python-dotenv`                               |
+| Seguridad       | `werkzeug.security`, `python-dotenv`                    |
 
 ## Estructura del proyecto
 
@@ -87,6 +98,8 @@ Reglas de negocio principales:
 ├── email_service.py    # Envío de correos transaccionales
 ├── templates/          # Vistas Jinja2
 ├── static/             # Hojas de estilo, scripts e imágenes
+├── database/
+│   └── schema.sql      # Esquema, datos iniciales, procedimientos y triggers
 ├── requirements.txt    # Dependencias
 └── .env.example        # Plantilla de configuración
 ```
@@ -108,7 +121,10 @@ source venv/bin/activate         # Linux / macOS
 # Instalar dependencias
 pip install -r requirements.txt
 
-# Configurar variables de entorno
+# Crear la base de datos
+mysql -u root -p < database/schema.sql
+
+# Configurar variables de entorno (DB_NAME=polla_fesancho)
 cp .env.example .env             # En Windows: copy .env.example .env
 
 # Ejecutar la aplicación
@@ -131,7 +147,7 @@ La aplicación queda disponible en `http://localhost:5000`.
 | `DB_PASSWORD`    | Contraseña de MySQL                           |
 | `DB_NAME`        | Nombre de la base de datos                    |
 
-> **Nota:** el esquema de la base de datos no se incluye en este repositorio. La aplicación requiere que las tablas existan previamente.
+Para crear un usuario administrador, siga las instrucciones de la sección *Datos de prueba* de `database/schema.sql`.
 
 ### Despliegue en producción
 
