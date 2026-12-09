@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tabla De Posiciones | Polla Mundialista 2026</title>
+
+    <!-- Iconos -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded">
+
+    <!-- CSS REGLAS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
+
+    <!-- CSS REGLAS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/tabla_general.css') }}">
+    
+       <!-- JS DEL BOTON DE LOGIN  -->
+    <script src="{{ url_for('static', filename='js/tabla_general.js') }}" defer></script>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/logo2.png') }}?v=2">
+
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar">
+        <span class="hamburger-btn material-symbols-rounded">menu</span>
+
+        <a href="{{ url_for('routes.inicio') }}" class="logo">
+            <img src="{{ url_for('static', filename='images/logo.png') }}" alt="FESANCHO">
+            <h2>FESANCHO</h2>
+        </a>
+
+        <ul class="links">
+            <li><a href="{{ url_for('routes.inicio') }}">Inicio</a></li>
+            <li><a href="{{ url_for('routes.reglas') }}">Reglas</a></li>
+            <li><a href="{{ url_for('routes.tabla_general') }}">Tabla de posiciones</a></li>
+            <li><a href="{{ url_for('routes.premios') }}">Premios</a></li>
+            <li><a href="{{ url_for('routes.contacto') }}">Contacto</a></li>
+        </ul>
+
+        <button class="login-btn">INGRESAR</button>
+    </nav>
+
+</header>
+
+<div class="blur-bg-overlay"></div>
+
+<main class="rules-page">
+    <!-- ================= BARRA SUPERIOR ================= -->
+
+
+<!-- ================= RANKING PUBLICO TOP 10 ================= -->
+
+<section class="public-ranking">
+
+<h2 class="public-ranking-title"><strong>Tabla de Posiciones Mundialista 2026</strong></h2>
+
+<p class="public-ranking-description">
+<strong>
+A continuación se presenta la clasificación general de participantes en la polla mundialista. 
+La tabla muestra el nombre del jugador y el total de puntos acumulados según el desempeño en los pronósticos registrados. 
+Los resultados se actualizan conforme se validan los marcadores oficiales de cada fase del torneo.
+</strong>
+</p>
+
+<div class="ranking-meta-bar">
+
+<div class="ranking-badge">
+Sistema oficial de clasificación
+</div>
+
+<div class="ranking-update-info">
+Última actualización: <span>25/02/2026, 11:54 a. m.</span>
+</div>
+
+</div>
+
+<div class="public-ranking-table premium-scroll">
+
+{% for r in ranking[:10] %}
+
+<div class="public-ranking-row
+{% if r.posicion == 1 %}top1{% elif r.posicion == 2 %}top2{% elif r.posicion == 3 %}top3{% endif %}">
+
+<div class="public-rank-left">
+<span class="public-rank-pos">#{{ r.posicion }}</span>
+<span class="public-rank-name">{{ r.nombre_completo }}</span>
+</div>
+
+<div class="public-rank-points">
+{{ r.total_puntos }} pts
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</section>
+
+   
+</main>
+
+<!-- ================= FORM POPUP ================= -->
+<div class="form-popup">
+
+    <button type="button" class="close-btn material-symbols-rounded">close</button>
+
+    <!-- ================= LOGIN ================= -->
+    <div class="form-box login">
+        <div class="form-details">
+            <h2>Bienvenido</h2>
+            <p>
+                Accede a la <strong>Polla Mundialista 2026</strong><br>
+                exclusiva para los empleados del fondo.
+            </p>
+        </div>
+
+        <!-- Contenido del formulario -->
+        <div class="form-content">
+            <h2>Iniciar Sesión</h2>
+
+            <!-- ================= FORM LOGIN ================= -->
+            <!-- IMPORTANTE:
+                 - No usa action ni method
+                 - Se envía por JS con fetch a /login -->
+            <form id="form-login">
+
+                <!-- Campo correo -->
+                <div class="input-field">
+                    <input type="email" name="correo" required>
+                    <label>Correo institucional</label>
+                </div>
+
+                <!-- Campo contraseña -->
+                <div class="input-field password-field">
+                    <input type="password" name="password" required>
+                    <label>Contraseña</label>
+
+                    <!-- Icono para mostrar/ocultar contraseña -->
+                    <span class="toggle-password material-symbols-rounded">
+                        visibility
+                    </span>
+                </div>
+
+                <!-- Botón enviar login -->
+                <button type="submit">Ingresar</button>
+            </form>
+
+            <!-- Link recuperar contraseña -->
+            <div class="bottom-link">
+                <li>
+                    <a href="{{ url_for('routes.recuperar') }}">
+                        ¿Olvidaste tu contraseña?
+                    </a>
+                </li>
+            </div>
+
+            <!-- Link para cambiar a registro -->
+            <div class="bottom-link">
+                ¿No estás registrado?
+                <a href="#" id="signup-link">Crear cuenta</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= SIGNUP / CÓDIGO ================= -->
+    <div class="form-box signup">
+
+        <div class="form-details">
+            <h2>Únete a la Polla</h2>
+            <p>
+                Acceso exclusivo para empleados<br>
+                del fondo.
+            </p>
+        </div>
+
+        <div class="form-content">
+            <h2>Registro</h2>
+
+            <!-- FORM CORREO -->
+            <form id="form-correo">
+                <div class="input-field">
+                    <input type="email" name="email" required>
+                    <label>Correo institucional</label>
+                </div>
+
+                <div class="policy-text">
+                    <input type="checkbox" id="policy" required>
+                    <label for="policy">
+                        Acepto los
+                        <a href="javascript:void(0);" id="openTerms">términos y condiciones</a>
+                    </label>
+                </div>
+
+                <button type="submit">Enviar código</button>
+            </form>
+
+            <!-- FORM CÓDIGO (OCULTO) -->
+            <form id="form-codigo" style="display:none;">
+                <div class="input-field">
+                    <input type="text" name="codigo" maxlength="6" required>
+                    <label>Código de verificación</label>
+                </div>
+
+                <button type="submit">Verificar código</button>
+            </form>
+
+            <p id="msg" style="margin-top:10px;"></p>
+
+            <div class="bottom-link">
+                ¿Ya tienes cuenta?
+                <a href="#" id="login-link">Iniciar sesión</a>
+            </div>
+        </div>
+    </div>
+
+</div>
+<footer>
+    <p>© 2026 Fondo de Empleados FESANCHO - Plataforma Mundialista</p>
+</footer>
+<!-- ================= MODAL TÉRMINOS Y CONDICIONES ================= -->
+<div id="termsModal" class="terms-modal">
+    <div class="terms-content">
+        <span class="close-terms material-symbols-rounded">close</span>
+
+        <h2>Términos y Condiciones</h2>
+
+        <div class="terms-scroll">
+
+           <p>
+Al registrarse y participar en la <strong>Polla Mundialista FESANCHO 2026</strong>, 
+el usuario acepta cumplir las siguientes condiciones:
+</p>
+
+<h3>1. Objeto de la actividad</h3>
+<p>
+La Polla Mundialista es una actividad recreativa organizada por el Fondo de Empleados,
+con el objetivo de fomentar la integración y participación durante la Copa Mundial 2026.
+No constituye una actividad de apuestas comerciales ni tiene fines lucrativos externos.
+</p>
+
+<h3>2. Participantes</h3>
+<p>
+La participación está limitada exclusivamente a empleados activos del Fondo de Empleados.
+El registro es personal e intransferible. Cada participante podrá tener una única cuenta.
+</p>
+
+<h3>3. Registro y veracidad de la información</h3>
+<p>
+El usuario se compromete a suministrar información veraz y actualizada.
+El uso indebido de datos falsos o la suplantación de identidad podrá generar la
+descalificación inmediata de la competencia.
+</p>
+
+<h3>4. Responsabilidad sobre la cuenta</h3>
+<p>
+Cada participante es responsable de la confidencialidad de sus credenciales
+de acceso. La organización no se hace responsable por accesos no autorizados
+derivados del uso inadecuado de la contraseña.
+</p>
+
+<h3>5. Mecánica y asignación de puntajes</h3>
+<p>
+Los puntajes serán asignados conforme al reglamento oficial publicado en la
+sección "Reglas" de la plataforma. Los resultados oficiales del torneo serán
+la única fuente válida para la asignación de puntos.
+</p>
+
+<h3>6. Cierre de pronósticos</h3>
+<p>
+Los pronósticos deberán realizarse antes del inicio de cada partido.
+Una vez iniciado el encuentro, no será posible modificar el resultado registrado.
+</p>
+
+<h3>7. Premios</h3>
+<p>
+Los premios y reconocimientos serán otorgados según las condiciones
+establecidas en la sección "Premios". La organización podrá realizar
+verificaciones antes de entregar cualquier incentivo.
+</p>
+
+<h3>8. Conducta y juego limpio</h3>
+<p>
+Se espera que todos los participantes actúen con respeto y transparencia.
+Cualquier intento de manipulación del sistema, vulneración de la plataforma
+o conducta indebida podrá implicar la exclusión inmediata.
+</p>
+
+<h3>9. Tratamiento de datos personales</h3>
+<p>
+La información suministrada será utilizada exclusivamente para la gestión
+administrativa de la competencia, control de participantes y asignación
+de resultados. No será compartida con terceros externos al Fondo.
+</p>
+
+<h3>10. Modificaciones</h3>
+<p>
+La organización podrá realizar ajustes a estos términos o al reglamento
+cuando sea necesario para garantizar transparencia, equidad y correcto
+funcionamiento de la actividad.
+</p>
+
+<h3>11. Soporte y contacto</h3>
+<p>
+Si el participante presenta dificultades técnicas, dudas sobre puntajes
+o requiere asistencia, deberá dirigirse al apartado "Soporte" o "Contacto"
+dentro de la plataforma y comunicarse con alguno de los responsables allí
+indicados.
+</p>
+
+<p>
+La participación en la Polla Mundialista implica la aceptación total de
+los presentes Términos y Condiciones.
+</p>
+        </div>
+
+        <button id="acceptTermsBtn">Entendido</button>
+    </div>
+</div>
+</body>
+</html>
+

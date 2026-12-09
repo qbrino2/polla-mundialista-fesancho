@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Partidos Grupo {{ letra }}</title>
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/partidos_grupo.css') }}">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/logo2.png') }}?v=2">
+</head>
+
+<body>
+
+<!-- TOAST -->
+<div id="toast-overlay" class="toast-overlay hidden"></div>
+
+<div id="toast" class="toast hidden">
+    <span id="toast-close" class="toast-close material-symbols-rounded">close</span>
+    <span id="toast-text"></span>
+</div>
+
+<header>
+    <nav class="navbar">
+        <a href="{{ url_for('routes.inicio') }}" class="logo">
+            <img src="{{ url_for('static', filename='images/logo.png') }}" alt="FESANCHO">
+            <div class="logo-text">
+                <h2>FESANCHO</h2>
+                <p>Polla Mundialista 2026</p>
+            </div>
+        </a>
+
+        <ul class="nav-links">
+            <li><a href="{{ url_for('routes.home') }}">Inicio</a></li>
+            <li><a href="{{ url_for('routes.grupos') }}">Todos los Grupos</a></li>
+            <li><a href="{{ url_for('routes.mis_apuestas_menu') }}">Mis Apuestas</a></li>
+            <li><a href="#" class="active">Grupo {{ letra }}</a></li>
+        </ul>
+
+        <button class="btn-logout" id="logoutBtn">
+            Cerrar sesión
+        </button>
+    </nav>
+</header>
+
+<main class="main-container">
+
+    <!-- TOP HEADER -->
+    <section class="top-info">
+        <div class="profile-box">
+            <div class="avatar">
+                <span class="material-symbols-rounded">person</span>
+            </div>
+
+            <div class="profile-data">
+                <h2>Bienvenido, <span class="user-name">{{ nombre }}</span></h2>
+                <p class="user-mail">{{ correo }}</p>
+                <p>Recuerda: solo puedes registrar tu predicción hasta <b>1 hora antes</b> del partido.</p>
+            </div>
+
+            <div class="points-box">
+                <h3>{{ puntos }}</h3>
+                <p>Puntos acumulados</p>
+            </div>
+        </div>
+
+        <button class="save-btn" id="saveBtn">
+            <span class="material-symbols-rounded">save</span>
+            Guardar predicciones
+        </button>
+    </section>
+
+    <!-- TITULO -->
+    <section class="group-title">
+        <h1>Grupo {{ letra }}</h1>
+        <p>Registra tu marcador estimado para cada partido.</p>
+    </section>
+
+    <!-- FILTROS -->
+    <section class="filters-section">
+        <button class="filter-toggle" id="filterToggle">
+            <span class="material-symbols-rounded">filter_list</span>
+            Filtros
+        </button>
+
+        <div class="filter-panel hidden" id="filterPanel">
+            <div class="filter-group">
+                <label>Estado del partido:</label>
+                <select id="filterEstado">
+                    <option value="todos">Todos</option>
+                    <option value="habilitado">Se puede registrar</option>
+                    <option value="registrado">Ya registrado</option>
+                    <option value="cerrado">Cerrado</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label>Fecha:</label>
+                <input type="date" id="filterFecha">
+            </div>
+
+            <button class="filter-clear" id="clearFilters">
+                Limpiar filtros
+            </button>
+        </div>
+    </section>
+
+    <!-- ALERTA -->
+    <section class="alert-box">
+        <span class="material-symbols-rounded">info</span>
+        <p>Las predicciones se bloquearán automáticamente <b>1 hora antes</b> del inicio del partido.</p>
+    </section>
+
+    <!-- PARTIDOS -->
+    <section class="matches-grid" id="matchesGrid">
+        <script type="application/json" id="partidos-data">
+            {{ partidos | tojson }}
+        </script>
+    </section>
+
+</main>
+
+<!-- MODAL LOGOUT -->
+<div class="logout-modal" id="logoutModal">
+    <div class="logout-box">
+        <h3>¿Seguro que quieres salir?</h3>
+        <p>Si sales ahora, se cerrará tu sesión.</p>
+
+        <div class="logout-actions">
+            <button class="btn-cancel" id="cancelLogout">Continuar</button>
+            <button class="btn-confirm" id="confirmLogout">Salir</button>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>© 2026 Fondo de Empleados FESANCHO - Plataforma Mundialista</p>
+</footer>
+
+<script src="{{ url_for('static', filename='js/partidos_grupo.js') }}" defer></script>
+
+</body>
+</html>

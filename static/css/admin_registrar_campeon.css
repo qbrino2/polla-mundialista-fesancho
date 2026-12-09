@@ -1,0 +1,845 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap");
+
+/* ==============================
+   RESET
+============================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    background: radial-gradient(circle at top, #121212, #070707);
+    color: #fff;
+    min-height: 100vh;
+    display: flex;
+}
+
+/* ==============================
+   SIDEBAR (INTACTA)
+============================== */
+.sidebar {
+    width: 280px;
+    height: 100vh;
+    background: rgba(15, 15, 15, 0.95);
+    border-right: 1px solid rgba(255, 215, 0, 0.15);
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    left: 0;
+    top: 0;
+    transition: 0.35s ease;
+    z-index: 999;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.sidebar.collapsed {
+    width: 90px;
+}
+
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 22px;
+}
+
+.sidebar-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: #fff;
+}
+
+.sidebar-logo span {
+    font-size: 42px;
+    color: #FFD700;
+}
+
+.sidebar-logo h2 {
+    font-size: 1.3rem;
+    font-weight: 900;
+    color: #FFD700;
+}
+
+.sidebar-logo p {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.6);
+    margin-top: -5px;
+}
+
+.sidebar-toggle {
+    border: none;
+    background: rgba(255, 215, 0, 0.12);
+    padding: 10px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.sidebar-toggle span {
+    font-size: 26px;
+    color: #FFD700;
+}
+
+.sidebar-toggle:hover {
+    background: rgba(255, 215, 0, 0.25);
+    transform: scale(1.05);
+}
+
+/* MENU LINKS */
+.sidebar-menu {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
+    overflow-y: auto;
+    padding-right: 6px;
+}
+
+.sidebar-menu a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 14px;
+    border-radius: 14px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.75);
+    transition: 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+
+.sidebar-menu a span {
+    font-size: 26px;
+    color: #FFD700;
+}
+
+.sidebar-menu a:hover {
+    background: rgba(255, 215, 0, 0.10);
+    color: #FFD700;
+    transform: translateX(6px);
+}
+
+.sidebar-menu a.active {
+    background: rgba(255, 215, 0, 0.18);
+    color: #FFD700;
+    border: 1px solid rgba(255, 215, 0, 0.22);
+}
+
+.sidebar-menu a::before {
+    content: "";
+    position: absolute;
+    left: -100%;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,215,0,0.25), transparent);
+    transition: 0.5s;
+}
+
+.sidebar-menu a:hover::before {
+    left: 100%;
+}
+
+/* SIDEBAR FOOTER */
+.sidebar-footer {
+    padding-top: 18px;
+    border-top: 1px solid rgba(255, 215, 0, 0.12);
+}
+
+.logout-btn {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 14px;
+    border: none;
+    cursor: pointer;
+    font-weight: 900;
+    font-size: 0.95rem;
+    background: linear-gradient(135deg, #FFD700, #ffb700);
+    color: #111;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: 0.3s;
+}
+
+.logout-btn span {
+    font-size: 24px;
+}
+
+.logout-btn:hover {
+    transform: translateY(-3px);
+    background: linear-gradient(135deg, #fff2a8, #FFD700);
+}
+
+/* SCROLLBAR SIDEBAR */
+.sidebar::-webkit-scrollbar {
+    width: 8px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 12px;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+    background: rgba(255, 215, 0, 0.35);
+    border-radius: 12px;
+}
+
+.sidebar::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 215, 0, 0.55);
+}
+
+.sidebar-menu::-webkit-scrollbar {
+    width: 7px;
+}
+
+.sidebar-menu::-webkit-scrollbar-thumb {
+    background: rgba(255, 215, 0, 0.25);
+    border-radius: 12px;
+}
+
+.sidebar-menu::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 215, 0, 0.55);
+}
+
+/* ==============================
+   MAIN CONTENT
+============================== */
+.main-content {
+    flex: 1;
+    margin-left: 280px;
+    padding: 25px 25px 50px;
+    transition: 0.35s ease;
+    animation: fadeUp 0.9s ease;
+}
+
+.sidebar.hidden ~ .main-content {
+    margin-left: 90px;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==============================
+   TOPBAR
+============================== */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 25px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid rgba(255, 215, 0, 0.12);
+}
+
+.topbar-left h1 {
+    font-size: 1.7rem;
+    font-weight: 900;
+    color: #FFD700;
+}
+
+.topbar-left p {
+    margin-top: 4px;
+    font-size: 0.92rem;
+    color: rgba(255, 255, 255, 0.65);
+}
+
+.admin-profile {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 16px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 215, 0, 0.12);
+}
+
+.admin-avatar {
+    width: 55px;
+    height: 55px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #FFD700, #ffb700);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #111;
+}
+
+.admin-avatar span {
+    font-size: 34px;
+}
+
+.admin-info h3 {
+    font-size: 1.05rem;
+    font-weight: 900;
+}
+
+.admin-info p {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.65);
+    margin-top: -2px;
+}
+
+/* ==============================
+   INFO CARD
+============================== */
+.info-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 215, 0, 0.12);
+    border-radius: 16px;
+    padding: 18px;
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+}
+
+.info-card span {
+    font-size: 34px;
+    color: #FFD700;
+}
+
+.info-card p {
+    font-size: 0.92rem;
+    color: rgba(255, 255, 255, 0.75);
+    line-height: 1.4;
+}
+
+/* ==============================
+   FOOTER
+============================== */
+.admin-footer {
+    margin-top: 40px;
+    text-align: center;
+    padding-top: 16px;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.55);
+    border-top: 1px solid rgba(255, 215, 0, 0.10);
+}
+
+/* ==============================
+   LOGOUT MODAL
+============================== */
+.logout-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.25s ease;
+}
+
+.logout-modal.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.logout-box {
+    background: #111;
+    border: 2px solid #f5c400;
+    padding: 18px 20px;
+    width: 320px;
+    border-radius: 14px;
+    text-align: center;
+    box-shadow: 0px 0px 25px rgba(245, 196, 0, 0.25);
+    transform: scale(0.9);
+    transition: 0.25s ease;
+}
+
+.logout-modal.active .logout-box {
+    transform: scale(1);
+}
+
+.logout-box h3 {
+    font-size: 16px;
+    color: #fff;
+    margin-bottom: 8px;
+}
+
+.logout-box p {
+    font-size: 13px;
+    color: #ccc;
+    margin-bottom: 15px;
+}
+
+.logout-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.logout-actions button {
+    border: none;
+    padding: 9px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: 0.2s ease;
+}
+
+.btn-cancel {
+    background: #222;
+    color: #fff;
+    border: 1px solid #444;
+}
+
+.btn-cancel:hover {
+    background: #333;
+}
+
+.btn-confirm {
+    background: #f5c400;
+    color: #111;
+}
+
+.btn-confirm:hover {
+    background: #ffd500;
+}
+
+/* ==============================
+   FLOATING BUTTON (FAB)
+============================== */
+.sidebar-fab {
+    position: fixed;
+    bottom: 25px;
+    left: 25px;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    background: linear-gradient(135deg, #FFD700, #ffb700);
+    color: #111;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.6);
+    z-index: 99999;
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(0.8);
+    transition: 0.3s ease;
+}
+
+.sidebar-fab span {
+    font-size: 30px;
+    font-weight: 900;
+}
+
+.sidebar.hidden ~ .sidebar-fab {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+}
+
+.sidebar-fab:hover {
+    transform: scale(1.08);
+    box-shadow: 0px 0px 35px rgba(255, 215, 0, 0.45);
+}
+
+.sidebar-fab:active {
+    transform: scale(0.92);
+}
+
+/* ==============================
+   PODIO PREMIUM - VERSIÓN REFINADA
+============================== */
+.podio-container {
+    background: rgba(20, 20, 20, 0.6);
+    backdrop-filter: blur(18px);
+    padding: 25px 30px;
+    border-radius: 32px;
+    border: 1px solid rgba(255, 215, 0, 0.12);
+    box-shadow: 0 0 60px rgba(0,0,0,0.7), inset 0 0 30px rgba(255,215,0,0.04);
+    animation: fadeInUp 0.8s ease;
+}
+
+.podio-title {
+    text-align: center;
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: #FFD700;
+    margin-bottom: 30px;
+    letter-spacing: 1px;
+}
+
+.podio-grid {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    align-items: flex-end;
+}
+
+.podio-card {
+    width: 240px;
+    padding: 22px 18px;
+    border-radius: 26px;
+    text-align: center;
+    background: linear-gradient(145deg, rgba(255,255,255,0.05), rgba(0,0,0,0.35));
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,215,0,0.12);
+    transition: all 0.35s ease;
+    animation: podiumEntry 0.8s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.podio-card:hover {
+    transform: translateY(-14px) scale(1.03);
+    box-shadow: 0 18px 45px rgba(255,215,0,0.18);
+}
+
+.gold {
+    height: 340px;
+    border-top: 3px solid #FFD700;
+}
+
+.silver {
+    height: 310px;
+    border-top: 3px solid silver;
+}
+
+.bronze {
+    height: 280px;
+    border-top: 3px solid #cd7f32;
+}
+
+.podio-card h3 {
+    font-size: 1.1rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.podio-flag {
+    width: 130px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 16px;
+    margin: 12px auto;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+    transition: 0.35s ease;
+    border: 2px solid rgba(255,215,0,0.15);
+}
+
+.podio-card:hover .podio-flag {
+    transform: scale(1.05);
+    border-color: rgba(255,215,0,0.4);
+}
+
+.podio-card p {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.85);
+    margin: 8px 0 6px;
+}
+
+.podio-card select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 14px;
+    background: rgba(0,0,0,0.6);
+    border: 1px solid rgba(255,215,0,0.25);
+    color: white;
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: 0.3s ease;
+    margin-top: 6px;
+}
+
+.podio-card select:hover {
+    border-color: #FFD700;
+    background: rgba(0,0,0,0.8);
+}
+
+.podio-card select:focus {
+    outline: none;
+    box-shadow: 0 0 12px rgba(255,215,0,0.35);
+}
+
+.btn-save-podio {
+    margin: 40px auto 10px;
+    padding: 16px 36px;
+    font-weight: 900;
+    font-size: 1rem;
+    background: linear-gradient(135deg, #FFD700, #ffb700);
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.35s ease;
+    box-shadow: 0 0 30px rgba(255,215,0,0.35);
+    display: block;
+    min-width: 220px;
+}
+
+.btn-save-podio:hover {
+    transform: scale(1.06);
+    box-shadow: 0 0 50px rgba(255,215,0,0.7);
+}
+
+/* ==============================
+   CONFETTI
+============================== */
+#confetti-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 999999;
+    overflow: hidden;
+}
+
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    opacity: 0.95;
+    animation: confettiFall 1.8s ease-out forwards;
+}
+
+/* ==============================
+   TOAST
+============================== */
+.toast-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(6px);
+    z-index: 99998;
+    opacity: 0;
+    transition: 0.3s ease;
+}
+
+.toast-overlay.show {
+    opacity: 1;
+}
+
+.toast {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.92);
+    min-width: 320px;
+    max-width: 450px;
+    padding: 18px 22px;
+    border-radius: 22px;
+    font-size: 15px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    backdrop-filter: blur(14px);
+    box-shadow: 0px 18px 45px rgba(0, 0, 0, 0.8);
+    z-index: 99999;
+    overflow: hidden;
+    opacity: 0;
+    transition: 0.35s ease;
+}
+
+.toast::before {
+    font-family: "Material Symbols Rounded";
+    font-size: 26px;
+    font-weight: 900;
+}
+
+.toast::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 4px;
+    width: 100%;
+    transform: scaleX(1);
+    transform-origin: left;
+    animation: barraToast 3s linear forwards;
+    opacity: 0.9;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.toast.exito {
+    background: rgba(0, 255, 140, 0.14);
+    border: 1px solid rgba(0, 255, 140, 0.45);
+    color: #00ff9d;
+}
+
+.toast.exito::before {
+    content: "check_circle";
+    color: #00ff9d;
+}
+
+.toast.exito::after {
+    background: linear-gradient(90deg, rgba(0,255,140,0.95), rgba(0,255,140,0.2));
+}
+
+.toast.error {
+    background: rgba(255, 70, 70, 0.14);
+    border: 1px solid rgba(255, 70, 70, 0.45);
+    color: #ff4d4d;
+}
+
+.toast.error::before {
+    content: "error";
+    color: #ff4d4d;
+}
+
+.toast.error::after {
+    background: linear-gradient(90deg, rgba(255,70,70,0.95), rgba(255,70,70,0.2));
+}
+
+.toast-close {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    font-size: 22px;
+    cursor: pointer;
+    opacity: 0.75;
+    transition: 0.25s;
+}
+
+.toast-close:hover {
+    opacity: 1;
+    transform: scale(1.15);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ==============================
+   SCROLLBAR GLOBAL
+============================== */
+body::-webkit-scrollbar {
+    width: 10px;
+}
+
+body::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+}
+
+body::-webkit-scrollbar-thumb {
+    background: rgba(255, 215, 0, 0.45);
+    border-radius: 12px;
+}
+
+body::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 215, 0, 0.75);
+}
+
+/* ==============================
+   ANIMACIONES
+============================== */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0px);
+    }
+}
+
+@keyframes podiumEntry {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes barraToast {
+    from { transform: scaleX(1); }
+    to { transform: scaleX(0); }
+}
+
+@keyframes confettiFall {
+    0% {
+        transform: translateY(-20px) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(700px) rotate(500deg);
+        opacity: 0;
+    }
+}
+
+/* ==============================
+   RESPONSIVE
+============================== */
+@media (max-width: 900px) {
+    .sidebar {
+        transform: translateX(-100%);
+        position: fixed;
+    }
+
+    .sidebar.show {
+        transform: translateX(0);
+    }
+
+    .main-content {
+        margin-left: 0;
+    }
+    
+    .sidebar.hidden ~ .main-content {
+        margin-left: 0;
+    }
+}
+
+/* ==============================
+   ALERT BOX
+============================== */
+.alert-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    margin-bottom: 22px;
+    background: rgba(255, 215, 0, 0.08);
+    border: 1px solid rgba(255, 215, 0, 0.18);
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.alert-box span {
+    color: #FFD700;
+    font-size: 26px;
+}
+
+.alert-box b {
+    color: #FFD700;
+}

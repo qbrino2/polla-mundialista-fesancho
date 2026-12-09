@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel | Polla Mundialista 2026</title>
+
+    <!-- GOOGLE FONT -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- ICONS -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded">
+
+    <!-- CHART JS -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin_home.css') }}">
+
+    <!-- JS -->
+    <script src="{{ url_for('static', filename='js/admin_home.js') }}" defer></script>
+
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/logo2.png') }}?v=2">
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+
+    <div class="sidebar-header">
+        <a href="#" class="sidebar-logo">
+            <span class="material-symbols-rounded">sports_soccer</span>
+            <div>
+                <h2>Admin</h2>
+                <p>Mundial 2026</p>
+            </div>
+        </a>
+
+        <button class="sidebar-toggle" id="sidebarToggle">
+            <span class="material-symbols-rounded">menu</span>
+        </button>
+    </div>
+
+    <ul class="sidebar-menu">
+
+        <li>
+            <a href="/admin/dashboard" class="{{ 'active' if request.path == '/admin/dashboard' else '' }}">
+                <span class="material-symbols-rounded">space_dashboard</span>
+                Panel Principal
+            </a>
+        </li>
+
+        <li>
+            <a href="/admin/usuarios" class="{{ 'active' if request.path == '/admin/usuarios' else '' }}">
+                <span class="material-symbols-rounded">group</span>
+                Usuarios
+            </a>
+        </li>
+
+        <li>
+            <a href="/admin/trabajador" class="{{ 'active' if request.path == '/admin/trabajador' else '' }}">
+                <span class="material-symbols-rounded">group</span>
+                Trabajador
+            </a>
+        </li>
+
+          <li>
+                <a href="/admin/partidos" >
+                    <span class="material-symbols-rounded">sports_soccer</span>
+                    Todos los Partidos
+                </a>
+            </li>
+
+
+       <li>
+            <a href="/admin/podio_real">
+                <span class="material-symbols-rounded">trophy</span>
+                Campeón
+            </a>
+        </li>
+
+
+        <li>
+            <a href="/admin/configuracion" class="{{ 'active' if request.path == '/admin/configuracion' else '' }}">
+                <span class="material-symbols-rounded">settings</span>
+                Configuración
+            </a>
+        </li>
+
+    </ul>
+
+    <div class="sidebar-footer">
+        <button class="logout-btn" id="logoutBtn">
+            <span class="material-symbols-rounded">logout</span>
+            Salir Del Modo Administrador
+        </button>
+    </div>
+
+</aside>
+
+    <!-- MAIN -->
+    <main class="main-content" id="mainContent">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <h1>Panel Administrativo</h1>
+                <p>Control total de la plataforma mundialista.</p>
+            </div>
+
+            <div class="topbar-right">
+                <div class="admin-profile">
+                    <div class="admin-avatar">
+                        <span class="material-symbols-rounded">admin_panel_settings</span>
+                    </div>
+
+                    <div class="admin-info">
+                        <h3 id="adminNombre">{{ admin_nombre }}</h3>
+                        <p id="adminCorreo">{{ admin_correo }}</p>
+                    </div>
+                </div>
+            </div>
+
+        </header>
+
+
+        <!-- ========================= STATS ========================= -->
+<section class="stats-grid">
+
+    <div class="stat-card">
+        <div class="stat-icon">
+            <span class="material-symbols-rounded">group</span>
+        </div>
+        <div class="stat-info">
+            <h3 id="statUsuarios">0</h3>
+            <p>Usuarios Registrados</p>
+        </div>
+    </div>
+
+
+    <div class="stat-card">
+        <div class="stat-icon">
+            <span class="material-symbols-rounded">sports_soccer</span>
+        </div>
+        <div class="stat-info">
+            <h3 id="statPartidos">0</h3>
+            <p>Partidos Cargados</p>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">
+            <span class="material-symbols-rounded">fact_check</span>
+        </div>
+        <div class="stat-info">
+            <h3 id="statApuestas">0</h3>
+            <p>Apuestas Totales</p>
+        </div>
+    </div>
+
+    <div class="stat-card gold-card">
+        <div class="stat-icon">
+            <span class="material-symbols-rounded">trophy</span>
+        </div>
+        <div class="stat-info">
+            <h3 id="statCampeon">N/A</h3>
+            <p>Campeón más elegido</p>
+        </div>
+    </div>
+
+        <div class="stat-card">
+        <div class="stat-icon">
+            <span class="material-symbols-rounded">badge</span>
+        </div>
+        <div class="stat-info">
+            <h3 id="statTrabajadores">0</h3>
+            <p>Trabajadores</p>
+        </div>
+    </div>
+
+
+    <div class="stat-card top1-card">
+        <div class="stat-icon">
+            <span class="material-symbols-rounded">emoji_events</span>
+        </div>
+        <div class="stat-info">
+            <h3 id="cedulaTop1">{{ top1 }}</h3>
+            <p>Cédula Top 1 🥇</p>
+        </div>
+    </div>
+
+    <div class="stat-card top2-card">
+        <div class="stat-icon">
+            <span class="material-symbols-rounded">military_tech</span>
+        </div>
+        <div class="stat-info">
+            <h3 id="cedulaTop2">{{ top2 }}</h3>
+            <p>Cédula Top 2 🥈</p>
+        </div>
+    </div>
+
+    <div class="stat-card top3-card">
+        <div class="stat-icon">
+            <span class="material-symbols-rounded">workspace_premium</span>
+        </div>
+        <div class="stat-info">
+            <h3 id="cedulaTop3">{{ top3 }}</h3>
+            <p>Cédula Top 3 🥉</p>
+        </div>
+    </div>
+
+</section>
+
+
+
+        <!-- GRAFICOS -->
+        <section class="charts-section">
+            <h2 class="section-title">Estadísticas en tiempo real</h2>
+
+            <div class="charts-grid">
+
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Top Campeones Apostados</h3>
+                        <p>Los equipos más seleccionados como campeón</p>
+                    </div>
+                    <canvas id="chartCampeones"></canvas>
+                </div>
+
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Apuestas por día</h3>
+                        <p>Cantidad de apuestas registradas diariamente</p>
+                    </div>
+                    <canvas id="chartApuestas"></canvas>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- QUICK ACTIONS -->
+        <section class="actions-section">
+            <h2 class="section-title">Acciones rápidas</h2>
+
+            <div class="actions-grid">
+
+                <a href="/admin/usuarios" class="action-card">
+                    <span class="material-symbols-rounded">group</span>
+                    <h3>Gestionar Usuarios</h3>
+                    <p>Ver, editar y administrar usuarios registrados.</p>
+                </a>
+
+                <a href="/admin/partidos" class="action-card champion">
+                    <span class="material-symbols-rounded">sports</span>
+                    <h3>Gestionar Partidos</h3>
+                    <p>Agregar, Modificar o Registrar partidos.</p>
+                    <div class="badge-new">TOP</div>
+                </a>
+
+                <a href="/admin/configuracion" class="action-card">
+                    <span class="material-symbols-rounded">settings</span>
+                    <h3>Configuracion</h3>
+                    <p>Editar la configuracion de los grupos.</p>
+                </a>
+
+                <a href="/admin/podio_real" class="action-card">
+                    <span class="material-symbols-rounded">trophy</span>
+                    <h3>Registrar Campeón</h3>
+                    <p>Registrar el tecer , segundo y primer puesto</p>
+                </a>
+
+                <!-- RESET APUESTAS -->
+                <button class="action-card reset-danger" id="btnLimpiarApuestas">
+                    <span class="material-symbols-rounded">delete</span>
+                    <h3>Limpiar Apuestas</h3>
+                    <p>Eliminar todas las apuestas registradas</p>
+                </button>
+
+                <!-- RESET PARTIDOS -->
+                <button class="action-card reset-warning" id="btnLimpiarPartidos">
+                    <span class="material-symbols-rounded">restart_alt</span>
+                    <h3>Limpiar Resultados</h3>
+                    <p>Reiniciar goles y estado de partidos</p>
+                </button>
+
+                <!-- RESET PODIO -->
+                <button class="action-card reset-warning" id="btnLimpiarPodio">
+                    <span class="material-symbols-rounded">delete_sweep</span>
+                    <h3>Limpiar Podio</h3>
+                    <p>Eliminar campeón, subcampeón y tercer puesto</p>
+                </button>
+
+            </div>
+        </section>
+
+
+        <!-- TABLE LAST ACTIVITY -->
+        <section class="table-section">
+            <h2 class="section-title">Últimos movimientos</h2>
+
+            <div class="table-card">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Usuario</th>
+                            <th>Acción</th>
+                            <th>Fecha</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="activityTable">
+                        <!-- JS LO LLENA -->
+                    </tbody>
+                </table>
+
+            </div>
+        </section>
+
+
+        <footer class="admin-footer">
+            <p>© 2026 Fondo de Empleados FESANCHO - Panel Administrativo</p>
+        </footer>
+
+    </main>
+
+
+    <!-- MODAL LOGOUT -->
+    <div class="logout-modal" id="logoutModal">
+        <div class="logout-box">
+            <h3>¿Seguro que quieres salir?</h3>
+            <p>Se cerrará la sesión del administrador.</p>
+
+            <div class="logout-actions">
+                <button class="btn-cancel" id="cancelLogout">Cancelar</button>
+                <button class="btn-confirm" id="confirmLogout">Salir</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- BOTÓN FLOTANTE PARA ABRIR SIDEBAR -->
+    <button class="sidebar-fab" id="sidebarFab">
+        <span class="material-symbols-rounded">menu</span>
+    </button>
+
+    <!-- MODAL CONFIRMACION PELIGRO -->
+<div class="danger-modal" id="dangerModal">
+    <div class="danger-box">
+        <h3 id="dangerTitle">Acción Crítica</h3>
+        <p id="dangerText">
+            Esta acción es irreversible.
+        </p>
+
+        <p class="danger-warning">
+            Escribe <strong>CONFIRMAR</strong> para continuar:
+        </p>
+
+        <input type="text" id="dangerInput" placeholder="Escribe CONFIRMAR">
+
+        <div class="danger-actions">
+            <button class="btn-cancel-danger" id="cancelDanger">Cancelar</button>
+            <button class="btn-confirm-danger" id="confirmDanger" disabled>Ejecutar</button>
+        </div>
+    </div>
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gran Final | Plataforma Oficial Polla Mundialista 2026 - FESANCHO</title>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/apostar_eliminatorias.css') }}">
+
+<link rel="icon" type="image/png" href="{{ url_for('static', filename='images/logo2.png') }}?v=2">
+
+<style>
+/* --- Banner Gran Final --- */
+.fase-banner-final {
+    position: relative;
+    background: linear-gradient(135deg, #0b0c02, #000000);
+    color: #FFD700;
+    text-align: center;
+    font-size: 2.2rem;
+    font-weight: 800;
+    padding: 25px 0;
+    margin-bottom: 30px;
+    border-radius: 14px;
+    box-shadow: 0 12px 25px rgba(0,0,0,0.6);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.fase-banner-final::before, .fase-banner-final::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 60px;
+    height: 100%;
+    background: linear-gradient(135deg, #FFD700, #FFAA00);
+    transform: skewX(-25deg);
+}
+
+.fase-banner-final::before { left: -30px; }
+.fase-banner-final::after { right: -30px; }
+
+/* --- Match Cards Gran Final --- */
+.match-card {
+    background: linear-gradient(145deg, rgba(255,215,0,0.05), rgba(255,170,0,0.02));
+    border-radius: 20px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 6px 25px rgba(0,0,0,0.45);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.match-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+}
+
+.match-body {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.match-body .team img {
+    width: 80px;
+    height: 55px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 2px solid #FFD700;
+}
+
+.score-box input {
+    width: 50px;
+    text-align: center;
+    font-weight: bold;
+    border-radius: 6px;
+    border: 1px solid #FFD700;
+    background: rgba(255,255,255,0.05);
+    color: #fff;
+}
+
+/* --- Confeti Container --- */
+#confetti-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+/* --- Info Cards --- */
+.info-card {
+    background: linear-gradient(135deg, rgba(255,215,0,0.05), rgba(255,170,0,0.02));
+    border-radius: 20px;
+    padding: 25px;
+    text-align: center;
+    border: 1px solid rgba(255,215,0,0.25);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.35);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.info-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+}
+
+.info-card h3 {
+    color: #FFD700;
+    margin: 10px 0 5px;
+}
+
+.info-card p {
+    color: rgba(255,255,255,0.8);
+    font-size: 0.95rem;
+}
+
+/* --- Resplandor dorado para ganador --- */
+.winner-glow {
+    box-shadow: 0 0 20px 5px gold, 0 0 40px 10px rgba(255, 215, 0, 0.6);
+    animation: glowPulse 1.5s infinite alternate;
+    border-color: gold !important;
+}
+
+@keyframes glowPulse {
+    0% { box-shadow: 0 0 15px 2px gold, 0 0 35px 7px rgba(255,215,0,0.4); }
+    100% { box-shadow: 0 0 30px 5px gold, 0 0 60px 12px rgba(255,215,0,0.6); }
+}
+</style>
+
+</head>
+<body data-fase="final">
+
+<!-- TOAST -->
+<div id="toast-overlay" class="toast-overlay hidden"></div>
+<div id="toast" class="toast hidden">
+    <span id="toast-close" class="toast-close material-symbols-rounded">close</span>
+    <span id="toast-text"></span>
+</div>
+
+<header>
+<nav class="navbar">
+    <a href="#" class="logo">
+        <img src="{{ url_for('static', filename='images/logo.png') }}" alt="FESANCHO">
+        <div class="logo-text">
+            <h2>FESANCHO</h2>
+            <p>Polla Mundialista 2026</p>
+        </div>
+    </a>
+
+    <ul class="nav-links">
+        <li><a href="{{ url_for('routes.home') }}">Inicio</a></li>
+        <li><a href="{{ url_for('routes.grupos') }}">Fase de Grupos</a></li>
+        <li><a href="{{ url_for('routes.fases') }}">Fases para Apostar</a></li>
+        <li><a href="#" class="active">Gran Final</a></li>
+    </ul>
+
+    <button class="btn-logout" id="logoutBtn">
+        <span class="material-symbols-rounded" style="font-size: 18px; margin-right: 5px;">logout</span>
+        Cerrar sesión
+    </button>
+</nav>
+</header>
+
+<main class="main-container">
+
+<!-- Banner Premium -->
+<div class="fase-banner-final">
+    FINAL MUNDIAL 2026 
+</div>
+
+<!-- Perfil -->
+<section class="top-info">
+<div class="profile-box">
+    <div class="avatar">
+        <span class="material-symbols-rounded">person</span>
+    </div>
+
+    <div class="profile-data">
+        <h2>Bienvenido(a), <span class="user-name">{{ nombre }}</span></h2>
+        <p class="user-mail">{{ correo }}</p>
+        <p>
+            <span class="material-symbols-rounded" style="font-size: 16px; vertical-align: middle;">info</span> 
+            Las apuestas podrán registrarse hasta <b>1 hora antes</b> del inicio oficial del partido.
+        </p>
+    </div>
+
+    <div class="points-box">
+        <h3>{{ puntos }}</h3>
+        <p>Puntaje acumulado</p>
+    </div>
+</div>
+
+<button class="save-btn" id="saveBtn">
+    <span class="material-symbols-rounded">save</span>
+    Registrar predicciones
+</button>
+</section>
+
+<!-- PARTIDO - Grid Gran Final -->
+<section class="matches-grid" id="matchesGrid">
+<script type="application/json" id="partidos-data">
+    {{ partidos | tojson }}
+</script>
+</section>
+
+<!-- Información adicional premium -->
+<div style="margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px;">
+<div class="info-card">
+    <span class="material-symbols-rounded" style="font-size: 32px; color: #FFD700;">schedule</span>
+    <h3>Formato de Competencia</h3>
+    <p>Encuentro único de 90 minutos reglamentarios. En caso de empate, tiempo extra y penales.</p>
+</div>
+
+<div class="info-card">
+    <span class="material-symbols-rounded" style="font-size: 32px; color: #FFD700;">emoji_events</span>
+    <h3>Campeón Oficial</h3>
+    <p>El equipo ganador se coronará como Campeón Mundial 2026.</p>
+</div>
+
+<div class="info-card">
+    <span class="material-symbols-rounded" style="font-size: 32px; color: #FFD700;">insights</span>
+    <h3>Sistema de Puntuación</h3>
+    <p>Acierte el marcador exacto y obtenga puntos estratégicos para la clasificación general.</p>
+</div>
+</div>
+
+<div id="confetti-container"></div>
+
+</main>
+
+<footer>
+<p>© 2026 Fondo de Empleados FESANCHO | Plataforma Oficial Polla Mundialista | Gran Final</p>
+</footer>
+
+<script src="{{ url_for('static', filename='js/apostar_eliminatorias.js') }}" defer></script>
+
+<script>
+// Confeti dorado premium
+document.addEventListener("DOMContentLoaded", () => {
+    const confettiContainer = document.getElementById("confetti-container");
+    confettiContainer.style.display = "block";
+
+    for(let i=0; i<150; i++){
+        const c = document.createElement("div");
+        c.style.position = "absolute";
+        c.style.width = `${Math.random()*8+4}px`;
+        c.style.height = `${Math.random()*12+6}px`;
+        c.style.background = `hsl(${Math.random()*50+40}, 100%, 60%)`;
+        c.style.top = `${Math.random()*100}%`;
+        c.style.left = `${Math.random()*100}%`;
+        c.style.opacity = Math.random();
+        c.style.transform = `rotate(${Math.random()*360}deg)`;
+        c.style.borderRadius = "50%";
+        c.style.animation = `confettiFall ${3+Math.random()*2}s linear infinite`;
+        confettiContainer.appendChild(c);
+    }
+
+    const style = document.createElement("style");
+    style.innerHTML = `
+        @keyframes confettiFall {
+            0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+    `;
+    document.head.appendChild(style);
+
+    // Resaltar ganador después de guardar
+    const saveBtn = document.getElementById("saveBtn");
+    saveBtn.addEventListener("click", () => {
+        const apuestas = [];
+        document.querySelectorAll(".match-card").forEach(card => {
+            if(card.dataset.bloqueado === "true") return;
+            const golesA = card.querySelector(".gol-a").value;
+            const golesB = card.querySelector(".gol-b").value;
+            if(golesA !== "" && golesB !== "") {
+                apuestas.push({partido_id: card.dataset.partidoId, goles_a: golesA, goles_b: golesB});
+            }
+        });
+
+        // Efecto resplandor dorado
+        apuestas.forEach(ap => {
+            const card = document.querySelector(`.match-card[data-partido-id="${ap.partido_id}"]`);
+            if(!card) return;
+            const golesA = parseInt(card.querySelector(".gol-a").value);
+            const golesB = parseInt(card.querySelector(".gol-b").value);
+            card.querySelectorAll('.team').forEach(teamEl => teamEl.classList.remove('winner-glow'));
+            if(golesA > golesB) card.querySelector('.team:first-child').classList.add('winner-glow');
+            else if(golesB > golesA) card.querySelector('.team:last-child').classList.add('winner-glow');
+        });
+    });
+});
+</script>
+
+</body>
+</html>

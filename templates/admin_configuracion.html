@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configuración | Polla Mundialista 2026</title>
+
+    <!-- GOOGLE FONT -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- ICONS -->
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded">
+
+    <!-- CSS PRINCIPAL ADMIN -->
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='css/admin_partidos.css') }}">
+
+    <!-- JS CONFIGURACIÓN -->
+    <script src="{{ url_for('static', filename='js/admin_configuracion.js') }}"
+        defer></script>
+
+        <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/logo2.png') }}?v=2">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-header">
+            <a href="#" class="sidebar-logo">
+                <span class="material-symbols-rounded">sports_soccer</span>
+                <div>
+                    <h2>Admin</h2>
+                    <p>Mundial 2026</p>
+                </div>
+            </a>
+
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <span class="material-symbols-rounded" id="toggleIcon">menu</span>
+            </button>
+        </div>
+
+        <ul class="sidebar-menu">
+
+            <li>
+                <a href="/admin/dashboard">
+                    <span class="material-symbols-rounded">space_dashboard</span>
+                    Panel Principal
+                </a>
+            </li>
+
+          <li>
+                <a href="/admin/partidos" >
+                    <span class="material-symbols-rounded">sports_soccer</span>
+                    Todos los Partidos
+                </a>
+            </li>
+
+            <li>
+                <a href="/admin/configuracion" class="active">
+                    <span class="material-symbols-rounded">settings</span>
+                    Configuración
+                </a>
+            </li>
+
+        </ul>
+
+        <div class="sidebar-footer">
+            <button class="logout-btn" id="logoutBtn">
+                <span class="material-symbols-rounded">logout</span>
+                Salir Del Modo Administrador
+            </button>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN -->
+    <main class="main-content" id="mainContent">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <h1>Configuración del Sistema</h1>
+                <p>Reemplazo global de equipos placeholder</p>
+            </div>
+        </header>
+
+
+        <!-- SECCIÓN REEMPLAZO -->
+        <section class="menu-section">
+
+            <h2 class="section-title">Reemplazar Equipos de Repesca</h2>
+
+            <div class="menu-grid">
+
+                <div class="menu-card">
+
+                    <div class="menu-icon">
+                        <span class="material-symbols-rounded">swap_horiz</span>
+                    </div>
+
+                    <h3>Cambiar Placeholder</h3>
+
+                    <div style="margin-top:15px">
+
+                        <label>Equipo Placeholder:</label>
+                        <select id="placeholderSelect"
+                            style="width:100%; padding:10px; margin-top:5px;">
+                            <option value="">Seleccione...</option>
+                        </select>
+
+                        <label style="margin-top:15px; display:block;">
+                            Nuevo Equipo:
+                        </label>
+                        <select id="nuevoEquipoSelect"
+                            style="width:100%; padding:10px; margin-top:5px;">
+                            <option value="">Seleccione...</option>
+                        </select>
+
+                        <button class="menu-btn"
+                            id="btnGuardar"
+                            style="margin-top:20px; width:100%;">
+                            <span class="material-symbols-rounded">
+                                save
+                            </span>
+                            Guardar Cambio
+                        </button>
+
+                        <div id="mensajeResultado"
+                            style="margin-top:15px; font-weight:600;">
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- PANEL INFORMATIVO -->
+        <section class="info-section">
+
+            <div class="info-card">
+                <span class="material-symbols-rounded">info</span>
+                <p>
+                    Los equipos listados abajo son los disponibles para
+                    reemplazar los placeholders de repesca.
+                </p>
+            </div>
+
+            <div class="menu-grid" style="margin-top:25px;">
+
+                <div class="menu-card">
+                    <h3>🌍 Repesca FIFA</h3>
+                    <ul id="listaFifa" style="margin-top:10px;"></ul>
+                </div>
+
+                <div class="menu-card gold-card">
+                    <h3>🏆 Repesca UEFA</h3>
+                    <ul id="listaUefa" style="margin-top:10px;"></ul>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <footer class="admin-footer">
+            <p>© 2026 Fondo de Empleados FESANCHO - Panel Administrativo</p>
+        </footer>
+
+    </main>
+
+
+    <!-- MODAL LOGOUT -->
+    <div class="logout-modal" id="logoutModal">
+        <div class="logout-box">
+            <h3>¿Seguro que quieres salir?</h3>
+
+            <div class="logout-actions">
+                <button class="btn-cancel" id="cancelLogout">
+                    Cancelar
+                </button>
+                <button class="btn-confirm" id="confirmLogout">
+                    Salir
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- BOTÓN FLOTANTE -->
+    <button class="sidebar-fab" id="sidebarFab">
+        <span class="material-symbols-rounded">menu</span>
+    </button>
+
+</body>
+</html>

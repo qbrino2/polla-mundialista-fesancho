@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin - Podio Mundial 2026</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded">
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin_registrar_campeon.css') }}">
+
+<link rel="icon" type="image/png" href="{{ url_for('static', filename='images/logo2.png') }}?v=2">
+</head>
+
+<body>
+
+<aside class="sidebar" id="sidebar">
+
+<div class="sidebar-header">
+<a href="#" class="sidebar-logo">
+<span class="material-symbols-rounded">sports_soccer</span>
+<div>
+<h2>Admin</h2>
+<p>Mundial 2026</p>
+</div>
+</a>
+
+<button class="sidebar-toggle" id="sidebarToggle">
+<span class="material-symbols-rounded">menu</span>
+</button>
+</div>
+
+<ul class="sidebar-menu">
+<li><a href="/admin/dashboard"><span class="material-symbols-rounded">space_dashboard</span>Panel Principal</a></li>
+<li><a href="/admin/usuarios"><span class="material-symbols-rounded">group</span>Usuarios</a></li>
+<li><a href="/admin/trabajador"><span class="material-symbols-rounded">group</span>Trabajador</a></li>
+<li><a href="/admin/partidos"><span class="material-symbols-rounded">sports_soccer</span>Todos los Partidos</a></li>
+        <li>
+            <a href="/admin/podio_real" class="{{ 'active' if request.path == '/admin/podio_real' else '' }}">
+                <span class="material-symbols-rounded">trophy</span>
+                Campeón
+            </a>
+        </li>
+<li><a href="/admin/configuracion"><span class="material-symbols-rounded">settings</span>Configuración</a></li>
+</ul>
+
+<div class="sidebar-footer">
+<button class="logout-btn" id="logoutBtn">
+<span class="material-symbols-rounded">logout</span>
+Salir del Modo Administrador
+</button>
+</div>
+
+</aside>
+
+<main class="main-content" id="mainContent">
+
+<header class="topbar">
+
+<div class="topbar-left">
+<h1>Gestión del Podio Mundial 2026</h1>
+<p>
+Gestiona el podio oficial del Mundial 2026 seleccionando los equipos que ocuparán los tres primeros lugares del torneo.
+La información se guardará de forma segura y actualizará el ranking automáticamente.
+</p>
+</div>
+
+<div class="topbar-right">
+<div class="admin-profile">
+<div class="admin-avatar">
+<span class="material-symbols-rounded">admin_panel_settings</span>
+</div>
+
+<div class="admin-info">
+<h3 id="adminNombre">{{ admin_nombre }}</h3>
+<p id="adminCorreo">{{ admin_correo }}</p>
+</div>
+</div>
+</div>
+
+</header>
+
+ <!-- ALERTA -->
+        <section class="alert-box">
+            <span class="material-symbols-rounded">info</span>
+            <p>
+                Los resultados guardados serán definitivos y afectarán la tabla de posiciones.
+                <b>Verifica antes de guardar.</b>
+            </p>
+        </section>
+
+<section class="podio-section">
+
+<div class="podio-container">
+
+<h2 class="podio-title">PODIO REAL MUNDIAL 2026</h2>
+
+
+<div class="podio-grid">
+
+<!-- CAMPEÓN -->
+<div class="podio-card gold">
+<h3>CAMPEÓN DEL TORNEO</h3>
+
+<img id="flagChampion" class="podio-flag"
+src="https://flagcdn.com/w320/co.png"
+alt="Bandera campeón">
+
+<p id="teamChampionName">Seleccione el equipo campeón</p>
+
+<select id="championSelect">
+<option value="">Seleccione Campeón</option>
+{% for e in equipos %}
+<option value="{{ e.nombre }}"
+data-flag="{{ e.bandera_url }}"
+{% if podio and podio.campeon == e.nombre %}selected{% endif %}>
+{{ e.nombre }}
+</option>
+{% endfor %}
+</select>
+
+</div>
+
+<!-- SUBCAMPEÓN -->
+<div class="podio-card silver">
+
+<h3>SUBCAMPEÓN</h3>
+
+<img id="flagSecond" class="podio-flag"
+src="https://flagcdn.com/w320/co.png"
+alt="Bandera subcampeón">
+
+<p id="teamSecondName">Seleccione el equipo subcampeón</p>
+
+<select id="runnerUpSelect">
+<option value="">Seleccione Subcampeón</option>
+{% for e in equipos %}
+<option value="{{ e.nombre }}"
+data-flag="{{ e.bandera_url }}"
+{% if podio and podio.subcampeon == e.nombre %}selected{% endif %}>
+{{ e.nombre }}
+</option>
+{% endfor %}
+</select>
+
+</div>
+
+<!-- TERCER PUESTO -->
+<div class="podio-card bronze">
+
+<h3>TERCER LUGAR</h3>
+
+<img id="flagThird" class="podio-flag"
+src="https://flagcdn.com/w320/co.png"
+alt="Bandera tercer lugar">
+
+<p id="teamThirdName">Seleccione el equipo del tercer lugar</p>
+
+<select id="thirdPlaceSelect">
+<option value="">Seleccione Tercer Lugar</option>
+{% for e in equipos %}
+<option value="{{ e.nombre }}"
+data-flag="{{ e.bandera_url }}"
+{% if podio and podio.tercer_puesto == e.nombre %}selected{% endif %}>
+{{ e.nombre }}
+</option>
+{% endfor %}
+</select>
+
+</div>
+
+</div>
+
+<div class="podio-btn-container">
+<button id="saveBtn" class="btn-save-podio">
+GUARDAR PODIO OFICIAL
+</button>
+</div>
+
+</div>
+</section>
+
+
+<section class="info-section">
+
+<div class="info-card">
+<span class="material-symbols-rounded">info</span>
+
+<div>
+<h4>Panel de Podio Oficial</h4>
+<p>
+Selecciona el campeón, subcampeón y tercer lugar del torneo mundial.
+Al guardar, el sistema actualizará estadísticas, rankings y apuestas asociadas de forma automática.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<footer class="admin-footer">
+<p>© 2026 Fondo de Empleados FESANCHO - Panel Administrativo</p>
+</footer>
+
+</main>
+
+<!-- LOGOUT MODAL -->
+<div class="logout-modal" id="logoutModal">
+
+<div class="logout-box">
+<h3>¿Seguro que quieres salir?</h3>
+<p>Se cerrará la sesión del administrador.</p>
+
+<div class="logout-actions">
+<button class="btn-cancel" id="cancelLogout">Cancelar</button>
+<button class="btn-confirm" id="confirmLogout">Salir</button>
+</div>
+
+</div>
+</div>
+
+<button class="sidebar-fab" id="sidebarFab">
+<span class="material-symbols-rounded">menu</span>
+</button>
+
+<div id="toast-overlay" class="toast-overlay hidden"></div>
+
+<div id="toast" class="toast hidden">
+<span id="toast-text"></span>
+<span id="toast-close" class="material-symbols-rounded toast-close">close</span>
+</div>
+
+<div id="confetti-container"></div>
+
+<script src="{{ url_for('static', filename='js/admin_registrar_campeon.js') }}" defer></script>
+
+</body>
+</html>

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Inicio | Polla Mundialista 2026</title>
+
+    <!-- GOOGLE FONTS -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- ICONOS -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded">
+
+    <!-- CSS PERSONALIZADO -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
+
+    <!-- JAVASCRIPT -->
+    <script src="{{ url_for('static', filename='js/home.js') }}" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/logo2.png') }}?v=2">
+</head>
+
+<body>
+
+    <!-- ==================== -->
+    <!-- BARRA DE NAVEGACIÓN -->
+    <!-- ==================== -->
+    <header>
+        <nav class="navbar">
+            <!-- Menú hamburguesa (móvil) -->
+            <span class="hamburger-btn material-symbols-rounded">menu</span>
+
+            <!-- Logo -->
+            <a href="{{ url_for('routes.home') }}" class="logo">
+                <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo">
+                <div class="logo-text">
+                    <h2>Polla Mundialista</h2>
+                    <p>Fondo de Empleados · Mundial 2026</p>
+                </div>
+            </a>
+
+            <!-- Enlaces de navegación -->
+            <ul class="nav-links">
+                <li><a href="{{ url_for('routes.home') }}" class="active">Inicio</a></li>
+                <li><a href="{{ url_for('routes.fases') }}">Apostar Partidos</a></li>
+                <li><a href="{{ url_for('routes.mis_apuestas_menu') }}">Mis Apuestas</a></li>
+                <li><a href="{{ url_for('routes.ranking') }}" >Ranking</a></li>
+            </ul>
+
+            <!-- Botón cerrar sesión -->
+            <button class="btn-logout" id="logoutBtn">Cerrar sesión</button>
+        </nav>
+    </header>
+
+    <!-- Fondo oscuro para popups -->
+    <div class="blur-bg-overlay"></div>
+
+    <!-- ==================== -->
+    <!-- CONTENIDO PRINCIPAL -->
+    <!-- ==================== -->
+    <main class="home-main">
+
+        <!-- SECCIÓN PERFIL USUARIO -->
+        <section class="profile-section">
+            <div class="profile-card">
+                <div class="avatar">
+                    <span class="material-symbols-rounded">person</span>
+                </div>
+                <div class="profile-info">
+                    <h2 id="nombre-usuario">Cargando...</h2>
+                    <p id="correo-usuario">Cargando...</p>
+                    <span class="badge">Empleado Activo</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN ACCESOS PRINCIPALES -->
+        <section class="menu-section">
+            <h3 class="section-title">Accesos principales</h3>
+
+            <div class="options-grid">
+                <!-- Consulta de Partidos -->
+                <a class="option-card" href="{{ url_for('routes.fases') }}">
+                    <span class="material-symbols-rounded">query_stats</span>
+                    <h3>Apostar en los Partidos</h3>
+                    <p>Haz tus predicciones antes del cierre y compite por el primer lugar.</p>
+                </a>
+                <!-- Apostar Campeón -->
+                <a class="option-card champion-card" href="{{ url_for('routes.apostar_campeon') }}">
+                    <span class="material-symbols-rounded">trophy</span>
+                    <h3>Apostar Campeón</h3>
+                    <p>Elige tu podio final: Campeón, Subcampeón y Tercer Lugar.</p>
+                </a>
+
+                <!-- Tabla General -->
+                <a class="option-card" href="{{ url_for('routes.ranking') }}">
+                    <span class="material-symbols-rounded">leaderboard</span>
+                    <h3>Ranking</h3>
+                    <p>Consulta el ranking de participantes.</p>
+                </a>
+
+                <!-- Consulta de Partidos -->
+                <a class="option-card" href="{{ url_for('routes.consulta_partidos') }}">
+                    <span class="material-symbols-rounded">sports_soccer</span>
+                    <h3>Consulta de Partidos</h3>
+                    <p>Revisa el calendario, horarios y resultados del mundial.</p>
+                </a>
+
+            </div>
+        </section>
+
+        <!-- ==================== -->
+<!-- MINI DASHBOARD -->
+<!-- ==================== -->
+<section class="mini-dashboard">
+    
+    <h3 class="section-title">Resumen Mundialista</h3>
+
+    <div class="mini-grid">
+
+        <div class="mini-card">
+            <h4>Campeón Más Elegido</h4>
+            <canvas id="championChart"></canvas>
+        </div>
+
+        <div class="mini-card">
+            <h4>Top 5 Ranking</h4>
+            <canvas id="rankingChart"></canvas>
+        </div>
+
+        <div class="mini-card stats-card">
+            <h4>Participación</h4>
+            <p><strong>Participantes:</strong> <span id="total-participantes">{{ total_participantes }}</span></p>
+            <p><strong>Mis apuestas:</strong> <span id="mis-apuestas">{{ mis_apuestas }}</span></p>
+            <p><strong>Participación:</strong> <span id="porcentaje-participacion">{{ porcentaje_participacion }}%</span></p>
+        </div>
+
+    </div>
+</section>
+
+
+        <!-- SECCIÓN FASES DEL MUNDIAL -->
+        <section class="phases-section">
+            <h3 class="section-title">Fases del Mundial 2026 Listas para Apostar</h3>
+
+            <div class="phases-grid">
+                <!-- Fase de Grupos -->
+                <a class="phase-btn" href="{{ url_for('routes.grupos') }}">
+                    <span class="material-symbols-rounded">groups</span>
+                    Fase de Grupos
+                </a>
+
+                <!-- Dieciseisavos -->
+                <a class="phase-btn" href="{{ url_for('routes.ver_eliminatoria', fase='dieciseisavos') }}">
+                    <span class="material-symbols-rounded">sports_score</span>
+                    Dieciseisavos
+                </a>
+
+                <!-- Octavos -->
+                <a class="phase-btn" href="{{ url_for('routes.ver_eliminatoria', fase='octavos') }}">
+                    <span class="material-symbols-rounded">emoji_events</span>
+                    Octavos
+                </a>
+
+                <!-- Cuartos -->
+                <a class="phase-btn" href="{{ url_for('routes.ver_eliminatoria', fase='cuartos') }}">
+                    <span class="material-symbols-rounded">military_tech</span>
+                    Cuartos
+                </a>
+
+                <!-- Semifinal -->
+                <a class="phase-btn" href="{{ url_for('routes.ver_eliminatoria', fase='semifinal') }}">
+                    <span class="material-symbols-rounded">workspace_premium</span>
+                    Semifinal
+                </a>
+
+                <!-- Tercer Puesto -->
+                <a class="phase-btn" href="{{ url_for('routes.ver_eliminatoria', fase='tercer_puesto') }}">
+                    <span class="material-symbols-rounded">workspace_premium</span>
+                    Tercer Lugar
+                </a>
+
+                <!-- Final -->
+                <a class="phase-btn" href="{{ url_for('routes.ver_eliminatoria', fase='final') }}">
+                    <span class="material-symbols-rounded">trophy</span>
+                    Final
+                </a>
+            </div>
+        </section>
+
+        <!-- SECCIÓN ADMINISTRADOR -->
+        <section class="admin-section">
+            <div class="admin-card">
+                <div>
+                    <h3>Acceso Administrativo</h3>
+                    <p>Disponible solo para usuarios autorizados.</p>
+                </div>
+                <button id="admin-btn">Ingresar</button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== -->
+    <!-- MODAL CIERRE SESIÓN -->
+    <!-- ==================== -->
+    <div class="logout-modal" id="logoutModal">
+        <div class="logout-box">
+            <h3>¿Seguro que quieres salir?</h3>
+            <p>Si sales ahora, se cerrará tu sesión.</p>
+            <div class="logout-actions">
+                <button class="btn-cancel" id="cancelLogout">Continuar</button>
+                <button class="btn-confirm" id="confirmLogout">Salir</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== -->
+    <!-- MODAL LOGIN ADMIN -->
+    <!-- ==================== -->
+    <div class="blur-bg-overlay" id="admin-overlay"></div>
+
+    <div class="form-popup" id="admin-popup">
+        <button type="button" class="close-btn material-symbols-rounded" id="closeAdmin">
+            close
+        </button>
+
+        <div class="form-box login">
+            <div class="form-details">
+                <h2>Acceso Admin</h2>
+                <p>Ingreso exclusivo para administradores.</p>
+            </div>
+
+            <div class="form-content">
+                <h2>Panel Administrativo</h2>
+
+                <form id="form-login-admin">
+                    <!-- Campo correo -->
+                    <div class="input-field">
+                        <input type="email" name="correo" required>
+                        <label>Correo</label>
+                    </div>
+
+                    <!-- Campo contraseña -->
+                    <div class="input-field password-field">
+                        <input type="password" name="password" required>
+                        <label>Contraseña</label>
+                        <span class="toggle-password material-symbols-rounded">
+                            visibility
+                        </span>
+                    </div>
+
+                    <button type="submit">Ingresar</button>
+                </form>
+
+                <!-- Mensaje de error -->
+                <p id="admin-msg" style="margin-top:10px;color:red;"></p>
+            </div>
+        </div>
+    </div>
+
+    
+    <!-- ==================== -->
+    <!-- PIE DE PÁGINA -->
+    <!-- ==================== -->
+    <footer>
+        <p>© 2026 Fondo de Empleados FESANCHO - Plataforma Mundialista</p>
+    </footer>
+
+</body>
+</html>

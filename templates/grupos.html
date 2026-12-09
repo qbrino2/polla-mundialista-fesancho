@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fase de Grupos | Polla Mundialista 2026</title>
+
+    <!-- Iconos -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/grupos.css') }}">
+
+    <!-- JS -->
+    <script src="{{ url_for('static', filename='js/grupos.js') }}" defer></script>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/logo2.png') }}?v=2">
+</head>
+
+<body>
+
+    <!-- ==============================
+       HEADER / NAVBAR
+    ============================== -->
+    <header>
+        <nav class="navbar">
+
+            <a href="{{ url_for('routes.home') }}" class="logo">
+                <img src="{{ url_for('static', filename='images/logo.png') }}" alt="FESANCHO">
+                <div class="logo-text">
+                    <h2>FESANCHO</h2>
+                    <p>Polla Mundialista 2026</p>
+                </div>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="{{ url_for('routes.home') }}">Inicio</a></li>
+                <li><a href="{{ url_for('routes.grupos') }}" class="active">Grupos</a></li>
+                <li><a href="{{ url_for('routes.fases') }}" >Fases para Apostar</a></li> 
+                <li><a href="  ">Mi Perfil</a></li>
+            </ul>
+
+           <button class="btn-logout" id="logoutBtn">
+                Cerrar sesión
+            </button>
+
+
+        </nav>
+    </header>
+
+    <!-- ==============================
+       MAIN
+    ============================== -->
+    <main class="main-container">
+
+        <div class="page-header">
+            <h1 class="title">FASE DE GRUPOS</h1>
+            <p class="subtitle">
+                Selecciona un grupo para ingresar tus resultados o registrar tus apuestas.
+            </p>
+        </div>
+
+        <!-- GRID DE GRUPOS DESDE LA BD -->
+        <div class="groups-grid">
+
+            {% for grupo in grupos %}
+            <div class="group-card" onclick="window.location.href='/partidos_grupo/{{ grupo.letra }}'">
+
+                <div class="group-header">{{ grupo.nombre }}</div>
+
+                <div class="group-body">
+                    {% for equipo in grupo.equipos %}
+                    <div class="team">
+                        <img src="{{ equipo.bandera_url }}" class="flag" alt="Bandera">
+                        <span>{{ equipo.nombre }}</span>
+                    </div>
+                    {% endfor %}
+                </div>
+
+            </div>
+            {% endfor %}
+
+        </div>
+
+    </main>
+
+
+    <!-- MODAL CONFIRMACION LOGOUT -->
+    <div class="logout-modal" id="logoutModal">
+        <div class="logout-box">
+            <h3>¿Seguro que quieres salir?</h3>
+            <p>Si sales ahora, se cerrará tu sesión.</p>
+
+            <div class="logout-actions">
+                <button class="btn-cancel" id="cancelLogout">Continuar</button>
+                <button class="btn-confirm" id="confirmLogout">Salir</button>
+            </div>
+        </div>
+    </div>
+
+<footer>
+    <p>© 2026 Fondo de Empleados FESANCHO - Plataforma Mundialista</p>
+</footer>
+
+</body>
+
+</html>

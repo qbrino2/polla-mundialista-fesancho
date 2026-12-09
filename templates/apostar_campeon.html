@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apostar Campeón | Polla Mundialista 2026</title>
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/apostar_campeon.css') }}">
+
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/logo2.png') }}?v=2">
+</head>
+
+<body>
+
+<!-- TOAST -->
+<div id="toast-overlay" class="toast-overlay hidden"></div>
+
+<div id="toast" class="toast hidden">
+    <span id="toast-close" class="toast-close material-symbols-rounded">close</span>
+    <span id="toast-text"></span>
+</div>
+
+<!-- CONFETTI -->
+<div id="confetti-container"></div>
+
+<!-- MODAL DEADLINE PODIO -->
+<div id="deadlineModal" class="deadline-modal-overlay">
+    <div class="deadline-modal-box">
+
+        <div class="deadline-modal-icon">
+            <span class="material-symbols-rounded">trophy</span>
+        </div>
+
+        <h2 id="deadlineModalTitle">⏳ Tiempo para apostar al podio</h2>
+        <p id="deadlineModalSub">Las apuestas cierran el <strong>11 de junio de 2026 a las 6:00 a.m.</strong> (hora Colombia)</p>
+
+        <!-- CONTADOR (visible si aún hay tiempo) -->
+        <div id="deadlineCountdown" class="deadline-countdown-grid hidden">
+            <div class="deadline-unit"><span id="dl-dias">--</span><small>días</small></div>
+            <div class="deadline-unit"><span id="dl-horas">--</span><small>horas</small></div>
+            <div class="deadline-unit"><span id="dl-min">--</span><small>minutos</small></div>
+            <div class="deadline-unit"><span id="dl-seg">--</span><small>segundos</small></div>
+        </div>
+
+        <!-- EXPIRADO (visible si ya venció) -->
+        <div id="deadlineExpired" class="deadline-expired hidden">
+            <span class="material-symbols-rounded">lock</span>
+            <p>Las apuestas al podio están <strong>cerradas</strong>. El plazo venció el 11 de junio de 2026 a las 6:00 a.m. (hora Colombia).</p>
+        </div>
+
+        <!-- BOTÓN CERRAR (solo visible si aún hay tiempo) -->
+        <button id="deadlineCloseBtn" class="deadline-close-btn hidden">
+            <span class="material-symbols-rounded">close</span>
+            Cerrar
+        </button>
+
+    </div>
+</div>
+
+<header>
+    <nav class="navbar">
+        <a href="{{ url_for('routes.inicio') }}" class="logo">
+            <img src="{{ url_for('static', filename='images/logo.png') }}" alt="FESANCHO">
+            <div class="logo-text">
+                <h2>FESANCHO</h2>
+                <p>Polla Mundialista 2026</p>
+            </div>
+        </a>
+
+        <ul class="nav-links">
+            <li><a href="{{ url_for('routes.home') }}">Inicio</a></li>
+            <li><a href="{{ url_for('routes.fases') }}">Fases para Apostar</a></li>
+            <li><a href="#" class="active">Campeón</a></li>
+        </ul>
+
+        <button class="btn-logout" id="logoutBtn">
+            Cerrar sesión
+        </button>
+    </nav>
+</header>
+
+<main class="main-container">
+
+    <!-- TOP HEADER -->
+    <section class="top-info">
+        <div class="profile-box">
+            <div class="avatar">
+                <span class="material-symbols-rounded">emoji_events</span>
+            </div>
+
+            <div class="profile-data">
+                <h2>Predicción Final del Mundial</h2>
+                <p>Elige tu <b>Campeón</b>, <b>Subcampeón</b> y <b>Tercer Lugar</b>.</p>
+                <p>Tu podio final será determinante para la asignación de puntos.</p>
+            </div>
+
+            <div class="points-box">
+                <h3>50 + 20 de bonus</h3>
+                <p>Puntos posibles</p>
+            </div>
+        </div>
+
+        <button class="save-btn" id="saveBtn">
+            <span class="material-symbols-rounded">save</span>
+            Guardar Podio
+        </button>
+    </section>
+
+    <!-- TITULO -->
+    <section class="group-title">
+        <h1>Apostar al Campeón</h1>
+        <p>Selecciona los 3 equipos que crees que terminarán en el podio del Mundial 2026.</p>
+    </section>
+
+    <!-- ALERTA -->
+    <section class="alert-box">
+        <span class="material-symbols-rounded">info</span>
+        <p>El sistema valida que no se repita ningún equipo dentro del podio.</p>
+    </section>
+
+    <!-- PODIO -->
+    <section class="podium-section">
+
+        <div class="podium-grid">
+
+            <!-- 2DO -->
+            <div class="podium-card second">
+                <div class="podium-rank">
+                    <span class="rank-number silver">2</span>
+                    <p>Subcampeón</p>
+                    <small class="points-text">20 puntos si aciertas</small>
+                </div>
+
+                <div class="podium-team">
+                    <img id="flagSecond" src="https://flagcdn.com/w320/co.png" alt="Bandera">
+                    <h3 id="teamSecondName">Seleccione equipo</h3>
+                </div>
+
+                <div class="podium-select">
+                    <label>Seleccionar equipo</label>
+                    <select id="runnerUpSelect">
+                        <option value="">Seleccione Subcampeón</option>
+                        {% for e in equipos %}
+                            <option value="{{ e.nombre }}" data-flag="{{ e.bandera_url }}"
+                                {% if apuesta_podio and apuesta_podio.subcampeon == e.nombre %}selected{% endif %}>
+                                {{ e.nombre }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+
+            <!-- 1RO -->
+            <div class="podium-card first">
+                <div class="champion-glow"></div>
+
+                <div class="podium-rank">
+                    <span class="rank-number gold">1</span>
+                    <p>Campeón</p>
+                    <small class="points-text">30 puntos si aciertas</small>
+                </div>
+
+                <div class="podium-team">
+                    <img id="flagChampion" src="https://flagcdn.com/w320/co.png" alt="Bandera">
+                    <h3 id="teamChampionName">Seleccione equipo</h3>
+                </div>
+
+                <div class="podium-select">
+                    <label>Seleccionar equipo</label>
+                    <select id="championSelect">
+                        <option value="">Seleccione Campeón</option>
+                        {% for e in equipos %}
+                            <option value="{{ e.nombre }}" data-flag="{{ e.bandera_url }}"
+                                {% if apuesta_podio and apuesta_podio.campeon == e.nombre %}selected{% endif %}>
+                                {{ e.nombre }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+
+            <!-- 3RO -->
+            <div class="podium-card third">
+                <div class="podium-rank">
+                    <span class="rank-number bronze">3</span>
+                    <p>Tercer Lugar</p>
+                    <small class="points-text">10 puntos si aciertas</small>
+                </div>
+
+                <div class="podium-team">
+                    <img id="flagThird" src="https://flagcdn.com/w320/co.png" alt="Bandera">
+                    <h3 id="teamThirdName">Seleccione equipo</h3>
+                </div>
+
+                <div class="podium-select">
+                    <label>Seleccionar equipo</label>
+                    <select id="thirdPlaceSelect">
+                        <option value="">Seleccione Tercer Lugar</option>
+                        {% for e in equipos %}
+                            <option value="{{ e.nombre }}" data-flag="{{ e.bandera_url }}"
+                                {% if apuesta_podio and apuesta_podio.tercer_puesto == e.nombre %}selected{% endif %}>
+                                {{ e.nombre }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- EXTRA INFO -->
+        <div class="podium-footer">
+            <p>
+                Este podio representa tu predicción final del torneo.
+                Al finalizar el Mundial, el sistema calculará automáticamente los puntos obtenidos.
+            </p>
+        </div>
+
+    </section>
+
+</main>
+
+<!-- MODAL LOGOUT -->
+<div class="logout-modal" id="logoutModal">
+    <div class="logout-box">
+        <h3>¿Seguro que quieres salir?</h3>
+        <p>Si sales ahora, se cerrará tu sesión.</p>
+
+        <div class="logout-actions">
+            <button class="btn-cancel" id="cancelLogout">Continuar</button>
+            <button class="btn-confirm" id="confirmLogout">Salir</button>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>© 2026 Fondo de Empleados FESANCHO - Plataforma Mundialista</p>
+</footer>
+
+<script src="{{ url_for('static', filename='js/apostar_campeon.js') }}" defer></script>
+
+</body>
+</html>

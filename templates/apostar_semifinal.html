@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semifinales | Fase Eliminatoria - Plataforma Oficial Polla Mundialista 2026 - FESANCHO</title>
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/apostar_eliminatorias.css') }}">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/logo2.png') }}?v=2">
+
+    <style>
+        /* --- Ribbon Premium para Semifinales --- */
+        .fase-banner {
+            position: relative;
+            background: linear-gradient(135deg, #191a11, #111002);
+            color: #FFD700;
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 700;
+            padding: 20px 0;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .fase-banner::before, .fase-banner::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            width: 50px;
+            height: 100%;
+            background: linear-gradient(135deg, #FFD700, #FFAA00);
+            transform: skewX(-25deg);
+        }
+
+        .fase-banner::before { left: -25px; }
+        .fase-banner::after { right: -25px; }
+
+        /* Cards info adicional más elegante */
+        .info-card {
+            background: linear-gradient(145deg, rgba(255,215,0,0.05), rgba(255,170,0,0.02));
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            border: 1px solid rgba(255,215,0,0.2);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+        }
+
+        .info-card h3 {
+            color: #FFD700;
+            margin: 10px 0 5px;
+        }
+
+        .info-card p {
+            color: rgba(255,255,255,0.75);
+            font-size: 0.95rem;
+        }
+
+        /* Matches Grid Premium */
+        #matchesGrid {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+    </style>
+</head>
+
+<body data-fase="semifinal">
+
+<!-- TOAST -->
+<div id="toast-overlay" class="toast-overlay hidden"></div>
+<div id="toast" class="toast hidden">
+    <span id="toast-close" class="toast-close material-symbols-rounded">close</span>
+    <span id="toast-text"></span>
+</div>
+
+<!-- MODAL LOGOUT -->
+<div class="logout-modal" id="logoutModal">
+    <div class="logout-box">
+        <span class="material-symbols-rounded" style="font-size: 40px; color: #FFD700; margin-bottom: 10px;">logout</span>
+        <h3>Cerrar sesión</h3>
+        <p>¿Confirma que desea finalizar su sesión?</p>
+        <div class="logout-actions">
+            <button class="btn-cancel" id="cancelLogout">Cancelar</button>
+            <button class="btn-confirm" id="confirmLogout">Cerrar sesión</button>
+        </div>
+    </div>
+</div>
+
+<header>
+    <nav class="navbar">
+        <a href="{{ url_for('routes.inicio') }}" class="logo">
+            <img src="{{ url_for('static', filename='images/logo.png') }}" alt="FESANCHO">
+            <div class="logo-text">
+                <h2>FESANCHO</h2>
+                <p>Polla Mundialista 2026</p>
+            </div>
+        </a>
+
+        <ul class="nav-links">
+            <li><a href="{{ url_for('routes.home') }}">Inicio</a></li>
+            <li><a href="{{ url_for('routes.grupos') }}">Fase de Grupos</a></li>
+            <li><a href="{{ url_for('routes.fases') }}">Fases para Apostar</a></li> 
+            <li><a href="#" class="active">Semifinales</a></li>
+        </ul>
+
+        <button class="btn-logout" id="logoutBtn">
+            <span class="material-symbols-rounded" style="font-size: 18px; margin-right: 5px;">logout</span>
+            Cerrar sesión
+        </button>
+    </nav>
+</header>
+
+<main class="main-container">
+
+    <!-- BANNER PREMIUM -->
+    <div class="fase-banner">
+        PARTIDOS DE SEMIFINALES
+    </div>
+
+    <!-- PERFIL -->
+    <section class="top-info">
+        <div class="profile-box">
+            <div class="avatar">
+                <span class="material-symbols-rounded">person</span>
+            </div>
+
+            <div class="profile-data">
+                <h2>Bienvenido(a), <span class="user-name">{{ nombre }}</span></h2>
+                <p class="user-mail">{{ correo }}</p>
+                <p>
+                    <span class="material-symbols-rounded" style="font-size: 16px; vertical-align: middle;">info</span> 
+                    Las apuestas podrán registrarse hasta <b>1 hora antes</b> del inicio oficial de cada encuentro.
+                </p>
+            </div>
+
+            <div class="points-box">
+                <h3>{{ puntos }}</h3>
+                <p>Puntaje acumulado</p>
+            </div>
+        </div>
+
+        <button class="save-btn" id="saveBtn">
+            <span class="material-symbols-rounded">save</span>
+            Registrar predicciones
+        </button>
+    </section>
+
+    <!-- PARTIDOS - Grid para semifinales -->
+    <section class="matches-grid" id="matchesGrid">
+        <script type="application/json" id="partidos-data">
+            {{ partidos | tojson }}
+        </script>
+    </section>
+
+   <!-- INFORMACIÓN ADICIONAL PREMIUM -->
+    <div style="margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px;">
+        
+        <div class="info-card">
+            <span class="material-symbols-rounded" style="font-size: 32px; color: #FFD700;">schedule</span>
+            <h3>Formato de Competencia</h3>
+            <p>Encuentros únicos a 90 minutos reglamentarios. En caso de empate, se procederá a tiempo extra y definición por penales.</p>
+        </div>
+        
+        <div class="info-card">
+            <span class="material-symbols-rounded" style="font-size: 32px; color: #FFD700;">emoji_events</span>
+            <h3>Clasificación Oficial</h3>
+            <p>Los 2 equipos vencedores avanzarán a la Gran Final del torneo.</p>
+        </div>
+        
+        <div class="info-card">
+            <span class="material-symbols-rounded" style="font-size: 32px; color: #FFD700;">insights</span>
+            <h3>Sistema de Puntuación</h3>
+            <p>Acierte el marcador exacto y acumule puntos estratégicos que fortalecerán su posición en la clasificación general.</p>
+        </div>
+    </div>
+        
+    <div id="confetti-container" style="display: none;"></div>
+
+</main>
+
+<footer>
+    <p>© 2026 Fondo de Empleados FESANCHO | Plataforma Oficial Polla Mundialista | Semifinales</p>
+</footer>
+
+<script src="{{ url_for('static', filename='js/apostar_eliminatorias.js') }}" defer></script>
+
+</body>
+</html>

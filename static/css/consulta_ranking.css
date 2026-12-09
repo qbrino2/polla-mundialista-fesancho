@@ -1,0 +1,850 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap");
+
+/* ==============================
+   RESET + LAYOUT BASE
+============================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+
+    background: #0b0b0b;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* ==============================
+   HEADER / NAVBAR
+============================== */
+
+header {
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 999;
+
+    padding: 12px 18px;
+
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(14px);
+
+    border-bottom: 1px solid rgba(255, 215, 0, 0.18);
+}
+
+.navbar {
+    max-width: 1300px;
+    margin: auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* LOGO */
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    text-decoration: none;
+    color: white;
+    transition: .25s ease;
+}
+
+.logo:hover {
+    transform: scale(1.03);
+}
+
+.logo img {
+    width: 55px;
+}
+
+.logo-text h2 {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: #FFD700;
+}
+
+.logo-text p {
+    font-size: .8rem;
+    color: rgba(255,255,255,.65);
+    margin-top: -4px;
+}
+
+/* LINKS */
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: rgba(255,255,255,.8);
+    font-weight: 600;
+    font-size: 1rem;
+
+    position: relative;
+    transition: .25s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: #FFD700;
+}
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+
+    width: 0%;
+    height: 3px;
+    border-radius: 10px;
+
+    background: linear-gradient(90deg,#FFD700,#ffb700);
+    transition: .3s;
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+    width: 100%;
+}
+
+/* LOGOUT BTN */
+
+.btn-logout {
+    padding: 10px 18px;
+    border-radius: 10px;
+
+    border: 1px solid rgba(255,215,0,.25);
+
+    background: rgba(255,215,0,.12);
+    color: #FFD700;
+
+    font-weight: 800;
+    cursor: pointer;
+
+    box-shadow: 0 10px 22px rgba(0,0,0,.55);
+
+    transition: .25s;
+}
+
+.btn-logout:hover {
+    transform: translateY(-2px);
+    background: rgba(255,215,0,.18);
+}
+
+/* ==============================
+   MAIN CONTAINER
+============================== */
+
+.main-container {
+    flex: 1;
+
+    max-width: 1250px;
+    width: 100%;
+
+    margin: auto;
+    padding: 120px 18px 60px;
+
+    animation: fadeInUp .7s ease forwards;
+}
+
+/* ==============================
+   TOP PROFILE INFO
+============================== */
+
+.top-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.profile-box {
+    flex: 1;
+    min-width: 280px;
+
+    display: flex;
+    align-items: center;
+    gap: 18px;
+
+    padding: 18px 22px;
+
+    border-radius: 18px;
+
+    background: rgba(255,255,255,.03);
+    border: 1px solid rgba(255,215,0,.12);
+
+    box-shadow: 0 12px 40px rgba(0,0,0,.65);
+
+    position: relative;
+    overflow: hidden;
+}
+
+.profile-box::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(120deg,
+        rgba(255,215,0,.08),
+        transparent 70%
+    );
+
+    opacity: .9;
+}
+
+.profile-box * {
+    position: relative;
+    z-index: 2;
+}
+
+/* AVATAR */
+
+.avatar {
+    width: 70px;
+    height: 70px;
+
+    border-radius: 18px;
+
+    background: linear-gradient(135deg,#FFD700,#ffb700);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    color: #111;
+    font-size: 40px;
+
+    box-shadow: 0 12px 35px rgba(255,215,0,.15);
+
+    animation: float 3s ease-in-out infinite;
+}
+
+/* PROFILE TEXT */
+
+.profile-data h2 {
+    font-size: 1.2rem;
+    font-weight: 900;
+}
+
+.profile-data p {
+    font-size: .86rem;
+    margin-top: 4px;
+
+    color: rgba(255,255,255,.7);
+    max-width: 450px;
+}
+
+.profile-data b {
+    color: #FFD700;
+}
+
+/* ===============================
+   POINTS BOX (MEJORADO)
+=============================== */
+
+.points-box {
+    margin-left: auto;
+    text-align: center;
+
+    padding: 10px 12px;
+
+    border-radius: 18px;
+
+    border: 1px solid rgba(255, 215, 0, 0.35);
+    background: linear-gradient(
+        180deg,
+        rgba(255, 215, 0, 0.12),
+        rgba(0, 0, 0, 0.4)
+    );
+
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(6px);
+}
+
+.points-box h3 {
+    font-size: 2.0rem;
+    font-weight: 900;
+    color: #FFD700;
+    letter-spacing: 1px;
+}
+
+.points-box p {
+    font-size: .99rem;
+    color: rgba(255, 255, 255, 0.78);
+    margin-top: 4px;
+}
+
+/* ===============================
+   RANKING BOX (BLANCO, NEGRO Y DORADO)
+=============================== */
+
+.ranking-box {
+    margin-left: auto;
+    text-align: center;
+
+    padding: 10px 12px;
+
+    border-radius: 18px;
+
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    background: linear-gradient(
+        180deg,
+        #ffffff,
+        #f5f5f5
+    );
+
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    position: relative;
+    overflow: hidden;
+}
+
+
+
+.ranking-box h1 {
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: #000000;
+    letter-spacing: 1px;
+}
+
+.ranking-box p {
+    font-size: .99rem;
+    color: rgb(0, 0, 0);
+    margin-top: 4px;
+}
+
+/* ==============================
+   FOOTER (STICK BOTTOM)
+============================== */
+
+footer {
+    margin-top: auto;
+
+    text-align: center;
+
+    padding: 18px 0;
+    font-size: .85rem;
+
+    color: rgba(255,255,255,.55);
+
+    border-top: 1px solid rgba(255,215,0,.10);
+
+    background: #080808;
+}
+
+/* ==============================
+   SCROLLBAR
+============================== */
+
+body::-webkit-scrollbar {
+    width: 10px;
+}
+
+body::-webkit-scrollbar-track {
+    background: rgba(255,255,255,.05);
+    border-radius: 12px;
+}
+
+body::-webkit-scrollbar-thumb {
+    background: rgba(255,215,0,.45);
+    border-radius: 12px;
+}
+
+body::-webkit-scrollbar-thumb:hover {
+    background: rgba(255,215,0,.75);
+}
+
+/* ==============================
+   ANIMATIONS
+============================== */
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==============================
+   RESPONSIVE
+============================== */
+
+@media (max-width: 850px) {
+    .nav-links {
+        display: none;
+    }
+
+    .logo-text p {
+        display: none;
+    }
+}
+
+/* ==============================
+   MODAL LOGOUT
+============================== */
+.logout-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.25s ease;
+}
+
+.logout-modal.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.logout-box {
+    background: #111;
+    border: 2px solid #f5c400;
+    padding: 18px 20px;
+    width: 320px;
+    border-radius: 14px;
+    text-align: center;
+    box-shadow: 0px 0px 25px rgba(245, 196, 0, 0.25);
+    transform: scale(0.9);
+    transition: 0.25s ease;
+}
+
+.logout-modal.active .logout-box {
+    transform: scale(1);
+}
+
+.logout-box h3 {
+    font-size: 16px;
+    color: #fff;
+    margin-bottom: 8px;
+}
+
+.logout-box p {
+    font-size: 13px;
+    color: #ccc;
+    margin-bottom: 15px;
+}
+
+.logout-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.logout-actions button {
+    border: none;
+    padding: 9px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.btn-cancel {
+    background: #222;
+    color: #fff;
+    border: 1px solid #444;
+}
+
+.btn-cancel:hover {
+    background: #333;
+}
+
+.btn-confirm {
+    background: #f5c400;
+    color: #111;
+}
+
+.btn-confirm:hover {
+    background: #ffd500;
+}
+/* ===============================
+   RANKING TOP 10 SECTION (MEJORADO)
+=============================== */
+
+.ranking-section {
+    margin-top: 55px;
+    padding-bottom: 50px;
+}
+
+/* TITULO PREMIUM */
+
+.ranking-title {
+    text-align: center;
+
+    font-size: 2.4rem;
+    font-weight: 900;
+
+    color: #FFD700;
+
+    margin-bottom: 40px;
+
+    letter-spacing: 2px;
+
+    position: relative;
+}
+
+/* Línea decorativa debajo del título */
+
+.ranking-title::after {
+    content: "";
+
+    display: block;
+    width: 120px;
+    height: 4px;
+
+    background: linear-gradient(90deg,#FFD700,#ffb700);
+
+    margin: 18px auto 0;
+    border-radius: 20px;
+}
+
+/* TABLE STYLE */
+
+.ranking-table {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* ROW */
+
+.ranking-row {
+    display: grid;
+    grid-template-columns: 90px 1fr 140px;
+
+    align-items: center;
+
+    padding: 18px 22px;
+    border-radius: 16px;
+
+    background: linear-gradient(
+        180deg,
+        rgba(255,255,255,.04),
+        rgba(0,0,0,.45)
+    );
+
+    border: 1px solid rgba(255,215,0,.15);
+
+    transition: .28s ease;
+}
+
+.ranking-row:hover {
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 0 30px rgba(0,0,0,.5),
+        0 12px 35px rgba(0,0,0,.7);
+}
+
+/* POSITION */
+
+.rank-pos {
+    font-weight: 900;
+    color: #FFD700;
+    font-size: 1.25rem;
+}
+
+/* NAME */
+
+.rank-name {
+    font-weight: 700;
+    color: white;
+    font-size: 1.05rem;
+}
+
+/* POINTS */
+
+.rank-points {
+    text-align: right;
+
+    font-weight: 800;
+    color: #FFD700;
+    font-size: 1.05rem;
+}
+
+/* MI POSICIÓN */
+
+.ranking-row.me {
+    background: linear-gradient(
+        180deg,
+        rgba(255,215,0,.18),
+        rgba(0,0,0,.6)
+    );
+
+    border: 1px solid rgba(255,215,0,.55);
+
+    transform: scale(1.03);
+
+    box-shadow: 0 0 35px rgba(255,215,0,.18);
+}
+
+/* =====================================================
+   ULTRA PREMIUM RANKING FINAL VERSION
+===================================================== */
+
+/* ANIMACIÓN ENTRADA */
+
+@keyframes rankingFade {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* BRILLO DINÁMICO */
+
+@keyframes shimmer {
+    0% {
+        background-position: -800px 0;
+    }
+    100% {
+        background-position: 800px 0;
+    }
+}
+
+/* ROW ULTRA PREMIUM */
+
+.ranking-row {
+    position: relative;
+    overflow: hidden;
+}
+
+.ranking-row::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255,215,0,.08),
+        transparent
+    );
+
+    background-size: 800px 100%;
+
+    animation: shimmer 6s infinite linear;
+    pointer-events: none;
+}
+
+/* BADGE TOP 3 */
+
+.rank-badge {
+    font-size: 1.3rem;
+}
+
+/* TOP 3 COLORS */
+
+.ranking-row.top1 {
+    border: 1px solid rgba(255,215,0,.8);
+    box-shadow:
+        0 0 40px rgba(255,215,0,.25);
+}
+
+.ranking-row.top2 {
+    border: 1px solid rgba(192,192,192,.6);
+}
+
+.ranking-row.top3 {
+    border: 1px solid rgba(205,127,50,.6);
+}
+
+/* ANIMACIÓN LISTADO */
+
+.ranking-row {
+    animation: rankingFade .55s ease forwards;
+}
+
+/* DELAY PROGRESIVO */
+
+.ranking-row:nth-child(1) { animation-delay: .05s; }
+.ranking-row:nth-child(2) { animation-delay: .1s; }
+.ranking-row:nth-child(3) { animation-delay: .15s; }
+.ranking-row:nth-child(4) { animation-delay: .2s; }
+.ranking-row:nth-child(5) { animation-delay: .25s; }
+.ranking-row:nth-child(6) { animation-delay: .3s; }
+.ranking-row:nth-child(7) { animation-delay: .35s; }
+.ranking-row:nth-child(8) { animation-delay: .4s; }
+.ranking-row:nth-child(9) { animation-delay: .45s; }
+.ranking-row:nth-child(10) { animation-delay: .5s; }
+
+/* SCROLL SUAVE */
+
+.ranking-table {
+    scroll-behavior: smooth;
+}
+
+
+
+/* =====================================================
+   GOD MODE RANKING (ULTRA ELITE VERSION)
+===================================================== */
+
+/* AURA SPOTLIGHT SOBRE MI POSICIÓN */
+
+.ranking-row.me::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: radial-gradient(
+        circle at center,
+        rgba(255,215,0,.35),
+        transparent 70%
+    );
+
+    opacity: .9;
+    animation: pulseGlow 2.8s infinite ease-in-out;
+}
+
+/* PULSE GLOW */
+
+@keyframes pulseGlow {
+    0%,100% {
+        opacity: .6;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+/* BORDER ANIMADO GOD MODE */
+
+.ranking-row {
+    position: relative;
+}
+
+.ranking-row.me {
+    background: linear-gradient(
+        180deg,
+        rgba(255,215,0,.25),
+        rgba(0,0,0,.75)
+    );
+
+    animation: userSpotlight 2.5s infinite alternate ease-in-out;
+}
+
+/* USER SPOTLIGHT MOVEMENT */
+
+@keyframes userSpotlight {
+    from {
+        box-shadow:
+            0 0 25px rgba(255,215,0,.2),
+            0 0 60px rgba(255,215,0,.08);
+    }
+    to {
+        box-shadow:
+            0 0 40px rgba(255,215,0,.45),
+            0 0 80px rgba(255,215,0,.2);
+    }
+}
+
+/* HOVER GOD MODE */
+
+.ranking-row:hover {
+    transform:
+        translateX(8px)
+        scale(1.02);
+
+    box-shadow:
+        0 0 50px rgba(0,0,0,.7),
+        0 15px 50px rgba(255,215,0,.12);
+}
+
+/* TOP 3 AURA DIFERENCIADA */
+
+.ranking-row.top1 {
+    animation: goldChampion 3s infinite alternate ease-in-out;
+}
+
+@keyframes goldChampion {
+    from {
+        box-shadow:
+            0 0 30px rgba(255,215,0,.25);
+    }
+    to {
+        box-shadow:
+            0 0 65px rgba(255,215,0,.55);
+    }
+}
+
+/* SCROLL GOD MODE */
+
+.premium-scroll {
+    scrollbar-width: thin;
+}
+
+
+/* =====================================================
+   PARTICIPANTS BOX (AL LADO DE MI POSICIÓN)
+===================================================== */
+
+.participants-box {
+    text-align: center;
+
+    padding: 10px 12px;
+
+    border-radius: 18px;
+
+    border: 1px solid rgba(255,215,0,.25);
+
+    background: linear-gradient(
+        180deg,
+        #111,
+        #050505
+    );
+
+    box-shadow: 0 12px 30px rgba(0,0,0,.45);
+
+    margin-left: 12px;
+}
+
+.participants-box h3 {
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: #FFD700;
+}
+
+.participants-box p {
+    font-size: .99rem;
+    color: rgba(255,255,255,.75);
+    margin-top: 4px;
+}
+

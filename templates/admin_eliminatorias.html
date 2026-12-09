@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Eliminatorias | Mundial 2026</title>
+
+    <!-- GOOGLE FONT -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- ICONS -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin_eliminatorias.css') }}">
+
+    <!-- JS -->
+    <script src="{{ url_for('static', filename='js/admin_eliminatorias.js') }}" defer></script>
+
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/logo2.png') }}?v=2">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-header">
+            <a href="#" class="sidebar-logo">
+                <span class="material-symbols-rounded">sports_soccer</span>
+                <div>
+                    <h2>Admin</h2>
+                    <p>Mundial 2026</p>
+                </div>
+            </a>
+
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <span class="material-symbols-rounded" id="toggleIcon">menu</span>
+            </button>
+        </div>
+
+        <ul class="sidebar-menu">
+            <li>
+                <a href="/admin/dashboard">
+                    <span class="material-symbols-rounded">space_dashboard</span>
+                    Panel Principal
+                </a>
+            </li>
+
+            <li>
+                <a href="/admin/partidos_eliminatorias" class="active">
+                    <span class="material-symbols-rounded">account_tree</span>
+                    Menu Eliminatorias
+                </a>
+            </li>
+
+            <li>
+                <a href="/admin/partidos">
+                    <span class="material-symbols-rounded">sports_soccer</span>
+                    Todos los Partidos
+                </a>
+            </li>
+
+            <li>
+                <a href="/admin/configuracion">
+                    <span class="material-symbols-rounded">settings</span>
+                    Configuración
+                </a>
+            </li>
+        </ul>
+
+        <div class="sidebar-footer">
+            <button class="logout-btn" id="logoutBtn">
+                <span class="material-symbols-rounded">logout</span>
+                Salir Del Modo Administrador
+            </button>
+        </div>
+
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main-content" id="mainContent">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <h1>Administración de Eliminatorias</h1>
+                <p>Crea, registra y actualiza llaves del Mundial 2026.</p>
+            </div>
+
+            <div class="topbar-right">
+                <div class="admin-profile">
+                    <div class="admin-avatar">
+                        <span class="material-symbols-rounded">admin_panel_settings</span>
+                    </div>
+
+                    <div class="admin-info">
+                        <h3 id="adminNombre">{{ admin_nombre }}</h3>
+                        <p id="adminCorreo">{{ admin_correo }}</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- MENU -->
+        <section class="menu-section">
+            <h2 class="section-title">Panel de Eliminatorias</h2>
+
+            <div class="menu-grid">
+
+                <!-- CREAR LLAVES -->
+                <div class="menu-card gold-card">
+                    <span class="badge-new">ADMIN</span>
+
+                    <div class="menu-icon">
+                        <span class="material-symbols-rounded">add_circle</span>
+                    </div>
+
+                    <h3>Crear Llaves</h3>
+                    <p>
+                        Crea los enfrentamientos oficiales de eliminatorias:
+                        16avos, 8vos, 4tos, semifinal, tercer puesto y final.
+                    </p>
+
+                    <button class="menu-btn" id="btnCrearLlaves">
+                        <span class="material-symbols-rounded">add_circle</span>
+                        Crear Llaves
+                    </button>
+                </div>
+
+                <!-- REGISTRAR RESULTADOS -->
+                <div class="menu-card">
+                    <div class="menu-icon">
+                        <span class="material-symbols-rounded">scoreboard</span>
+                    </div>
+
+                    <h3>Registrar Resultados</h3>
+                    <p>
+                        Registra resultados de las llaves ya creadas.
+                        Esto asignará automáticamente puntos a las apuestas.
+                    </p>
+
+                    <button class="menu-btn" id="btnRegistrarResultados">
+                        <span class="material-symbols-rounded">edit_square</span>
+                        Registrar Resultados
+                    </button>
+                </div>
+
+                <!-- ACTUALIZAR RESULTADOS -->
+                <div class="menu-card">
+                    <div class="menu-icon">
+                        <span class="material-symbols-rounded">update</span>
+                    </div>
+
+                    <h3>Actualizar Resultados</h3>
+                    <p>
+                        Si un resultado fue registrado mal, aquí puedes corregirlo y actualizar puntos automáticamente.
+                    </p>
+
+                    <button class="menu-btn" id="btnActualizarResultados">
+                        <span class="material-symbols-rounded">refresh</span>
+                        Actualizar Resultados
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- INFO -->
+        <section class="info-section">
+            <div class="info-card">
+                <span class="material-symbols-rounded">info</span>
+                <p>
+                    Consejo: Primero crea las llaves en orden (16avos → final).
+                    Luego registra resultados, y si es necesario usa actualizar.
+                </p>
+            </div>
+        </section>
+
+        <footer class="admin-footer">
+            <p>© 2026 Fondo de Empleados FESANCHO - Panel Administrativo</p>
+        </footer>
+
+    </main>
+
+    <!-- MODAL FASES -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-box">
+
+            <div class="modal-header">
+                <h3>¿Qué llave deseas crear?</h3>
+                <button class="modal-close" id="closeModal">
+                    <span class="material-symbols-rounded">close</span>
+                </button>
+            </div>
+
+            <p class="modal-subtitle">
+                Selecciona una fase y serás enviado al módulo correspondiente.
+            </p>
+
+            <div class="modal-grid">
+                <button class="fase-btn" data-url="/admin/eliminatorias/crear/dieciseisavos">
+                    <span class="material-symbols-rounded">sports_soccer</span>
+                    16avos
+                </button>
+
+                <button class="fase-btn" data-url="/admin/eliminatorias/crear/octavos">
+                    <span class="material-symbols-rounded">sports_soccer</span>
+                    8vos
+                </button>
+
+                <button class="fase-btn" data-url="/admin/eliminatorias/crear/cuartos">
+                    <span class="material-symbols-rounded">sports_soccer</span>
+                    4tos
+                </button>
+
+                <button class="fase-btn" data-url="/admin/eliminatorias/crear/semifinal">
+                    <span class="material-symbols-rounded">emoji_events</span>
+                    Semifinal
+                </button>
+
+                <button class="fase-btn" data-url="/admin/eliminatorias/crear/tercer_puesto">
+                    <span class="material-symbols-rounded">military_tech</span>
+                    Tercer Puesto
+                </button>
+
+                <button class="fase-btn final-btn" data-url="/admin/eliminatorias/crear/final">
+                    <span class="material-symbols-rounded">workspace_premium</span>
+                    Final
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- MODAL LOGOUT -->
+    <div class="logout-modal" id="logoutModal">
+        <div class="logout-box">
+            <h3>¿Seguro que quieres salir?</h3>
+            <p>Se cerrará la sesión del administrador.</p>
+
+            <div class="logout-actions">
+                <button class="btn-cancel" id="cancelLogout">Cancelar</button>
+                <button class="btn-confirm" id="confirmLogout">Salir</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FAB SIDEBAR -->
+    <button class="sidebar-fab" id="sidebarFab">
+        <span class="material-symbols-rounded">menu</span>
+    </button>
+
+</body>
+
+</html>

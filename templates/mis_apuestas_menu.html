@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis Apuestas | Polla Mundialista 2026</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/mis_apuestas_menu.css') }}">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/logo2.png') }}?v=2">
+</head>
+<body>
+
+<header>
+    <nav class="navbar">
+        <a href="{{ url_for('routes.inicio') }}" class="logo">
+            <img src="{{ url_for('static', filename='images/logo.png') }}" alt="FESANCHO">
+            <div class="logo-text">
+                <h2>FESANCHO</h2>
+                <p>Polla Mundialista 2026</p>
+            </div>
+        </a>
+        <ul class="nav-links">
+            <li><a href="{{ url_for('routes.home') }}">Inicio</a></li>
+            <li><a href="{{ url_for('routes.mis_apuestas_menu') }}" class="active">Mis Apuestas</a></li>
+            <li><a href="{{ url_for('routes.fases') }}" >Fases para Apostar</a></li> 
+            <li><a href="{{ url_for('routes.ranking') }}" >Ranking</a></li>
+        </ul>
+        <button class="btn-logout" id="logoutBtn">Cerrar sesión</button>
+    </nav>
+</header>
+
+<main class="main-container">
+    <section class="page-header">
+        <h1 class="title">Consulta de Apuestas Registradas</h1>
+<p class="subtitle">
+    Desde este módulo podrá acceder a la información detallada de las apuestas realizadas en el marco del Mundial 2026.
+    Seleccione la fase correspondiente para continuar.
+</p>
+
+    <section class="phases-container">
+
+        <div class="phase-card" onclick="window.location.href='/mis_apuestas_grupos'">
+            <div class="phase-icon"><span class="material-symbols-rounded">groups</span></div>
+            <h3>Fase de Grupos</h3>
+            <p>Consulta tus apuestas de todos los partidos de la fase de grupos.</p>
+            <button class="btn-phase">Ver Apuestas</button>
+        </div>
+
+        <div class="phase-card" onclick="window.location.href='/mis_apuestas_eliminatorias'">
+            <div class="phase-icon"><span class="material-symbols-rounded">sports_score</span></div>
+            <h3>Eliminatorias</h3>
+            <p>Consulta tus apuestas de todos los partidos de eliminación directa.</p>
+            <button class="btn-phase">Ver Apuestas</button>
+        </div>
+
+    </section>
+</main>
+
+<footer>
+    <p>© 2026 Fondo de Empleados FESANCHO - Plataforma Mundialista</p>
+</footer>
+
+<script src="{{ url_for('static', filename='js/consulta_partidos.js') }}" defer></script>
+</body>
+</html>

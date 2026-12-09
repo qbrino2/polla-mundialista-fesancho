@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin | Registrar Partidos</title>
+
+    <!-- GOOGLE FONT -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- MATERIAL ICONS -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin_registrar_partido.css') }}">
+
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/logo2.png') }}?v=2">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <a href="#" class="sidebar-logo">
+                <span class="material-symbols-rounded">sports_soccer</span>
+                <div>
+                    <h2>Admin</h2>
+                    <p>Mundial 2026</p>
+                </div>
+            </a>
+
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <span class="material-symbols-rounded" id="toggleIcon">menu</span>
+            </button>
+        </div>
+
+        <ul class="sidebar-menu">
+
+            <li>
+                <a href="/admin/dashboard">
+                    <span class="material-symbols-rounded">space_dashboard</span>
+                    Panel Principal
+                </a>
+            </li>
+
+            <li>
+                <a href="/admin/partidos">
+                    <span class="material-symbols-rounded">sports_soccer</span>
+                    Todos los Partidos
+                </a>
+            </li>
+
+            <!-- DROPDOWN GRUPOS -->
+            <li class="dropdown-menu">
+                <button class="dropdown-btn" id="dropdownGrupos">
+                    <span class="material-symbols-rounded">grid_view</span>
+                    Fase de Grupos
+                    <span class="material-symbols-rounded arrow" id="arrowGrupos">expand_more</span>
+                </button>
+
+                <ul class="dropdown-list" id="listaGrupos">
+                    {% for g in "ABCDEFGHIJKL" %}
+                    <li>
+                        <a href="/admin/registrar_partido/{{ g }}" class="{% if letra == g %}active{% endif %}">
+                            <span class="material-symbols-rounded">flag</span>
+                            Grupo {{ g }}
+                        </a>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </li>
+
+            <li>
+                <a href="/admin/partidos_eliminatorias" >
+                    <span class="material-symbols-rounded">account_tree</span>
+                    Menu Eliminatorias
+                </a>
+            </li>
+
+            <li>
+                <a href="/admin/configuracion">
+                    <span class="material-symbols-rounded">settings</span>
+                    Configuración
+                </a>
+            </li>
+        </ul>
+
+        <div class="sidebar-footer">
+            <button class="logout-btn" id="logoutBtn">
+                <span class="material-symbols-rounded">logout</span>
+                Salir del modo Administrador
+            </button>
+        </div>
+    </aside>
+
+
+    <!-- MAIN -->
+    <main class="main-content" id="mainContent">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <h1 class="page-title">
+                    <span class="material-symbols-rounded title-icon">sports_soccer</span>
+                    Registrar Resultados
+                </h1>
+                <p class="page-subtitle">
+                    Registra los marcadores oficiales del grupo seleccionado.
+                </p>
+            </div>
+
+            <div class="topbar-right">
+                <div class="admin-profile">
+                    <div class="admin-avatar">
+                        <span class="material-symbols-rounded">admin_panel_settings</span>
+                    </div>
+                    <div class="admin-info">
+                        <h3>{{ admin_nombre }}</h3>
+                        <p>{{ admin_correo }}</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+
+        <!-- HEADER GRUPO -->
+        <section class="topbar" style="border-bottom: none; margin-top: 10px;">
+            <div class="topbar-left">
+                <h2 class="group-title">
+                    <span class="material-symbols-rounded title-icon">groups</span>
+                    Grupo {{ letra }}
+                </h2>
+            </div>
+
+            <div class="topbar-right">
+                <button class="save-btn" id="btnGuardarResultados">
+                    <span class="material-symbols-rounded">save</span>
+                    Guardar Resultados
+                </button>
+            </div>
+        </section>
+
+
+        <!-- FILTROS -->
+        <section class="filters-section">
+            <button class="filter-toggle" id="filterToggle">
+                <span class="material-symbols-rounded">filter_list</span>
+                Filtros
+            </button>
+
+            <div class="filter-panel hidden" id="filterPanel">
+                <div class="filter-group">
+                    <label>Estado del partido:</label>
+                    <select id="filterEstado">
+                      <option value="todos">Todos</option>
+                    <option value="habilitado">Se puede registrar</option>
+                    <option value="registrado">Ya registrado</option>
+                    <option value="cerrado">Cerrado</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label>Fecha:</label>
+                    <input type="date" id="filterFecha">
+                </div>
+
+                <button class="filter-clear" id="clearFilters">
+                    Limpiar filtros
+                </button>
+            </div>
+        </section>
+
+
+        <!-- ALERTA -->
+        <section class="alert-box">
+            <span class="material-symbols-rounded">info</span>
+            <p>
+                Los resultados guardados serán definitivos y afectarán la tabla de posiciones.
+                <b>Verifica antes de guardar.</b>
+            </p>
+        </section>
+
+
+        <!-- PARTIDOS -->
+        <section class="matches-grid" id="matchesGrid">
+            <script type="application/json" id="partidos-data">
+                {{ partidos | tojson }}
+            </script>
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="admin-footer">
+            <p>© 2026 Fondo de Empleados FESANCHO - Panel Administrativo</p>
+        </footer>
+
+    </main>
+
+
+    <!-- MODAL LOGOUT -->
+    <div class="logout-modal" id="logoutModal">
+        <div class="logout-box">
+            <h3>¿Seguro que quieres salir?</h3>
+            <p>Se cerrará la sesión del administrador.</p>
+
+            <div class="logout-actions">
+                <button class="btn-cancel" id="cancelLogout">Cancelar</button>
+                <button class="btn-confirm" id="confirmLogout">Salir</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- BOTÓN FLOTANTE -->
+    <button class="sidebar-fab" id="sidebarFab">
+        <span class="material-symbols-rounded">menu</span>
+    </button>
+
+
+    <!-- MODAL CONFIRMAR -->
+    <div class="confirm-modal" id="confirmModal">
+        <div class="confirm-box">
+            <h3>Confirmar Resultados</h3>
+
+            <p>
+                Esto actualizará la tabla de posiciones y quedará como definitivo.
+            </p>
+
+            <div class="results-preview" id="resultsPreview"></div>
+
+            <div class="confirm-actions">
+                <button class="btn-cancel" id="cancelConfirm">Cancelar</button>
+                <button class="btn-confirm" id="confirmGuardar">Sí, Guardar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JS -->
+    <script src="{{ url_for('static', filename='js/admin_registrar_partido.js') }}"></script>
+
+</body>
+</html>

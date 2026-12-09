@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Consulta de Partidos | Polla Mundialista 2026</title>
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded"
+          rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/consulta_partidos.css') }}">
+    
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/logo2.png') }}?v=2">
+</head>
+
+<body>
+
+<!-- ========================================================= -->
+<!-- NAVBAR -->
+<!-- ========================================================= -->
+
+<header>
+    <nav class="navbar">
+
+        <a href="{{ url_for('routes.inicio') }}" class="logo">
+            <img src="{{ url_for('static', filename='images/logo.png') }}" alt="FESANCHO">
+
+            <div class="logo-text">
+                <h2>FESANCHO</h2>
+                <p>Polla Mundialista 2026</p>
+            </div>
+        </a>
+
+
+        <ul class="nav-links">
+            <li><a href="{{ url_for('routes.home') }}">Inicio</a></li>
+
+            <li>
+                <a class="active">Consulta de Partidos</a>
+            </li>
+
+            <li>
+                <a href="{{ url_for('routes.mis_apuestas_menu') }}">Mis Apuestas</a>
+            </li>
+            <li><a href="{{ url_for('routes.ranking') }}" >Ranking</a></li>
+        </ul>
+
+
+        <button class="btn-logout" id="logoutBtn">
+            Cerrar sesión
+        </button>
+
+    </nav>
+</header>
+
+
+<!-- ========================================================= -->
+<!-- MAIN CONTENT -->
+<!-- ========================================================= -->
+
+<main class="main-container">
+
+    <!-- HEADER -->
+    <section class="page-header">
+        <h1 class="title">Consulta de Partidos</h1>
+
+        <p class="subtitle">
+            Selecciona la fase del Mundial 2026 para consultar partidos, resultados y calendario.
+        </p>
+    </section>
+
+
+    <!-- PHASE CARDS -->
+    <section class="phases-container">
+
+        <!-- Fase de grupos -->
+        <a class="phase-card" href="{{ url_for('routes.consulta_grupos') }}">
+
+            <div class="phase-icon">
+                <span class="material-symbols-rounded">groups</span>
+            </div>
+
+            <h3>Fase de Grupos</h3>
+
+            <p>Consulta todos los partidos organizados por grupos.</p>
+
+            <span class="btn-phase">Ver Partidos</span>
+        </a>
+
+
+        <!-- Dieciseisavos -->
+        <a class="phase-card"
+           href="{{ url_for('routes.consulta_eliminatoria', fase='dieciseisavos') }}">
+
+            <div class="phase-icon">
+                <span class="material-symbols-rounded">shield</span>
+            </div>
+
+            <h3>Dieciseisavos</h3>
+
+            <p>Consulta los enfrentamientos de dieciseisavos de final.</p>
+
+            <span class="btn-phase">Ver Partidos</span>
+        </a>
+
+
+        <!-- Octavos -->
+        <a class="phase-card"
+           href="{{ url_for('routes.consulta_eliminatoria', fase='octavos') }}">
+
+            <div class="phase-icon">
+                <span class="material-symbols-rounded">emoji_events</span>
+            </div>
+
+            <h3>Octavos</h3>
+
+            <p>Consulta los enfrentamientos de octavos de final.</p>
+
+            <span class="btn-phase">Ver Partidos</span>
+        </a>
+
+
+        <!-- Cuartos -->
+        <a class="phase-card"
+           href="{{ url_for('routes.consulta_eliminatoria', fase='cuartos') }}">
+
+            <div class="phase-icon">
+                <span class="material-symbols-rounded">military_tech</span>
+            </div>
+
+            <h3>Cuartos</h3>
+
+            <p>Consulta los partidos de cuartos de final.</p>
+
+            <span class="btn-phase">Ver Partidos</span>
+        </a>
+
+
+        <!-- Semifinal -->
+        <a class="phase-card"
+           href="{{ url_for('routes.consulta_eliminatoria', fase='semifinal') }}">
+
+            <div class="phase-icon">
+                <span class="material-symbols-rounded">workspace_premium</span>
+            </div>
+
+            <h3>Semifinal</h3>
+
+            <p>Consulta las semifinales y sus resultados.</p>
+
+            <span class="btn-phase">Ver Partidos</span>
+        </a>
+
+
+        <!-- Tercer puesto -->
+        <a class="phase-card"
+           href="{{ url_for('routes.consulta_eliminatoria', fase='tercer_puesto') }}">
+
+            <div class="phase-icon">
+                <span class="material-symbols-rounded">award_star</span>
+            </div>
+
+            <h3>Tercer Puesto</h3>
+
+            <p>Consulta el partido por el tercer lugar del torneo.</p>
+
+            <span class="btn-phase">Ver Partidos</span>
+        </a>
+
+
+        <!-- Final -->
+        <a class="phase-card"
+           href="{{ url_for('routes.consulta_eliminatoria', fase='final') }}">
+
+            <div class="phase-icon">
+                <span class="material-symbols-rounded">trophy</span>
+            </div>
+
+            <h3>Final</h3>
+
+            <p>Consulta el partido final y el campeón del Mundial.</p>
+
+            <span class="btn-phase">Ver Partidos</span>
+        </a>
+
+    </section>
+
+</main>
+
+
+<!-- ========================================================= -->
+<!-- LOGOUT MODAL -->
+<!-- ========================================================= -->
+
+<div class="logout-modal" id="logoutModal">
+
+    <div class="logout-box">
+        <h3>¿Seguro que quieres salir?</h3>
+        <p>Si sales ahora, se cerrará tu sesión.</p>
+
+        <div class="logout-actions">
+            <button class="btn-cancel" id="cancelLogout">Continuar</button>
+            <button class="btn-confirm" id="confirmLogout">Salir</button>
+        </div>
+    </div>
+
+</div>
+
+
+<!-- ========================================================= -->
+<!-- FOOTER -->
+<!-- ========================================================= -->
+
+<footer>
+    <p>© 2026 Fondo de Empleados FESANCHO - Plataforma Mundialista</p>
+</footer>
+
+
+<script src="{{ url_for('static', filename='js/consulta_eliminatoria.js') }}" defer></script>
+
+</body>
+</html>

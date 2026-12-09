@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reglas | Polla Mundialista 2026</title>
+
+    <!-- Iconos -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded">
+
+    <!-- CSS REGLAS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
+
+    <!-- CSS REGLAS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/reglas.css') }}">
+    
+       <!-- JS DEL BOTON DE LOGIN  -->
+    <script src="{{ url_for('static', filename='js/index.js') }}" defer></script>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/logo2.png') }}?v=2">
+
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar">
+        <span class="hamburger-btn material-symbols-rounded">menu</span>
+
+        <a href="{{ url_for('routes.inicio') }}" class="logo">
+            <img src="{{ url_for('static', filename='images/logo.png') }}" alt="FESANCHO">
+            <h2>FESANCHO</h2>
+        </a>
+
+        <ul class="links">
+            <li><a href="{{ url_for('routes.inicio') }}">Inicio</a></li>
+            <li><a href="{{ url_for('routes.reglas') }}">Reglas</a></li>
+            <li><a href="{{ url_for('routes.premios') }}">Premios</a></li>
+            <li><a href="{{ url_for('routes.contacto') }}">Contacto</a></li>
+        </ul>
+
+        <button class="login-btn">INGRESAR</button>
+    </nav>
+
+</header>
+
+<div class="blur-bg-overlay"></div>
+
+<main class="rules-page">
+    <div class="rules-container">
+
+        <section class="rules-header">
+    <h1>Reglamento Oficial – Polla Mundialista FIFA 2026</h1>
+    <p>Fondo de Empleados FESANCHO</p>
+    <p style="margin-top: 12px; font-size: 1rem; color: rgba(255,255,255,0.85);">
+    Pronostica, suma puntos y compite por el primer lugar.  
+    <strong style="color:#FFD700;">¡Que gane el mejor!</strong>
+</p>
+
+        </section>
+
+        <section class="rule-card">
+            <h2>1. Participantes</h2>
+            <p>
+                Podrán participar únicamente los empleados afiliados al Fondo de Empleados FESANCHO.
+                Cada participante podrá registrarse con <strong>una sola cuenta</strong>, utilizando su correo institucional.
+            </p>
+        </section>
+
+        <section class="rule-card">
+            <h2>2. Inscripción y Acceso</h2>
+            <ul>
+                <li>La inscripción se realizará exclusivamente a través de la plataforma oficial.</li>
+                <li>El acceso será habilitado únicamente para correos institucionales autorizados.</li>
+                <li>La fecha límite de inscripción será anunciada por los canales oficiales del Fondo.</li>
+                <li>No se permitirán registros posteriores al cierre definido.</li>
+            </ul>
+        </section>
+
+        <section class="rule-card">
+            <h2>3. Modalidad de la Polla</h2>
+            <ul>
+                <li>Los participantes deberán pronosticar el marcador de cada partido del <strong>Mundial FIFA 2026</strong>.</li>
+                <li>La polla incluye: <strong>Fase de Grupos</strong> y <strong>Fase de Eliminación Directa (Llaves)</strong>.</li>
+                <li>Las predicciones se registran por partido y se acumulan en una tabla general.</li>
+                <li>El sistema guardará automáticamente las apuestas realizadas antes del cierre permitido.</li>
+            </ul>
+        </section>
+
+        <section class="rule-card">
+            <h2>4. Tiempo Límite para Apostar</h2>
+            <ul>
+                <li>Las apuestas estarán disponibles hasta <strong>1 hora antes</strong> del inicio oficial del partido.</li>
+                <li>Una vez cumplido el tiempo límite, el partido quedará automáticamente <strong>bloqueado</strong>.</li>
+                <li>Después del cierre no será posible registrar ni modificar predicciones.</li>
+                <li>Si un participante no registra su apuesta a tiempo, obtendrá automáticamente <strong>0 puntos</strong> en ese partido.</li>
+            </ul>
+        </section>
+
+        <section class="rule-card">
+            <h2>5. Predicción Obligatoria del Podio</h2>
+            <p>
+                Todos los participantes deberán registrar su predicción del 
+                <strong>podio del Mundial FIFA 2026 (1°, 2° y 3° lugar)</strong> antes de la fecha límite establecida.
+            </p>
+
+            <ul>
+                <li>La predicción del podio deberá realizarse <strong>antes del 11 de junio de 2026 a las 6:00 a.m. (hora Colombia)</strong>.</li>
+                <li>Una vez alcanzada esta fecha y hora, el sistema <strong>cerrará automáticamente la opción de registrar o modificar la predicción del podio</strong>.</li>
+                <li>Después del cierre, <strong>no será posible realizar nuevas apuestas ni cambios</strong> relacionados con esta predicción.</li>
+                <li>Se recomienda registrar la predicción con anticipación para evitar inconvenientes de último momento.</li>
+            </ul>
+        </section>
+
+        <section class="rule-card">
+            <h2>6. Resultado Oficial Válido</h2>
+            <ul>
+                <li>Para efectos de puntuación, el resultado válido será el marcador en los <strong>90 minutos reglamentarios</strong> (incluyendo tiempo de adición).</li>
+                <li>En la fase de llaves, si el partido termina empatado en los 90 minutos, el empate será válido para asignación de puntos.</li>
+                <li>Los <strong>tiempos extra</strong> y los <strong>penales</strong> no afectarán los puntos de la polla.</li>
+                <li>El avance de equipos en las llaves será definido por el administrador según el resultado oficial FIFA.</li>
+            </ul>
+        </section>
+
+        <section class="rule-card">
+            <h2>7. Sistema de Puntuación por Partido</h2>
+
+            <p>
+                Los puntos se asignarán según la precisión del pronóstico registrado:
+            </p>
+
+            <table class="rules-table">
+                <thead>
+                    <tr>
+                        <th>Pronóstico</th>
+                        <th>Puntos</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Marcador exacto (resultado perfecto)</td>
+                        <td><strong>3</strong></td>
+                    </tr>
+                    <tr>
+                        <td>Ganador o empate correcto (sin marcador exacto)</td>
+                        <td><strong>1</strong></td>
+                    </tr>
+                    <tr>
+                        <td>Pronóstico incorrecto</td>
+                        <td><strong>0</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p style="margin-top: 18px;">
+                <strong>Nota:</strong> El sistema asignará los puntos automáticamente una vez el administrador registre el resultado oficial del partido.
+            </p>
+        </section>
+
+        <section class="rule-card">
+            <h2>8. Apuesta Especial: Podio Mundialista (1°, 2° y 3° Puesto)</h2>
+            <ul>
+                <li>Adicionalmente, cada participante podrá registrar su predicción del <strong>Campeón, Subcampeón y Tercer Puesto</strong>.</li>
+                <li>Esta apuesta especial se podrá registrar únicamente dentro del plazo habilitado por el sistema.</li>
+                <li>Una vez cerrada la fecha límite, la predicción de podio no podrá ser modificada.</li>
+            </ul>
+
+            <table class="rules-table">
+                <thead>
+                    <tr>
+                        <th>Predicción Podio</th>
+                        <th>Puntos</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Campeón correcto</td>
+                        <td><strong>30</strong></td>
+                    </tr>
+                    <tr>
+                        <td>Subcampeón correcto</td>
+                        <td><strong>20</strong></td>
+                    </tr>
+                    <tr>
+                        <td>Tercer puesto correcto</td>
+                        <td><strong>10</strong></td>
+                    </tr>
+                    <tr>
+                        <td>Bonus por acertar los 3 puestos</td>
+                        <td><strong>+20</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p style="margin-top: 18px;">
+                Esta apuesta especial puede marcar la diferencia en la tabla general y se considera uno de los puntos más importantes de la competencia.
+            </p>
+        </section>
+
+        <section class="rule-card">
+            <h2>9. Tabla General de Posiciones</h2>
+            <ul>
+                <li>La tabla general mostrará el puntaje acumulado de cada participante durante todo el torneo.</li>
+                <li>La tabla se actualizará automáticamente después de que el administrador registre los resultados oficiales.</li>
+                <li>En caso de empate en puntaje total, se aplicarán los siguientes criterios:</li>
+                <ul>
+                    <li>Mayor cantidad de marcadores exactos (3 puntos).</li>
+                    <li>Mayor cantidad de aciertos de ganador/empate (1 punto).</li>
+                    <li>Si el empate persiste, el orden se definirá por criterio administrativo.</li>
+                </ul>
+            </ul>
+        </section>
+
+        <section class="rule-card">
+            <h2>10. Fase de Eliminación Directa (Llaves)</h2>
+            <ul>
+                <li>La fase de eliminación directa incluye: <strong>Dieciseisavos, Octavos, Cuartos, Semifinal, Tercer Puesto y Final</strong>.</li>
+                <li>Los partidos serán creados y administrados exclusivamente por el administrador de la plataforma.</li>
+                <li>Los participantes podrán apostar normalmente siguiendo el mismo sistema de puntos y el mismo tiempo límite.</li>
+                <li>El avance oficial de equipos será registrado por el administrador según el torneo FIFA.</li>
+            </ul>
+        </section>
+
+        <section class="rule-card">
+            <h2>11. Juego Limpio y Conducta</h2>
+            <p>
+                La Polla Mundialista está diseñada para fomentar la sana competencia.
+                Cualquier intento de fraude, suplantación de identidad, manipulación del sistema,
+                creación de múltiples cuentas o comportamientos indebidos resultará en la
+                <strong>descalificación inmediata</strong> del participante.
+            </p>
+        </section>
+
+        <section class="rule-card">
+            <h2>12. Premios</h2>
+            <ul>
+                <li>Los premios serán definidos y comunicados oficialmente por el Fondo de Empleados FESANCHO.</li>
+                <li>Los premios no son transferibles ni canjeables por dinero.</li>
+                <li>Solo podrán reclamar premios los participantes que cumplan el reglamento en su totalidad.</li>
+            </ul>
+        </section>
+
+        <section class="rule-card">
+            <h2>13. Aceptación del Reglamento</h2>
+            <p>
+                La participación en la Polla Mundialista FIFA 2026 implica la aceptación completa de estas reglas.
+                El Fondo de Empleados FESANCHO se reserva el derecho de realizar ajustes organizativos si es necesario,
+                garantizando siempre la transparencia y el juego limpio.
+            </p>
+        </section>
+
+
+        <section class="rule-card">
+            <h2>14. Criterio de Desempate</h2>
+            <p>
+                En caso de que dos o más participantes obtengan la misma cantidad de puntos en la tabla general,
+                el desempate se realizará considerando los siguientes criterios en orden:
+            </p>
+
+            <ul>
+                <li>Mayor cantidad de resultados exactos acertados.</li>
+                <li>Mayor cantidad de partidos acertados (ganador o empate).</li>
+                <li>Mejor predicción del podio del Mundial.</li>
+            </ul>
+        </section>
+
+        <section class="rule-card">
+            <h2>15. Decisiones del Sistema</h2>
+            <p>
+                La administración de la plataforma se reserva el derecho de realizar ajustes o correcciones
+                en caso de errores técnicos, inconsistencias en los resultados o situaciones no contempladas
+                en este reglamento.
+            </p>
+
+            <p>
+                Cualquier decisión tomada por la administración con respecto al funcionamiento del sistema
+                o la asignación de puntos será considerada definitiva.
+            </p>
+        </section>
+
+
+
+        
+
+
+    </div>
+</main>
+
+<!-- ================= FORM POPUP ================= -->
+<div class="form-popup">
+
+    <button type="button" class="close-btn material-symbols-rounded">close</button>
+
+    <!-- ================= LOGIN ================= -->
+    <div class="form-box login">
+        <div class="form-details">
+            <h2>Bienvenido</h2>
+            <p>
+                Accede a la <strong>Polla Mundialista 2026</strong><br>
+                exclusiva para los empleados del fondo.
+            </p>
+        </div>
+
+        <!-- Contenido del formulario -->
+        <div class="form-content">
+            <h2>Iniciar Sesión</h2>
+
+            <!-- ================= FORM LOGIN ================= -->
+            <!-- IMPORTANTE:
+                 - No usa action ni method
+                 - Se envía por JS con fetch a /login -->
+            <form id="form-login">
+
+                <!-- Campo correo -->
+                <div class="input-field">
+                    <input type="email" name="correo" required>
+                    <label>Correo institucional</label>
+                </div>
+
+                <!-- Campo contraseña -->
+                <div class="input-field password-field">
+                    <input type="password" name="password" required>
+                    <label>Contraseña</label>
+
+                    <!-- Icono para mostrar/ocultar contraseña -->
+                    <span class="toggle-password material-symbols-rounded">
+                        visibility
+                    </span>
+                </div>
+
+                <!-- Botón enviar login -->
+                <button type="submit">Ingresar</button>
+            </form>
+
+            <!-- Link recuperar contraseña -->
+            <div class="bottom-link">
+                <li>
+                    <a href="{{ url_for('routes.recuperar') }}">
+                        ¿Olvidaste tu contraseña?
+                    </a>
+                </li>
+            </div>
+
+            <!-- Link para cambiar a registro -->
+            <div class="bottom-link">
+                ¿No estás registrado?
+                <a href="#" id="signup-link">Crear cuenta</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= SIGNUP / CÓDIGO ================= -->
+    <div class="form-box signup">
+
+        <div class="form-details">
+            <h2>Únete a la Polla</h2>
+            <p>
+                Acceso exclusivo para empleados<br>
+                del fondo.
+            </p>
+        </div>
+
+        <div class="form-content">
+            <h2>Registro</h2>
+
+            <!-- FORM CORREO -->
+            <form id="form-correo">
+                <div class="input-field">
+                    <input type="email" name="email" required>
+                    <label>Correo institucional</label>
+                </div>
+
+                <div class="policy-text">
+                    <input type="checkbox" id="policy" required>
+                    <label for="policy">
+                        Acepto los
+                        <a href="javascript:void(0);" id="openTerms">términos y condiciones</a>
+                    </label>
+                </div>
+
+                <button type="submit">Enviar código</button>
+            </form>
+
+            <!-- FORM CÓDIGO (OCULTO) -->
+            <form id="form-codigo" style="display:none;">
+                <div class="input-field">
+                    <input type="text" name="codigo" maxlength="6" required>
+                    <label>Código de verificación</label>
+                </div>
+
+                <button type="submit">Verificar código</button>
+            </form>
+
+            <p id="msg" style="margin-top:10px;"></p>
+
+            <div class="bottom-link">
+                ¿Ya tienes cuenta?
+                <a href="#" id="login-link">Iniciar sesión</a>
+            </div>
+        </div>
+    </div>
+
+</div>
+<footer>
+    <p>© 2026 Fondo de Empleados FESANCHO - Plataforma Mundialista</p>
+</footer>
+<!-- ================= MODAL TÉRMINOS Y CONDICIONES ================= -->
+<div id="termsModal" class="terms-modal">
+    <div class="terms-content">
+        <span class="close-terms material-symbols-rounded">close</span>
+
+        <h2>Términos y Condiciones</h2>
+
+        <div class="terms-scroll">
+
+<p>
+Al registrarse y participar en la <strong>Polla Mundialista FESANCHO 2026</strong>, 
+el usuario acepta cumplir las siguientes condiciones:
+</p>
+
+<h3>1. Objeto de la actividad</h3>
+<p>
+La Polla Mundialista es una actividad recreativa organizada por el Fondo de Empleados,
+con el objetivo de fomentar la integración y participación durante la Copa Mundial 2026.
+No constituye una actividad de apuestas comerciales ni tiene fines lucrativos externos.
+</p>
+
+<h3>2. Participantes</h3>
+<p>
+La participación está limitada exclusivamente a empleados activos del Fondo de Empleados.
+El registro es personal e intransferible. Cada participante podrá tener una única cuenta.
+</p>
+
+<h3>3. Registro y veracidad de la información</h3>
+<p>
+El usuario se compromete a suministrar información veraz y actualizada.
+El uso indebido de datos falsos o la suplantación de identidad podrá generar la
+descalificación inmediata de la competencia.
+</p>
+
+<h3>4. Responsabilidad sobre la cuenta</h3>
+<p>
+Cada participante es responsable de la confidencialidad de sus credenciales
+de acceso. La organización no se hace responsable por accesos no autorizados
+derivados del uso inadecuado de la contraseña.
+</p>
+
+<h3>5. Mecánica y asignación de puntajes</h3>
+<p>
+Los puntajes serán asignados conforme al reglamento oficial publicado en la
+sección "Reglas" de la plataforma. Los resultados oficiales del torneo serán
+la única fuente válida para la asignación de puntos.
+</p>
+
+<h3>6. Cierre de pronósticos</h3>
+<p>
+Los pronósticos deberán realizarse antes del inicio de cada partido.
+Una vez iniciado el encuentro, no será posible modificar el resultado registrado.
+</p>
+
+<h3>7. Premios</h3>
+<p>
+Los premios y reconocimientos serán otorgados según las condiciones
+establecidas en la sección "Premios". La organización podrá realizar
+verificaciones antes de entregar cualquier incentivo.
+</p>
+
+<h3>8. Conducta y juego limpio</h3>
+<p>
+Se espera que todos los participantes actúen con respeto y transparencia.
+Cualquier intento de manipulación del sistema, vulneración de la plataforma
+o conducta indebida podrá implicar la exclusión inmediata.
+</p>
+
+<h3>9. Tratamiento de datos personales</h3>
+<p>
+La información suministrada será utilizada exclusivamente para la gestión
+administrativa de la competencia, control de participantes y asignación
+de resultados. No será compartida con terceros externos al Fondo.
+</p>
+
+<h3>10. Modificaciones</h3>
+<p>
+La organización podrá realizar ajustes a estos términos o al reglamento
+cuando sea necesario para garantizar transparencia, equidad y correcto
+funcionamiento de la actividad.
+</p>
+
+<h3>11. Soporte y contacto</h3>
+<p>
+Si el participante presenta dificultades técnicas, dudas sobre puntajes
+o requiere asistencia, deberá dirigirse al apartado "Soporte" o "Contacto"
+dentro de la plataforma y comunicarse con alguno de los responsables allí
+indicados.
+</p>
+
+<p>
+La participación en la Polla Mundialista implica la aceptación total de
+los presentes Términos y Condiciones.
+</p>
+
+        </div>
+
+        <button id="acceptTermsBtn">Entendido</button>
+    </div>
+</div>
+</body>
+</html>
+

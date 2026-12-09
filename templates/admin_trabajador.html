@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin | Usuarios</title>
+
+    <!-- GOOGLE FONT -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- ICONS -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin_trabajador.css') }}">
+
+    <!-- JS -->
+    <script src="{{ url_for('static', filename='js/admin_trabajador.js') }}" defer></script>
+
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/logo2.png') }}?v=2">
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+
+    <div class="sidebar-header">
+        <a href="#" class="sidebar-logo">
+            <span class="material-symbols-rounded">sports_soccer</span>
+            <div>
+                <h2>Admin</h2>
+                <p>Mundial 2026</p>
+            </div>
+        </a>
+
+        <button class="sidebar-toggle" id="sidebarToggle">
+            <span class="material-symbols-rounded">menu</span>
+        </button>
+    </div>
+
+    <ul class="sidebar-menu">
+
+        <li>
+            <a href="/admin/dashboard" class="{{ 'active' if request.path == '/admin/dashboard' else '' }}">
+                <span class="material-symbols-rounded">space_dashboard</span>
+                Panel Principal
+            </a>
+        </li>
+
+        <li>
+            <a href="/admin/usuarios" class="{{ 'active' if request.path == '/admin/usuarios' else '' }}">
+                <span class="material-symbols-rounded">group</span>
+                Usuarios
+            </a>
+        </li>
+
+        
+        <li>
+            <a href="/admin/trabajador" class="{{ 'active' if request.path == '/admin/trabajador' else '' }}">
+                <span class="material-symbols-rounded">group</span>
+                Trabajador
+            </a>
+        </li>
+
+            <li>
+                <a href="/admin/partidos" >
+                    <span class="material-symbols-rounded">sports_soccer</span>
+                    Todos los Partidos
+                </a>
+            </li>
+
+       <li>
+            <a href="/admin/podio_real">
+                <span class="material-symbols-rounded">trophy</span>
+                Campeón
+            </a>
+        </li>
+
+        <li>
+            <a href="/admin/configuracion" class="{{ 'active' if request.path == '/admin/configuracion' else '' }}">
+                <span class="material-symbols-rounded">settings</span>
+                Configuración
+            </a>
+        </li>
+
+    </ul>
+
+    <div class="sidebar-footer">
+        <button class="logout-btn" id="logoutBtn">
+            <span class="material-symbols-rounded">logout</span>
+            Salir Del Modo Administrador
+        </button>
+    </div>
+
+</aside>
+
+    <!-- MAIN -->
+    <main class="main-content" id="mainContent">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <h1>Creacion de Trabajadores</h1>
+                <p>Crear trabajadores autorizados en el sistema.</p>
+            </div>
+
+            <div class="topbar-right">
+                <div class="admin-profile">
+                    <div class="admin-avatar">
+                        <span class="material-symbols-rounded">admin_panel_settings</span>
+                    </div>
+
+                    <div class="admin-info">
+                        <h3 id="adminNombre">{{ admin_nombre }}</h3>
+                        <p id="adminCorreo">{{ admin_correo }}</p>
+                    </div>
+                </div>
+            </div>
+
+        </header>
+
+
+        <!-- CARD FORM -->
+        <section class="form-section">
+
+            <div class="form-card">
+
+                <div class="form-title">
+                    <span class="material-symbols-rounded">person_add</span>
+                    <div>
+                        <h2>Crear Trabajador</h2>
+                        <p>Registra un nuevo trabajador autorizado en la tabla Trabajador.</p>
+                    </div>
+                </div>
+
+                <form id="formTrabajador" autocomplete="off">
+
+                    <div class="form-grid">
+
+                        <div class="input-box">
+                            <label>Primer Nombre</label>
+                            <div class="input-icon">
+                                <span class="material-symbols-rounded">badge</span>
+                                <input type="text" id="nombre1" placeholder="Ej: Brian" required>
+                            </div>
+                        </div>
+
+                        <div class="input-box">
+                            <label>Primer Apellido</label>
+                            <div class="input-icon">
+                                <span class="material-symbols-rounded">badge</span>
+                                <input type="text" id="apellido1" placeholder="Ej: Ramírez" required>
+                            </div>
+                        </div>
+
+                        <div class="input-box full">
+                            <label>Correo Institucional</label>
+                            <div class="input-icon">
+                                <span class="material-symbols-rounded">mail</span>
+                                <input type="email" id="correo" placeholder="Ej: usuario@empresa.com" required>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-submit">
+                            <span class="material-symbols-rounded">save</span>
+                            Guardar Trabajador
+                        </button>
+
+                        <button type="button" class="btn-clear" id="btnClear">
+                            <span class="material-symbols-rounded">delete</span>
+                            Limpiar
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+        <!-- TABLE SECTION -->
+        <section class="table-section">
+            <h2 class="section-title">Últimos trabajadores creados</h2>
+
+            <div class="table-card">
+                <div class="table-header" style="margin-bottom:12px;">
+    <input 
+        type="text" 
+        id="buscadorTrabajador" 
+        placeholder="Buscar por nombre, apellido o correo..." 
+        class="input-search"
+        style="width:100%; padding:10px 14px; border-radius:12px; border:1px solid rgba(255,215,0,0.25); background:rgba(0,0,0,0.55); color:#fff; outline:none;"
+    >
+</div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Apellido</th>
+                            <th>Correo</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tablaTrabajadores">
+                        <!-- JS -->
+                    </tbody>
+                </table>
+                <div class="pagination" id="pagination">
+    <button id="prevPage">&laquo; Anterior</button>
+    <span id="currentPage">1</span>
+    <button id="nextPage">Siguiente &raquo;</button>
+</div>
+
+            </div>
+        </section>
+
+
+        <footer class="admin-footer">
+            <p>© 2026 Fondo de Empleados FESANCHO - Gestión de Usuarios</p>
+        </footer>
+
+    </main>
+
+
+    <!-- MODAL LOGOUT -->
+    <div class="logout-modal" id="logoutModal">
+        <div class="logout-box">
+            <h3>¿Seguro que quieres salir?</h3>
+            <p>Se cerrará la sesión del administrador.</p>
+
+            <div class="logout-actions">
+                <button class="btn-cancel" id="cancelLogout">Cancelar</button>
+                <button class="btn-confirm" id="confirmLogout">Salir</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- BOTÓN FLOTANTE SIDEBAR -->
+    <button class="sidebar-fab" id="sidebarFab">
+        <span class="material-symbols-rounded">menu</span>
+    </button>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast">
+        <span class="material-symbols-rounded toast-icon" id="toastIcon">check_circle</span>
+        <p id="toastMsg">Mensaje</p>
+    </div>
+<!-- MODAL EDITAR TRABAJADOR -->
+<div class="logout-modal" id="editModal">
+    <div class="logout-box" style="width:400px;">
+
+        <h3 style="margin-bottom:15px;">Editar Trabajador</h3>
+
+        <form id="formEditarTrabajador">
+
+            <input type="hidden" id="editId">
+
+            <div class="input-box" style="margin-bottom:10px;">
+                <label>Nombre</label>
+                <div class="input-icon">
+                    <span class="material-symbols-rounded">badge</span>
+                    <input type="text" id="editNombre" required>
+                </div>
+            </div>
+
+            <div class="input-box" style="margin-bottom:10px;">
+                <label>Apellido</label>
+                <div class="input-icon">
+                    <span class="material-symbols-rounded">badge</span>
+                    <input type="text" id="editApellido" required>
+                </div>
+            </div>
+
+            <div class="input-box" style="margin-bottom:15px;">
+                <label>Correo</label>
+                <div class="input-icon">
+                    <span class="material-symbols-rounded">mail</span>
+                    <input type="email" id="editCorreo" required>
+                </div>
+            </div>
+
+            <div class="form-actions" style="justify-content:center;">
+                <button type="submit" class="btn-submit">
+                    <span class="material-symbols-rounded">save</span>
+                    Guardar
+                </button>
+
+                <button type="button" class="btn-clear" id="cancelEdit">
+                    Cancelar
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+</body>
+
+</html>

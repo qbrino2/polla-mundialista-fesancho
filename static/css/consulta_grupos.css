@@ -1,0 +1,568 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    background: #0a0a0a;
+    color: white;
+    min-height: 100vh;
+    padding-top: 95px; 
+}
+
+
+/* ==============================
+   HEADER / NAVBAR
+============================== */
+header {
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 999;
+    padding: 12px 18px;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 215, 0, 0.15);
+}
+
+.navbar {
+    max-width: 1300px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* LOGO */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: #fff;
+}
+
+.logo img {
+    width: 55px;
+}
+
+.logo-text h2 {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: #FFD700;
+}
+
+.logo-text p {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.65);
+    margin-top: -4px;
+}
+
+/* LINKS */
+.nav-links {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.8);
+    font-weight: 600;
+    font-size: 1rem;
+    transition: 0.25s;
+    position: relative;
+}
+
+.nav-links a:hover {
+    color: #FFD700;
+}
+
+.nav-links a.active {
+    color: #FFD700;
+}
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    bottom: -6px;
+    left: 0;
+    width: 0%;
+    height: 3px;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #FFD700, #ffb700);
+    transition: 0.3s;
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+    width: 100%;
+}
+
+/* LOGOUT BTN */
+.btn-logout {
+    padding: 10px 18px;
+    border-radius: 10px;
+    border: none;
+    background: linear-gradient(135deg, #FFD700, #ffb700);
+    color: #111;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.btn-logout:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(135deg, #fff2a8, #FFD700);
+}
+
+/* MAIN */
+.main-container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+    padding: 30px 0;
+}
+
+.page-title {
+    margin-bottom: 20px;
+}
+
+.page-title h1 {
+    font-size: 32px;
+    font-weight: 800;
+    color: #ffd700;
+}
+
+.page-title p {
+    opacity: 0.8;
+    margin-top: 5px;
+}
+
+/* ALERT */
+.alert-box {
+    background: rgba(255, 215, 0, 0.08);
+    border: 1px solid rgba(255, 215, 0, 0.2);
+    border-radius: 14px;
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.alert-box span {
+    color: #ffd700;
+    font-size: 28px;
+}
+
+/* FILTER */
+.filters-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.filters-box label {
+    font-weight: 600;
+    color: #ffd700;
+}
+
+.filters-box select {
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 215, 0, 0.3);
+    background: rgba(30, 30, 30, 0.9);
+    color: white;
+    outline: none;
+}
+
+/* ==============================
+   MATCHES GRID
+============================== */
+.matches-grid {
+    display: grid;
+    gap: 22px;
+    grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+}
+
+/* ==============================
+   MATCH CARD BASE
+============================== */
+
+.match-card {
+    position: relative;
+    background: linear-gradient(145deg, #0f0f0f, #141414);
+    border-radius: 20px;
+    border: 2px solid rgba(255, 215, 0, 0.15);
+    overflow: hidden;
+    box-shadow: 
+        0 15px 35px rgba(0, 0, 0, 0.6),
+        inset 0 0 0 1px rgba(255, 215, 0, 0.05);
+    transition: all 0.35s ease;
+}
+
+/* Hover normal */
+.match-card:hover {
+    transform: translateY(-6px);
+    border: 2px solid rgba(255, 215, 0, 0.4);
+    box-shadow: 
+        0 25px 55px rgba(0, 0, 0, 0.8),
+        0 0 25px rgba(255, 215, 0, 0.18);
+}
+
+/* ==============================
+   ESTADO GANÓ (VERDE)
+============================== */
+
+.match-card.win {
+    border: 2px solid #00ff88;
+    box-shadow:
+        0 0 25px rgba(0, 255, 136, 0.4),
+        0 20px 50px rgba(0, 0, 0, 0.8);
+}
+
+/* ==============================
+   ESTADO PERDIÓ (ROJO)
+============================== */
+
+.match-card.lose {
+    border: 2px solid #ff3b3b;
+    box-shadow:
+        0 0 25px rgba(255, 59, 59, 0.4),
+        0 20px 50px rgba(0, 0, 0, 0.8);
+}
+
+/* ==============================
+   TOP SECTION
+============================== */
+
+.match-top {
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(90deg, #0a0a0a, #111);
+    border-bottom: 1px solid rgba(255, 215, 0, 0.15);
+}
+
+.match-top h3 {
+    font-size: 1rem;
+    font-weight: 900;
+    color: #fff;
+    letter-spacing: 0.4px;
+}
+
+.match-top span {
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: #FFD700;
+    padding: 5px 12px;
+    border-radius: 20px;
+    background: rgba(255, 215, 0, 0.08);
+    border: 1px solid rgba(255, 215, 0, 0.25);
+}
+
+/* ==============================
+   BODY
+============================== */
+
+.match-body {
+    padding: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.team {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 40%;
+}
+
+.team img {
+    width: 44px;
+    height: 32px;
+    border-radius: 6px;
+    object-fit: cover;
+    border: 1px solid rgba(255, 215, 0, 0.3);
+}
+
+.team p {
+    font-weight: 800;
+    font-size: 1.05rem;
+    color: rgba(255, 255, 255, 0.95);
+}
+
+/* ==============================
+   SCORE BOX
+============================== */
+
+.score-box {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: rgba(255, 215, 0, 0.06);
+    padding: 12px 20px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 215, 0, 0.25);
+}
+
+.score-box span {
+    font-weight: 900;
+    font-size: 1.4rem;
+    color: #FFD700;
+}
+
+.score {
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: #FFD700;
+    text-shadow: 0 0 8px rgba(255, 215, 0, 0.4);
+}
+
+/* ==============================
+   FOOTER
+============================== */
+
+.match-footer {
+    padding: 16px 20px;
+    border-top: 1px solid rgba(255, 215, 0, 0.15);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+    background: rgba(0, 0, 0, 0.75);
+}
+
+.match-footer p {
+    color: rgba(255, 255, 255, 0.75);
+    font-weight: 600;
+}
+
+.match-footer b {
+    color: #FFD700;
+    font-weight: 900;
+    font-size: 1rem;
+}
+
+/* ==============================
+   EFECTO PUNTOS PERFECTOS (opcional)
+============================== */
+
+.match-card.perfect {
+    border: 1px solid #FFD700;
+    box-shadow:
+        0 0 30px rgba(255, 215, 0, 0.5),
+        0 20px 50px rgba(0, 0, 0, 0.8);
+}
+/* ==============================
+   RESPONSIVE
+============================== */
+@media (max-width: 850px) {
+    .nav-links {
+        display: none;
+    }
+
+    .logo-text p {
+        display: none;
+    }
+
+    .matches-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .team {
+        width: auto;
+    }
+}
+/* ==============================
+   FOOTER
+============================== */
+footer {
+    text-align: center;
+    padding: 18px 0;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.55);
+    border-top: 1px solid rgba(255, 215, 0, 0.10);
+    margin-top: 30px;
+}
+
+
+/* ==============================
+   MODAL LOGOUT CONFIRMACION
+============================== */
+.logout-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.25s ease;
+}
+
+.logout-modal.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.logout-box {
+    background: #111;
+    border: 2px solid #f5c400;
+    padding: 18px 20px;
+    width: 320px;
+    border-radius: 14px;
+    text-align: center;
+    box-shadow: 0px 0px 25px rgba(245, 196, 0, 0.25);
+    transform: scale(0.9);
+    transition: 0.25s ease;
+}
+
+.logout-modal.active .logout-box {
+    transform: scale(1);
+}
+
+.logout-box h3 {
+    font-size: 16px;
+    color: #fff;
+    margin-bottom: 8px;
+}
+
+.logout-box p {
+    font-size: 13px;
+    color: #ccc;
+    margin-bottom: 15px;
+}
+
+.logout-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.logout-actions button {
+    border: none;
+    padding: 9px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.btn-cancel {
+    background: #222;
+    color: #fff;
+    border: 1px solid #444;
+}
+
+.btn-cancel:hover {
+    background: #333;
+}
+
+.btn-confirm {
+    background: #f5c400;
+    color: #111;
+}
+
+.btn-confirm:hover {
+    background: #ffd500;
+}
+
+/* ==============================
+   FOOTER
+============================== */
+footer {
+    text-align: center;
+    padding: 18px 0;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.55);
+    border-top: 1px solid rgba(255, 215, 0, 0.10);
+    margin-top: 30px;
+}
+/* ==============================
+   SCROLLBAR GLOBAL (PÁGINA ENTERA)
+============================== */
+body::-webkit-scrollbar {
+    width: 10px;
+}
+
+body::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+}
+
+body::-webkit-scrollbar-thumb {
+    background: rgba(255, 215, 0, 0.45);
+    border-radius: 12px;
+}
+
+body::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 215, 0, 0.75);
+}
+
+
+.match-card {
+    animation: fadeInMatch 0.35s ease forwards;
+}
+
+@keyframes fadeInMatch {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.match-body {
+    position: relative;
+}
+
+.match-body::after {
+    content: "";
+    position: absolute;
+    height: 60%;
+    width: 1px;
+    background: rgba(255, 215, 0, 0.12);
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.match-card:hover {
+    box-shadow:
+        0 0 35px rgba(255, 215, 0, 0.25),
+        0 20px 60px rgba(0,0,0,0.9);
+}
+
+.estado-badge {
+    padding: 4px 12px;
+    border-radius: 14px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: capitalize;
+}
+
+.estado-badge.jugado {
+    background: rgba(0,255,136,0.15);
+    color: #00ff99;
+}
+
+.estado-badge.pendiente {
+    background: rgba(255,215,0,0.12);
+    color: #ffd700;
+}

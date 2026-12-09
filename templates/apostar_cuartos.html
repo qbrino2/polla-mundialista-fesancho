@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuartos de Final | Fase Eliminatoria - Plataforma Oficial Polla Mundialista 2026 - FESANCHO</title>
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/apostar_eliminatorias.css') }}">
+
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/logo2.png') }}?v=2">
+</head>
+
+<body data-fase="cuartos">
+
+<!-- TOAST -->
+<div id="toast-overlay" class="toast-overlay hidden"></div>
+<div id="toast" class="toast hidden">
+    <span id="toast-close" class="toast-close material-symbols-rounded">close</span>
+    <span id="toast-text"></span>
+</div>
+
+<!-- MODAL LOGOUT -->
+<div class="logout-modal" id="logoutModal">
+    <div class="logout-box">
+        <span class="material-symbols-rounded" style="font-size: 40px; color: #FFAA00; margin-bottom: 10px;">logout</span>
+        <h3>Cerrar sesión</h3>
+        <p>¿Confirma que desea finalizar su sesión?</p>
+        <div class="logout-actions">
+            <button class="btn-cancel" id="cancelLogout">Cancelar</button>
+            <button class="btn-confirm" id="confirmLogout">Cerrar sesión</button>
+        </div>
+    </div>
+</div>
+
+<header>
+    <nav class="navbar">
+        <a href="{{ url_for('routes.inicio') }}" class="logo">
+            <img src="{{ url_for('static', filename='images/logo.png') }}" alt="FESANCHO">
+            <div class="logo-text">
+                <h2>FESANCHO</h2>
+                <p>Polla Mundialista 2026</p>
+            </div>
+        </a>
+
+        <ul class="nav-links">
+            <li><a href="{{ url_for('routes.home') }}">Inicio</a></li>
+            <li><a href="{{ url_for('routes.grupos') }}">Fase de Grupos</a></li>
+            <li><a href="{{ url_for('routes.fases') }}">Fases para Apostar</a></li> 
+            <li><a href="#" class="active">Cuartos de Final</a></li>
+        </ul>
+
+        <button class="btn-logout" id="logoutBtn">
+            <span class="material-symbols-rounded" style="font-size: 18px; margin-right: 5px;">logout</span>
+            Cerrar sesión
+        </button>
+    </nav>
+</header>
+
+<main class="main-container">
+
+    <!-- PERFIL -->
+    <section class="top-info">
+        <div class="profile-box">
+            <div class="avatar">
+                <span class="material-symbols-rounded">person</span>
+            </div>
+
+            <div class="profile-data">
+                <h2>Bienvenido(a), <span class="user-name">{{ nombre }}</span></h2>
+                <p class="user-mail">{{ correo }}</p>
+                <p>
+                    <span class="material-symbols-rounded" style="font-size: 16px; vertical-align: middle;">info</span> 
+                    Las apuestas podrán registrarse hasta <b>1 hora antes</b> del inicio oficial de cada encuentro.
+                </p>
+            </div>
+
+            <div class="points-box">
+                <h3>{{ puntos }}</h3>
+                <p>Puntaje acumulado</p>
+            </div>
+        </div>
+
+        <button class="save-btn" id="saveBtn">
+            <span class="material-symbols-rounded">save</span>
+            Registrar predicciones
+        </button>
+    </section>
+
+    <!-- TÍTULO -->
+    <section class="group-title">
+        <h1 class="fase-title" style="color: #ffaa00; text-shadow: 0 0 8px rgba(255,170,0,0.7);">CUARTOS DE FINAL</h1>
+        
+        <div style="margin-top: 15px; display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
+            <div style="background: rgba(255, 170, 0, 0.08); padding: 8px 16px; border-radius: 30px; border: 1px solid rgba(255, 170, 0, 0.2);">
+                <span class="material-symbols-rounded" style="font-size: 18px; vertical-align: middle; color: #FFAA00;">sports_soccer</span>
+                <span style="font-weight: 600;">4 ENCUENTROS OFICIALES</span>
+            </div>
+            <div style="background: rgba(255, 170, 0, 0.08); padding: 8px 16px; border-radius: 30px; border: 1px solid rgba(255, 170, 0, 0.2);">
+                <span class="material-symbols-rounded" style="font-size: 18px; vertical-align: middle; color: #FFAA00;">groups</span>
+                <span style="font-weight: 600;">8 SELECCIONES PARTICIPANTES</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- PARTIDOS - Grid específico para cuartos (2 columnas) -->
+    <section class="matches-grid" id="matchesGrid" style="grid-template-columns: repeat(2, 1fr);">
+        <script type="application/json" id="partidos-data">
+            {{ partidos | tojson }}
+        </script>
+    </section>
+
+   <!-- INFORMACIÓN ADICIONAL -->
+    <div style="margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+        
+        <div style="background: rgba(255, 255, 255, 0.02); border-radius: 16px; padding: 20px; text-align: center; border: 1px solid rgba(255, 170, 0, 0.1);">
+            <span class="material-symbols-rounded" style="font-size: 32px; color: #FFAA00;">schedule</span>
+            <h3 style="font-size: 1.2rem; margin: 10px 0 5px;">Formato de Competencia</h3>
+            <p style="color: rgba(255,255,255,0.6); font-size: 0.9rem;">
+                Encuentros únicos a 90 minutos reglamentarios. En caso de empate, se procederá a tiempo extra y definición por penales.
+            </p>
+        </div>
+        
+        <div style="background: rgba(255, 255, 255, 0.02); border-radius: 16px; padding: 20px; text-align: center; border: 1px solid rgba(255, 170, 0, 0.1);">
+            <span class="material-symbols-rounded" style="font-size: 32px; color: #FFAA00;">emoji_events</span>
+            <h3 style="font-size: 1.2rem; margin: 10px 0 5px;">Clasificación Oficial</h3>
+            <p style="color: rgba(255,255,255,0.6); font-size: 0.9rem;">
+                Los 4 equipos vencedores avanzarán a la fase de Semifinales del torneo.
+            </p>
+        </div>
+        
+        <div style="background: rgba(255, 255, 255, 0.02); border-radius: 16px; padding: 20px; text-align: center; border: 1px solid rgba(255, 170, 0, 0.1);">
+            <span class="material-symbols-rounded" style="font-size: 32px; color: #e29805;">insights</span>
+            <h3 style="font-size: 1.2rem; margin: 10px 0 5px;">Sistema de Puntuación</h3>
+            <p style="color: rgba(255,255,255,0.6); font-size: 0.9rem;">
+                Acierte el marcador exacto y acumule puntos estratégicos que fortalecerán su posición en la clasificación general.
+            </p>
+        </div>
+    </div>
+        
+    <div id="confetti-container" style="display: none;"></div>
+
+</main>
+
+<footer>
+    <p>© 2026 Fondo de Empleados FESANCHO | Plataforma Oficial Polla Mundialista | Cuartos de Final</p>
+</footer>
+
+<script src="{{ url_for('static', filename='js/apostar_eliminatorias.js') }}" defer></script>
+
+</body>
+</html>

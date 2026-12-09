@@ -1,0 +1,873 @@
+/* =====================================================
+   GOOGLE FONT
+   ===================================================== */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap");
+
+/* =====================================================
+   RESET
+   ===================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    width: 100%;
+    background: #000 url("../images/tablageneral.jpg") center/cover no-repeat;
+    overflow-x: hidden;
+}
+
+/* =====================================================
+   GLOBAL OVERLAY (DARK EFFECT)
+   ===================================================== */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.72);
+    z-index: -1;
+}
+
+/* =====================================================
+   HEADER + NAVBAR
+   ===================================================== */
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 999;
+    transition: 0.35s ease;
+}
+
+/* Navbar wrapper */
+.navbar {
+    max-width: 1300px;
+    margin: auto;
+    padding: 14px 22px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    border-radius: 10px;
+
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(15px);
+
+    border: 1px solid rgba(255, 215, 0, 0.12);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.65);
+
+    transition: 0.35s ease;
+}
+
+/* Navbar smaller on scroll */
+header.scrolled .navbar {
+    padding: 12px 20px;
+    background: rgba(0, 0, 0, 0.78);
+    border-color: rgba(255, 215, 0, 0.25);
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.75);
+}
+
+/* Hide navbar on scroll down */
+header.hide-navbar {
+    transform: translateY(-130%);
+}
+
+/* Logo */
+.navbar .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+}
+
+.navbar .logo img {
+    width: 65px;
+    transition: 0.3s ease;
+}
+
+header.scrolled .logo img {
+    width: 55px;
+}
+
+.navbar .logo h2 {
+    color: #fff;
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+/* Links */
+.navbar .links {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+}
+
+.navbar .links a {
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 1.05rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.25s ease;
+    position: relative;
+}
+
+/* underline hover */
+.navbar .links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -7px;
+    width: 0%;
+    height: 2px;
+    background: linear-gradient(90deg, #FFD700, #ffb700);
+    transition: 0.3s ease;
+}
+
+.navbar .links a:hover {
+    color: #FFD700;
+}
+
+.navbar .links a:hover::after {
+    width: 100%;
+}
+
+/* Login button */
+.navbar .login-btn {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #FFD700, #ffb700);
+    color: #111;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.3s ease;
+    box-shadow: 0 10px 25px rgba(255, 215, 0, 0.25);
+}
+
+.navbar .login-btn:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(135deg, #fff1a3, #FFD700);
+    box-shadow: 0 18px 40px rgba(255, 215, 0, 0.35);
+}
+
+/* Hamburger icon */
+.navbar .hamburger-btn {
+    display: none;
+    font-size: 2rem;
+    color: #FFD700;
+    cursor: pointer;
+}
+
+/* =====================================================
+   RESPONSIVE NAVBAR MENU
+   ===================================================== */
+@media (max-width: 950px) {
+    .navbar .hamburger-btn {
+        display: block;
+    }
+
+    .navbar .links {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+
+        background: rgba(0, 0, 0, 0.95);
+        backdrop-filter: blur(18px);
+
+        transform: translateX(-100%);
+        transition: 0.35s ease;
+        z-index: 999;
+    }
+
+    .navbar .links.show-menu {
+        transform: translateX(0);
+    }
+
+    .navbar .links a {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: #fff;
+    }
+
+    .navbar .links a:hover {
+        color: #FFD700;
+    }
+}
+
+
+
+
+/* =====================================================
+   FORM POPUP BACKGROUND
+   ===================================================== */
+.blur-bg-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.35s ease;
+    z-index: 50;
+}
+
+.show-popup .blur-bg-overlay {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* =====================================================
+   FORM POPUP
+   ===================================================== */
+.form-popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    max-width: 780px;
+    transform: translate(-50%, -60%) scale(0.95);
+
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(16px);
+    border-radius: 22px;
+    overflow: hidden;
+
+    opacity: 0;
+    pointer-events: none;
+
+    transition: 0.35s ease;
+    z-index: 1000;
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.85);
+}
+
+
+.show-popup .form-popup {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+/* Close Button */
+.form-popup .close-btn {
+    position: absolute;
+    top: 16px;
+    right: 18px;
+    font-size: 22px;
+    cursor: pointer;
+    color: #666;
+    transition: 0.25s;
+    z-index: 10;
+}
+
+.form-popup .close-btn:hover {
+    color: #e63946;
+    transform: rotate(90deg);
+}
+
+/* =====================================================
+   FORM STRUCTURE
+   ===================================================== */
+.form-box {
+    display: flex;
+    width: 100%;
+}
+
+/* LEFT SIDE DETAILS */
+.form-box .form-details {
+    width: 45%;
+    padding: 45px 30px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 16px;
+
+    position: relative;
+    text-align: center;
+    color: #FFD700;
+}
+
+.form-box .form-details::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+}
+
+.form-box .form-details * {
+    position: relative;
+    z-index: 1;
+}
+
+.form-box .form-details h2 {
+    font-size: 2.2rem;
+    font-weight: 900;
+}
+
+.form-box .form-details p {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+/* Right Side Content */
+.form-content {
+    width: 55%;
+    padding: 55px 45px;
+}
+
+.form-content h2 {
+    text-align: center;
+    margin-bottom: 28px;
+    font-size: 1.9rem;
+    font-weight: 900;
+    color: #111;
+}
+
+/* =====================================================
+   INPUTS
+   ===================================================== */
+.input-field {
+    position: relative;
+    margin-bottom: 22px;
+}
+
+.input-field input {
+    width: 100%;
+    padding: 16px 14px;
+    border-radius: 12px;
+    border: 1px solid #ddd;
+    background: #fafafa;
+    font-size: 0.95rem;
+    outline: none;
+    transition: 0.25s ease;
+}
+
+.input-field input:focus {
+    border-color: #FFD700;
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(255, 215, 0, 0.18);
+}
+
+.input-field label {
+    position: absolute;
+    top: 50%;
+    left: 14px;
+    transform: translateY(-50%);
+    font-size: 0.85rem;
+    color: #666;
+    background: #fff;
+    padding: 0 6px;
+    transition: 0.25s ease;
+    pointer-events: none;
+}
+
+.input-field input:focus ~ label,
+.input-field input:valid ~ label {
+    top: -9px;
+    font-size: 0.75rem;
+    color: #c99700;
+}
+
+/* Password icon */
+.toggle-password {
+    position: absolute;
+    top: 50%;
+    right: 14px;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: #777;
+    transition: 0.2s ease;
+}
+
+.toggle-password:hover {
+    color: #111;
+}
+
+/* =====================================================
+   POLICY CHECKBOX
+   ===================================================== */
+.policy-text {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+    font-size: 0.9rem;
+    color: #333;
+}
+
+.policy-text a {
+    color: #c99700;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.policy-text a:hover {
+    text-decoration: underline;
+}
+
+/* =====================================================
+   FORM BUTTONS
+   ===================================================== */
+form button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 8px;
+
+    border: none;
+    border-radius: 14px;
+
+    background: linear-gradient(135deg, #111, #2c2c2c);
+    color: #FFD700;
+
+    font-weight: 900;
+    font-size: 1rem;
+    cursor: pointer;
+
+    transition: 0.3s ease;
+}
+
+form button:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(135deg, #FFD700, #ffb700);
+    color: #111;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.55);
+}
+
+/* bottom links */
+.bottom-link {
+    margin-top: 22px;
+    text-align: center;
+    font-size: 0.9rem;
+    color: #333;
+}
+
+.bottom-link a {
+    color: #c99700;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.bottom-link a:hover {
+    text-decoration: underline;
+}
+
+/* =====================================================
+   LOGIN / SIGNUP SWITCH
+   ===================================================== */
+.form-popup .login {
+    display: flex;
+}
+
+.form-popup .signup {
+    display: none;
+}
+
+.form-popup.show-signup .login {
+    display: none;
+}
+
+.form-popup.show-signup .signup {
+    display: flex;
+}
+
+/* =====================================================
+   BACKGROUND IMAGES FOR FORMS
+   ===================================================== */
+.login .form-details {
+    background: url("../images/login-img.jpg") center/cover no-repeat;
+}
+
+.signup .form-details {
+    background: url("../images/signupimg.png") center/cover no-repeat;
+}
+
+/* =====================================================
+   RESPONSIVE FORM POPUP
+   ===================================================== */
+@media (max-width: 850px) {
+    .form-box .form-details {
+        display: none;
+    }
+
+    .form-content {
+        width: 100%;
+        padding: 45px 30px;
+    }
+
+    .form-popup {
+        width: 95%;
+    }
+}
+
+
+/* ================= PUBLIC RANKING ================= */
+
+.public-ranking {
+    max-width: 1100px;
+    margin: 140px auto 60px;
+    padding: 0 20px;
+}
+
+.public-ranking-title {
+    text-align: center;
+    font-size: 2.6rem;
+    font-weight: 900;
+    color: #FFD700;
+    margin-bottom: 45px;
+    letter-spacing: 2px;
+}
+
+/* TABLE */
+
+.public-ranking-table {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* ROW */
+
+.public-ranking-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 20px 24px;
+    border-radius: 18px;
+
+    background: linear-gradient(
+        180deg,
+        rgba(255,255,255,.05),
+        rgba(0,0,0,.55)
+    );
+
+    border: 1px solid rgba(255,215,0,.15);
+
+    transition: .28s ease;
+}
+
+.public-ranking-row:hover {
+    transform: translateX(6px);
+    box-shadow: 0 12px 40px rgba(0,0,0,.65);
+}
+
+/* LEFT */
+
+.public-rank-left {
+    display: flex;
+    gap: 22px;
+    align-items: center;
+}
+
+.public-rank-pos {
+    font-weight: 900;
+    color: #FFD700;
+    font-size: 1.3rem;
+}
+
+.public-rank-name {
+    font-weight: 700;
+    color: white;
+}
+
+/* POINTS */
+
+.public-rank-points {
+    font-weight: 800;
+    color: #FFD700;
+}
+
+/* TOP 3 */
+
+.public-ranking-row.top1 {
+    border: 1px solid rgba(255,215,0,.85);
+    box-shadow: 0 0 40px rgba(255,215,0,.25);
+}
+
+.public-ranking-row.top2 {
+    border: 1px solid rgba(192,192,192,.6);
+}
+
+.public-ranking-row.top3 {
+    border: 1px solid rgba(205,127,50,.6);
+}
+
+/* ================= HEADER PUBLIC RANKING ================= */
+
+.public-ranking-title {
+    text-align: center;
+    font-size: 2.4rem;
+    font-weight: 800;
+    color: #FFD700;
+    letter-spacing: 1px;
+    margin-bottom: 18px;
+}
+
+.public-ranking-description {
+    max-width: 900px;
+    margin: auto;
+    text-align: center;
+
+    font-size: 1rem;
+    line-height: 1.6;
+
+    color: rgba(255,255,255,.78);
+
+    margin-bottom: 45px;
+}
+
+/* ================= BARRA SUPERIOR ================= */
+
+.public-ranking-bar {
+    position: fixed;
+    top: 90px;
+    left: 0;
+    width: 100%;
+
+    background: linear-gradient(90deg,#000,#111,#000);
+
+    color: #FFD700;
+    text-align: center;
+
+    padding: 10px 0;
+
+    font-size: .95rem;
+    font-weight: 700;
+
+    letter-spacing: 1px;
+
+    z-index: 800;
+
+    border-bottom: 1px solid rgba(255,215,0,.2);
+}
+
+/* ================= BADGE OFICIAL ================= */
+
+.ranking-badge {
+    display: inline-block;
+
+    margin-top: 10px;
+    margin-bottom: 40px;
+
+    padding: 8px 18px;
+
+    border-radius: 30px;
+
+    border: 1px solid rgba(255,215,0,.4);
+
+    color: #FFD700;
+
+    font-size: .9rem;
+    font-weight: 700;
+
+    letter-spacing: .8px;
+
+    background: rgba(0,0,0,.4);
+
+    backdrop-filter: blur(8px);
+}
+
+/* ================= ANIMACIÓN DE CARGA TABLA ================= */
+
+.public-ranking-table {
+    animation: rankingLoad 0.7s ease forwards;
+}
+
+@keyframes rankingLoad {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ================= SECCION FONDO RANKING ================= */
+
+.public-ranking {
+    background: radial-gradient(
+        circle at top,
+        rgba(20,20,20,0.95),
+        rgba(0,0,0,0.98)
+    );
+
+    border-radius: 28px;
+
+    padding: 60px 30px;
+
+    box-shadow:
+        0 0 60px rgba(0,0,0,.8),
+        0 20px 60px rgba(0,0,0,.9);
+
+    backdrop-filter: blur(18px);
+
+    animation: rankingSectionFade 0.9s ease forwards;
+}
+
+@keyframes rankingSectionFade {
+    from {
+        opacity: 0;
+        transform: scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* ================= INDICADOR ACTUALIZACION ================= */
+
+.ranking-update-info {
+    text-align: center;
+
+    font-size: .9rem;
+    color: rgba(255,255,255,.7);
+
+    margin-top: 12px;
+    margin-bottom: 40px;
+
+    letter-spacing: .5px;
+}
+
+.ranking-update-info span {
+    color: #FFD700;
+    font-weight: 700;
+}
+
+/* ================= META BAR RANKING ================= */
+
+.ranking-meta-bar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 22px;
+
+    margin-bottom: 40px;
+}
+
+/* BADGE */
+
+.ranking-badge {
+    padding: 8px 20px;
+
+    border-radius: 30px;
+
+    border: 1px solid rgba(255,215,0,.45);
+
+    color: #FFD700;
+
+    font-size: .9rem;
+    font-weight: 700;
+
+    letter-spacing: .8px;
+
+    background: rgba(0,0,0,.5);
+
+    backdrop-filter: blur(8px);
+}
+
+/* UPDATE INFO */
+
+.ranking-update-info {
+    font-size: .9rem;
+    color: rgba(255,255,255,.75);
+}
+
+.ranking-update-info span {
+    color: #FFD700;
+    font-weight: 700;
+}
+
+/* UPDATE INFO MEJORADO */
+
+.ranking-update-info {
+    font-size: .92rem;
+    color: rgba(255,255,255,.85);
+
+    letter-spacing: .4px;
+
+    padding: 6px 14px;
+
+    border-radius: 20px;
+
+    background: rgba(0,0,0,.45);
+
+    border: 1px solid rgba(255,215,0,.25);
+
+    font-weight: 600;
+}
+
+.ranking-update-info span {
+    color: #FFD700;
+    font-weight: 900;
+}
+
+/* DESCRIPCIÓN PREMIUM EMPRESARIAL */
+
+.public-ranking-description {
+    max-width: 900px;
+    margin: auto;
+
+    text-align: center;
+
+    font-size: 1rem;
+    line-height: 1.7;
+
+    color: rgba(255,255,255,.9);
+
+    padding: 18px 24px;
+
+    border-radius: 16px;
+
+    background: rgba(0,0,0,.55);
+
+    border: 1px solid rgba(255,215,0,.25);
+
+    font-weight: 700;
+
+    letter-spacing: .3px;
+
+    box-shadow: 0 10px 30px rgba(0,0,0,.6);
+
+    backdrop-filter: blur(8px);
+}
+
+/* ==============================
+   SCROLLBAR GLOBAL (PÁGINA ENTERA)
+============================== */
+body::-webkit-scrollbar {
+    width: 10px;
+}
+
+body::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+}
+
+body::-webkit-scrollbar-thumb {
+    background: rgba(255, 215, 0, 0.45);
+    border-radius: 12px;
+}
+
+body::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 215, 0, 0.75);
+}

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mis Apuestas | Polla Mundialista 2026</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/consulta_ranking.css') }}">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded">
+<link rel="icon" type="image/png" href="{{ url_for('static', filename='images/logo2.png') }}?v=2">
+
+</head>
+
+<body>
+
+<header>
+<nav class="navbar">
+
+<a href="{{ url_for('routes.inicio') }}" class="logo">
+<img src="{{ url_for('static', filename='images/logo.png') }}" alt="FESANCHO">
+
+<div class="logo-text">
+<h2>FESANCHO</h2>
+<p>Polla Mundialista 2026</p>
+</div>
+</a>
+
+<ul class="nav-links">
+<li><a href="{{ url_for('routes.home') }}">Inicio</a></li>
+<li><a href="{{ url_for('routes.ranking') }}" class="active">Ranking</a></li>
+<li><a href="{{ url_for('routes.mis_apuestas_menu') }}" >Mis Apuestas</a></li>
+<li><a href="{{ url_for('routes.fases') }}" >Fases para Apostar</a></li> 
+</ul>
+
+<button class="btn-logout" id="logoutBtn">Cerrar sesión</button>
+
+</nav>
+</header>
+
+<main class="main-container">
+
+<section class="top-info">
+
+<div class="profile-box">
+
+<div class="avatar">
+<span class="material-symbols-rounded">person</span>
+</div>
+
+<div class="profile-data">
+<h2>Bienvenido(a), <span class="user-name">{{ nombre }}</span></h2>
+<p class="user-mail">{{ correo }}</p>
+
+<p>
+<span class="material-symbols-rounded" style="font-size:16px; vertical-align:middle;">
+info
+</span>
+Podrás consultar tu <b>posición en el ranking general</b> y el <b>total de puntos acumulados</b> que has obtenido en la <b>Polla Mundialista</b>.
+</p>
+</div>
+
+<div class="ranking-box">
+<h1># {{ mi_posicion }} / {{ total_usuarios }} </h1>
+<p>Posición en el ranking</p>
+</div>
+
+
+
+<div class="points-box">
+<h3>{{ puntos }}</h3>
+<p>Puntos acumulados</p>
+</div>
+
+
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ========================================================= -->
+<!-- RANKING TOP 10 -->
+<!-- ========================================================= -->
+
+<section class="ranking-section">
+
+<h2 class="ranking-title">Ranking Polla Mundialista FESANCHO 2026</h2>
+
+<div class="ranking-table">
+
+{% for r in ranking[:10] %}
+
+<div class="ranking-row 
+{% if r.posicion == 1 %}top1{% elif r.posicion == 2 %}top2{% elif r.posicion == 3 %}top3{% endif %}
+{% if r.posicion == mi_posicion %}me{% endif %}">
+
+<div class="rank-pos">#{{ r.posicion }}</div>
+
+<div class="rank-name">{{ r.nombre_completo }}</div>
+
+<div class="rank-points">{{ r.total_puntos }} pts</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</section>
+
+</main>
+
+<!-- ========================================================= -->
+<!-- LOGOUT MODAL -->
+<!-- ========================================================= -->
+
+<div class="logout-modal" id="logoutModal">
+
+    <div class="logout-box">
+        <h3>¿Seguro que quieres salir?</h3>
+        <p>Si sales ahora, se cerrará tu sesión.</p>
+
+        <div class="logout-actions">
+            <button class="btn-cancel" id="cancelLogout">Continuar</button>
+            <button class="btn-confirm" id="confirmLogout">Salir</button>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+<p>© 2026 Fondo de Empleados FESANCHO - Plataforma Mundialista</p>
+</footer>
+
+<script src="{{ url_for('static', filename='js/consulta_ranking.js') }}" defer></script>
+
+</body>
+</html>

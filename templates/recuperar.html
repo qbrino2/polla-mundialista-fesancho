@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recuperar Cuenta | Fondo de Empleados</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/recuperar.css') }}">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded" />
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/logo2.png') }}?v=2">
+
+</head>
+<body>
+
+    <header>
+        <div class="navbar">
+            <a href="{{ url_for('routes.inicio') }}" class="logo">
+                <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo">
+                <h2>FESANCHO</h2>
+            </a>
+        </div>
+    </header>
+
+    <!-- POPUP RECUPERACIÓN -->
+    <div class="form-popup show-popup" id="recoverPopup">
+        <div class="form-box">
+
+            <!-- PANEL IZQUIERDO -->
+            <div class="form-details">
+                <h2>¿Olvidaste tu contraseña?</h2>
+                <p>
+                    No te preocupes. Te enviaremos un código de verificación a tu correo para que puedas recuperar tu cuenta de forma segura.
+                </p>
+
+                <ul>
+                    <li>Recibirás un código de recuperación.</li>
+                    <li>El código es válido por 10 minutos.</li>
+                    <li>Si no lo ves, revisa tu carpeta de spam.</li>
+                </ul>
+            </div>
+
+            <!-- PANEL DERECHO -->
+            <div class="form-content">
+                <span class="close-btn" id="closePopup">&times;</span>
+
+                <h2>Recuperar Contraseña</h2>
+
+                <!-- FORM 1: CORREO -->
+                <form id="form-correo">
+                    <div class="input-field">
+                        <input type="email" name="email" id="email" required autocomplete="email">
+                        <label for="email">Correo electrónico</label>
+                    </div>
+
+                    <button type="submit" id="sendCodeBtn">Enviar código</button>
+
+                    <div class="bottom-link">
+                        <a href="#" onclick="window.history.back(); return false;">Volver al inicio de sesión</a>
+                    </div>
+
+                </form>
+
+                <!-- FORM 2: CÓDIGO -->
+                <form id="form-codigo" style="display:none; margin-top:20px;">
+                    <div class="input-field">
+                        <input type="text" name="codigo" id="codigo" required autocomplete="off">
+                        <label for="codigo">Código de recuperación</label>
+                    </div>
+
+                    <button type="submit" id="verifyBtn">Validar código</button>
+
+                    <div class="bottom-link">
+                        <a href="#" id="backToEmail">Volver</a>
+                    </div>
+                </form>
+
+                <!-- FORM 3: NUEVA CONTRASEÑA -->
+<form id="form-nueva-pass" style="display:none; margin-top:20px;">
+
+    <div class="input-field password-field">
+        <input type="password" name="password" id="newPassword" required autocomplete="new-password">
+        <label for="newPassword">Nueva contraseña</label>
+
+        <span class="material-symbols-rounded toggle-password">visibility</span>
+    </div>
+
+    <div class="input-field password-field">
+        <input type="password" name="confirm_password" id="confirmPassword" required autocomplete="new-password">
+        <label for="confirmPassword">Confirmar contraseña</label>
+
+        <span class="material-symbols-rounded toggle-password">visibility</span>
+    </div>
+
+    <p id="passHelp" class="pass-help">
+        La contraseña debe tener mínimo 6 caracteres, una mayúscula y un número.
+    </p>
+
+    <button type="submit" id="changePassBtn">Cambiar contraseña</button>
+
+</form>
+
+
+                <p id="msg" style="margin-top:15px; font-weight:600;"></p>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    const popup = document.getElementById("recoverPopup");
+    const closeBtn = document.getElementById("closePopup");
+
+    const formCorreo = document.getElementById("form-correo");
+    const formCodigo = document.getElementById("form-codigo");
+    const formNuevaPass = document.getElementById("form-nueva-pass");
+
+    const msg = document.getElementById("msg");
+    const backToEmail = document.getElementById("backToEmail");
+
+    const newPassword = document.getElementById("newPassword");
+    const confirmPassword = document.getElementById("confirmPassword");
+    const passHelp = document.getElementById("passHelp");
+
+    /* =====================================================
+       FUNCIÓN VALIDAR CONTRASEÑA
+    ===================================================== */
+    const validarPassword = (value) => /^(?=.*[A-Z])(?=.*\d).{6,}$/.test(value);
+
+    /* =====================================================
+       CERRAR POPUP
+    ===================================================== */
+    closeBtn.addEventListener("click", () => {
+        popup.classList.remove("show-popup");
+        setTimeout(() => {
+            if (window.history.length > 1) {
+                window.history.back();
+            } else {
+                window.location.href = "{{ url_for('routes.inicio') }}";
+            }
+
+        }, 400);
+    });
+
+    /* =====================================================
+       BOTÓN VOLVER (DEL FORM CÓDIGO AL FORM CORREO)
+    ===================================================== */
+    backToEmail.addEventListener("click", (e) => {
+        e.preventDefault();
+        msg.textContent = "";
+        formCodigo.style.display = "none";
+        formCorreo.style.display = "block";
+    });
+
+    /* =====================================================
+       ENVIAR CÓDIGO AL CORREO
+    ===================================================== */
+    if (formCorreo) {
+        const enviarBtn = document.getElementById("sendCodeBtn");
+
+        formCorreo.addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            if (enviarBtn.disabled) return;
+
+            const email = document.getElementById("email").value.trim();
+
+            if (!email) {
+                msg.textContent = "❌ Por favor ingresa un correo válido.";
+                return;
+            }
+
+            // Cooldown 60 segundos
+            enviarBtn.disabled = true;
+            let countdown = 60;
+            const originalText = enviarBtn.textContent;
+            enviarBtn.textContent = `⏳ ${countdown}s`;
+
+            const timer = setInterval(() => {
+                countdown--;
+                enviarBtn.textContent = `⏳ ${countdown}s`;
+
+                if (countdown <= 0) {
+                    clearInterval(timer);
+                    enviarBtn.disabled = false;
+                    enviarBtn.textContent = originalText;
+                }
+            }, 1000);
+
+            const formData = new FormData(formCorreo);
+
+            try {
+                const res = await fetch("/enviar_recuperacion", {
+                    method: "POST",
+                    body: formData
+                });
+
+                const data = await res.json();
+
+                if (data.ok) {
+                    msg.textContent = "✅ Código enviado a tu correo. Escríbelo abajo para continuar.";
+                    formCorreo.style.display = "none";
+                    formCodigo.style.display = "block";
+                } else {
+                    msg.textContent = "❌ " + data.msg;
+                }
+            } catch (error) {
+                msg.textContent = "❌ Error al conectar con el servidor.";
+            }
+        });
+    }
+
+    /* =====================================================
+       VALIDAR CÓDIGO DE RECUPERACIÓN
+    ===================================================== */
+    if (formCodigo) {
+        const verifyBtn = document.getElementById("verifyBtn");
+
+        formCodigo.addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            if (verifyBtn.disabled) return;
+
+            const codigo = document.getElementById("codigo").value.trim();
+
+            if (!codigo) {
+                msg.textContent = "❌ Debes ingresar el código.";
+                return;
+            }
+
+            verifyBtn.disabled = true;
+            const originalText = verifyBtn.textContent;
+            verifyBtn.textContent = "Validando...";
+
+            const formData = new FormData(formCodigo);
+
+            try {
+                const res = await fetch("/verificar_codigo_recuperacion_ajax", {
+                    method: "POST",
+                    body: formData
+                });
+
+                const data = await res.json();
+
+                if (data.ok) {
+                    msg.textContent = "✅ Código correcto. Ahora crea tu nueva contraseña.";
+
+                    formCodigo.style.display = "none";
+                    formNuevaPass.style.display = "block";
+                } else {
+                    msg.textContent = "❌ " + data.msg;
+                    verifyBtn.disabled = false;
+                    verifyBtn.textContent = originalText;
+                }
+            } catch (error) {
+                msg.textContent = "❌ Error al verificar el código.";
+                verifyBtn.disabled = false;
+                verifyBtn.textContent = originalText;
+            }
+        });
+    }
+
+    /* =====================================================
+       VALIDACIÓN EN TIEMPO REAL NUEVA CONTRASEÑA
+    ===================================================== */
+    if (newPassword && confirmPassword) {
+
+        newPassword.addEventListener("input", () => {
+            if (validarPassword(newPassword.value)) {
+                newPassword.classList.add("valid");
+                newPassword.classList.remove("invalid");
+            } else {
+                newPassword.classList.add("invalid");
+                newPassword.classList.remove("valid");
+            }
+        });
+
+        confirmPassword.addEventListener("input", () => {
+            if (confirmPassword.value === newPassword.value && confirmPassword.value.length > 0) {
+                confirmPassword.classList.add("valid");
+                confirmPassword.classList.remove("invalid");
+            } else {
+                confirmPassword.classList.add("invalid");
+                confirmPassword.classList.remove("valid");
+            }
+        });
+    }
+
+    /* =====================================================
+       TOGGLE PASSWORD (OJITO)
+    ===================================================== */
+    document.querySelectorAll(".toggle-password").forEach(icon => {
+        icon.addEventListener("click", () => {
+            const input = icon.parentElement.querySelector("input");
+
+            if (!input) return;
+
+            input.type = input.type === "password" ? "text" : "password";
+            icon.textContent = input.type === "password" ? "visibility" : "visibility_off";
+        });
+    });
+
+    /* =====================================================
+       CAMBIAR CONTRASEÑA FINAL
+    ===================================================== */
+    if (formNuevaPass) {
+        const changePassBtn = document.getElementById("changePassBtn");
+
+        formNuevaPass.addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            const pass1 = newPassword.value.trim();
+            const pass2 = confirmPassword.value.trim();
+
+            if (!validarPassword(pass1)) {
+                msg.textContent = "❌ La contraseña debe tener mínimo 6 caracteres, una mayúscula y un número.";
+                return;
+            }
+
+            if (pass1 !== pass2) {
+                msg.textContent = "❌ Las contraseñas no coinciden.";
+                return;
+            }
+
+            changePassBtn.disabled = true;
+            const originalText = changePassBtn.textContent;
+            changePassBtn.textContent = "Cambiando...";
+
+            const formData = new FormData(formNuevaPass);
+
+            try {
+                const res = await fetch("/cambiar_password_ajax", {
+                    method: "POST",
+                    body: formData
+                });
+
+                const data = await res.json();
+
+                if (data.ok) {
+                    msg.textContent = "✅ Contraseña cambiada correctamente. Redirigiendo...";
+                    setTimeout(() => {
+                        window.location.href = "{{ url_for('routes.inicio') }}";
+                    }, 2000);
+                } else {
+                    msg.textContent = "❌ " + data.msg;
+                    changePassBtn.disabled = false;
+                    changePassBtn.textContent = originalText;
+                }
+
+            } catch (error) {
+                msg.textContent = "❌ Error al conectar con el servidor.";
+                changePassBtn.disabled = false;
+                changePassBtn.textContent = originalText;
+            }
+        });
+    }
+
+});
+</script>
+
+
+</body>
+</html>

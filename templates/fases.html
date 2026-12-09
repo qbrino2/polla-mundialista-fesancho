@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fases | Mundial 2026</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/fases.css') }}">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded" />
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/logo2.png') }}?v=2">
+</head>
+<body>
+
+    <!-- HEADER / NAVBAR -->
+    <header>
+        <div class="navbar">
+
+            <!-- LOGO -->
+            <a href="{{ url_for('routes.home') }}" class="logo">
+                <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo">
+                <div class="logo-text">
+                    <h2>Polla Mundialista</h2>
+                    <p>Fondo de Empleados · Mundial 2026</p>
+                </div>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="{{ url_for('routes.home') }}">Inicio</a></li>
+                <li><a href="{{ url_for('routes.fases') }}" class="active">Fases para Apostar</a></li> 
+                <li><a href="{{ url_for('routes.mis_apuestas_menu') }}">Mis Apuestas</a></li> 
+            </ul>
+
+            <button class="btn-logout" id="logoutBtn">
+                Cerrar sesión
+            </button>
+
+
+        </div>
+    </header>
+
+    <!-- MAIN -->
+    <main class="home-main">
+
+        <section class="hero-section">
+            <h1>Fases del Torneo</h1>
+            <p>
+                Selecciona una fase para registrar los resultados de tus pronósticos del Mundial 2026.
+            </p>
+        </section>
+
+        <section>
+            <h2 class="section-title">Seleccionar fase</h2>
+
+            <div class="phases-grid">
+
+                <a class="phase-btn" href="{{ url_for('routes.grupos') }}">
+                        <span class="material-symbols-rounded">groups</span>
+                        Fase de Grupos
+                </a>
+
+
+                <a class="phase-btn" href="{{ url_for('routes.ver_eliminatoria', fase='dieciseisavos') }}">
+            <span class="material-symbols-rounded">sports_score</span>
+            Dieciseisavos
+        </a>
+
+        <a class="phase-btn" href="{{ url_for('routes.ver_eliminatoria', fase='octavos') }}">
+            <span class="material-symbols-rounded">emoji_events</span>
+            Octavos
+        </a>
+
+        <a class="phase-btn" href="{{ url_for('routes.ver_eliminatoria', fase='cuartos') }}">
+            <span class="material-symbols-rounded">military_tech</span>
+            Cuartos
+        </a>
+
+        <a class="phase-btn" href="{{ url_for('routes.ver_eliminatoria', fase='semifinal') }}">
+            <span class="material-symbols-rounded">workspace_premium</span>
+            Semifinal
+        </a>
+
+        <a class="phase-btn" href="{{ url_for('routes.ver_eliminatoria', fase='tercer_puesto') }}">
+            <span class="material-symbols-rounded">workspace_premium</span>
+            Tercer Lugar
+        </a>
+
+        <a class="phase-btn" href="{{ url_for('routes.ver_eliminatoria', fase='final') }}">
+            <span class="material-symbols-rounded">trophy</span>
+            Final
+        </a>
+
+            </div>
+        </section>
+
+        <footer>
+            © 2026 Fondo de Empleados - Sistema Interno de Pronósticos
+        </footer>
+
+    </main>
+
+    <!-- MODAL CONFIRMACION LOGOUT -->
+    <div class="logout-modal" id="logoutModal">
+        <div class="logout-box">
+            <h3>¿Seguro que quieres salir?</h3>
+            <p>Si sales ahora, se cerrará tu sesión.</p>
+
+            <div class="logout-actions">
+                <button class="btn-cancel" id="cancelLogout">Continuar</button>
+                <button class="btn-confirm" id="confirmLogout">Salir</button>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="{{ url_for('static', filename='js/fases.js') }}"></script>
+
+</body>
+</html>

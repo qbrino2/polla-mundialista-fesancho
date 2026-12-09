@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Consulta Partidos | {{ fase|capitalize }}</title>
+
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/consulta_grupos.css') }}">
+    
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/logo2.png') }}?v=2">
+          
+</head>
+
+<body data-fase="{{ fase }}">
+
+<header>
+    <nav class="navbar">
+
+        <a href="{{ url_for('routes.inicio') }}" class="logo">
+            <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo">
+            <div class="logo-text">
+                <h2>FESANCHO</h2>
+                <p>Polla Mundialista 2026</p>
+            </div>
+        </a>
+
+        <ul class="nav-links">
+            <li><a href="{{ url_for('routes.home') }}">Inicio</a></li>
+            <li><a href="{{ url_for('routes.consulta_partidos') }}" >Consulta de Partidos</a></li>
+            <li><a href="{{ url_for('routes.fases') }}">Fases para Apostar</a></li> 
+            <li><a class="active">Consulta {{ fase|capitalize }}</a></li>
+        </ul>
+
+        <button class="btn-logout" id="logoutBtn">
+            Cerrar sesión
+        </button>
+
+    </nav>
+</header>
+
+
+<main class="main-container">
+
+    <section class="page-title">
+        <h1 class="title-glow">CONSULTA {{ fase|upper }}</h1>
+
+        <p class="subtitle">
+            Visualiza los partidos de la fase
+            <strong>{{ fase|capitalize }}</strong>
+            del torneo mundialista.
+        </p>
+    </section>
+
+
+    <section class="alert-box">
+        <span class="material-symbols-rounded">info</span>
+
+        <p>
+            Solo puedes consultar el calendario.
+            Para apostar debes ir a la sección de apuestas.
+        </p>
+    </section>
+
+
+    <section class="filters-box">
+        <label>Fecha del partido</label>
+        <select id="dateFilter"></select>
+    </section>
+
+
+    <section class="matches-grid" id="matchesGrid"></section>
+
+</main>
+
+
+<footer>
+    <p>© 2026 Fondo de Empleados FESANCHO - Plataforma Mundialista</p>
+</footer>
+
+
+<!-- JSON DATA -->
+<script type="application/json" id="partidos-data">
+    {{ partidos | tojson | safe }}
+</script>
+
+<script src="{{ url_for('static', filename='js/consulta_eliminatoria.js') }}" defer></script>
+
+<!-- ========================================================= -->
+<!-- LOGOUT MODAL -->
+<!-- ========================================================= -->
+
+<div class="logout-modal" id="logoutModal">
+
+    <div class="logout-box">
+        <h3>¿Seguro que quieres salir?</h3>
+        <p>Si sales ahora, se cerrará tu sesión.</p>
+
+        <div class="logout-actions">
+            <button class="btn-cancel" id="cancelLogout">Continuar</button>
+            <button class="btn-confirm" id="confirmLogout">Salir</button>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

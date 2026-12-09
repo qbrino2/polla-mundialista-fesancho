@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin | Usuarios</title>
+
+    <!-- GOOGLE FONT -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- ICONS -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin_trabajador.css') }}">
+
+    <!-- JS -->
+    <script src="{{ url_for('static', filename='js/admin_usuarios.js') }}" defer></script>
+
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/logo2.png') }}?v=2">
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <a href="#" class="sidebar-logo">
+            <span class="material-symbols-rounded">sports_soccer</span>
+            <div>
+                <h2>Admin</h2>
+                <p>Mundial 2026</p>
+            </div>
+        </a>
+        <button class="sidebar-toggle" id="sidebarToggle">
+            <span class="material-symbols-rounded">menu</span>
+        </button>
+    </div>
+
+    <ul class="sidebar-menu">
+        <li><a href="/admin/dashboard" class="{{ 'active' if request.path == '/admin/dashboard' else '' }}">
+            <span class="material-symbols-rounded">space_dashboard</span> Panel Principal</a></li>
+        <li><a href="/admin/usuarios" class="{{ 'active' if request.path == '/admin/usuarios' else '' }}">
+            <span class="material-symbols-rounded">group</span> Usuarios</a></li>
+        <li><a href="/admin/trabajador" class="{{ 'active' if request.path == '/admin/trabajador' else '' }}">
+            <span class="material-symbols-rounded">group</span> Trabajador</a></li>
+          <li>
+                <a href="/admin/partidos" >
+                    <span class="material-symbols-rounded">sports_soccer</span>
+                    Todos los Partidos
+                </a>
+            </li>
+       
+                <li>
+            <a href="/admin/podio_real">
+                <span class="material-symbols-rounded">trophy</span>
+                Campeón
+            </a>
+        </li>
+        
+        <li><a href="/admin/configuracion" class="{{ 'active' if request.path == '/admin/configuracion' else '' }}">
+            <span class="material-symbols-rounded">settings</span> Configuración</a></li>
+    </ul>
+
+    <div class="sidebar-footer">
+        <button class="logout-btn" id="logoutBtn">
+            <span class="material-symbols-rounded">logout</span>
+            Salir Del Modo Administrador
+        </button>
+    </div>
+</aside>
+
+<main class="main-content" id="mainContent">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+        <div class="topbar-left">
+            <h1>Usuarios Registrados</h1>
+            <p>Administración completa de usuarios</p>
+        </div>
+        <div class="topbar-right">
+            <div class="admin-profile">
+                <div class="admin-avatar">
+                    <span class="material-symbols-rounded">admin_panel_settings</span>
+                </div>
+                <div class="admin-info">
+                    <h3 id="adminNombre">{{ admin_nombre }}</h3>
+                    <p id="adminCorreo">{{ admin_correo }}</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- BUSCADOR -->
+    <div class="table-header" style="margin-bottom:12px;">
+        <div class="input-icon" style="width:100%;">
+            <span class="material-symbols-rounded">search</span>
+            <input type="text" id="buscadorUsuario" placeholder="Buscar por nombre, apellido, correo o cédula..." class="input-search">
+        </div>
+    </div>
+
+    <!-- TABLA -->
+    <section class="table-section">
+        <div class="table-card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Apellido</th>
+                        <th>Correo</th>
+                        <th>Cédula</th>
+                        <th>Teléfono</th>
+                        <th>Rol</th>
+                        <th>Fecha Registro</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaUsuarios">
+                    <!-- JS cargará aquí los usuarios -->
+                </tbody>
+            </table>
+
+            <div class="pagination">
+                <button id="prevPageUsuario">&laquo; Anterior</button>
+                <span id="currentPageUsuario">1</span>
+                <button id="nextPageUsuario">Siguiente &raquo;</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODAL EDITAR -->
+    <div class="logout-modal" id="editModalUsuario">
+        <div class="logout-box" style="width:400px;">
+            <h3 style="margin-bottom:15px;">Editar Usuario</h3>
+            <form id="formEditarUsuario">
+                <input type="hidden" id="editIdUsuario">
+
+                <div class="input-box" style="margin-bottom:10px;">
+                    <label>Cédula</label>
+                    <div class="input-icon">
+                        <span class="material-symbols-rounded">badge</span>
+                        <input type="text" id="editCedulaUsuario" required>
+                    </div>
+                </div>
+
+                <div class="input-box" style="margin-bottom:10px;">
+                    <label>Teléfono</label>
+                    <div class="input-icon">
+                        <span class="material-symbols-rounded">phone</span>
+                        <input type="text" id="editTelefonoUsuario">
+                    </div>
+                </div>
+
+                <div class="input-box" style="margin-bottom:10px;">
+                    <label>Rol</label>
+                    <div class="input-icon">
+                        <span class="material-symbols-rounded">manage_accounts</span>
+                        <select id="editRolUsuario">
+                            <option value="usuario">Usuario</option>
+                            <option value="admin">Admin</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-actions" style="justify-content:center;">
+                    <button type="submit" class="btn-submit"><span class="material-symbols-rounded">save</span> Guardar</button>
+                    <button type="button" class="btn-clear" id="cancelEditUsuario">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast">
+        <span class="material-symbols-rounded toast-icon" id="toastIcon">check_circle</span>
+        <p id="toastMsg">Mensaje</p>
+    </div>
+
+    <!-- BOTÓN FLOTANTE PARA ABRIR SIDEBAR -->
+    <button class="sidebar-fab" id="sidebarFab">
+        <span class="material-symbols-rounded">menu</span>
+    </button>
+
+
+</main>
+
+</body>
+</html>

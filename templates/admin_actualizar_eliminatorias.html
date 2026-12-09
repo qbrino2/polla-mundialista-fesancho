@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin | Actualizar Resultados - Eliminatorias</title>
+
+    <!-- GOOGLE FONT -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- MATERIAL ICONS -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded">
+
+    <!-- MISMO CSS QUE REGISTRAR -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin_registrar_partido.css') }}">
+
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/logo2.png') }}?v=2">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <a href="#" class="sidebar-logo">
+                <span class="material-symbols-rounded">sports_soccer</span>
+                <div>
+                    <h2>Admin</h2>
+                    <p>Mundial 2026</p>
+                </div>
+            </a>
+
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <span class="material-symbols-rounded" id="toggleIcon">menu</span>
+            </button>
+        </div>
+
+        <ul class="sidebar-menu">
+            <li>
+                <a href="/admin/dashboard">
+                    <span class="material-symbols-rounded">space_dashboard</span>
+                    Panel Principal
+                </a>
+            </li>
+
+            <li>
+                <a href="/admin/partidos">
+                    <span class="material-symbols-rounded">sports_soccer</span>
+                    Todos los Partidos
+                </a>
+            </li>
+
+           <!-- DROPDOWN ELIMINATORIAS -->
+            <li class="dropdown-menu">
+
+                <button class="dropdown-btn" id="dropdownEliminatorias">
+                    <span class="material-symbols-rounded">update</span>
+                    Actualizar Eliminatorias
+                    <span class="material-symbols-rounded arrow" id="arrowEliminatorias">
+                        expand_more
+                    </span>
+                </button>
+
+                <ul class="dropdown-list" id="listaEliminatorias">
+
+                    {% set fases = [
+                        ('dieciseisavos', '16avos de Final', 'groups'),
+                        ('octavos', 'Octavos de Final', 'emoji_events'),
+                        ('cuartos', 'Cuartos de Final', 'sports_score'),
+                        ('semifinal', 'Semifinal', 'military_tech'),
+                        ('tercer_puesto', 'Tercer Puesto', 'workspace_premium'),
+                        ('final', 'Final', 'emoji_events')
+                    ] %}
+
+                    {% for ruta, nombre, icono in fases %}
+                    <li>
+                        <a href="/admin/eliminatorias/actualizar/{{ ruta }}"
+                        class="{% if ruta in request.path %}active{% endif %}">
+                            <span class="material-symbols-rounded">{{ icono }}</span>
+                            {{ nombre }}
+                        </a>
+                    </li>
+                    {% endfor %}
+
+                </ul>
+
+            </li>
+            <li>
+                <a href="/admin/partidos_eliminatorias" >
+                    <span class="material-symbols-rounded">account_tree</span>
+                    Menu Eliminatorias
+                </a>
+            </li>
+
+            <li>
+                <a href="/admin/configuracion">
+                    <span class="material-symbols-rounded">settings</span>
+                    Configuración
+                </a>
+            </li>
+        </ul>
+
+        <div class="sidebar-footer">
+            <button class="logout-btn" id="logoutBtn">
+                <span class="material-symbols-rounded">logout</span>
+                Salir del modo Administrador
+            </button>
+        </div>
+    </aside>
+
+
+    <!-- MAIN -->
+    <main class="main-content" id="mainContent">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <h1 class="page-title">
+                    <span class="material-symbols-rounded title-icon">update</span>
+                    Actualizar Resultados
+                </h1>
+                <p class="page-subtitle">
+                    Estás modificando resultados ya registrados.
+                    <b>Verifica cuidadosamente antes de guardar cambios.</b>
+                </p>
+            </div>
+
+            <div class="topbar-right">
+                <div class="admin-profile">
+                    <div class="admin-avatar">
+                        <span class="material-symbols-rounded">admin_panel_settings</span>
+                    </div>
+                    <div class="admin-info">
+                        <h3>{{ admin_nombre }}</h3>
+                        <p>{{ admin_correo }}</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+
+        <!-- HEADER FASE ACTUAL -->
+        <section class="topbar" style="border-bottom: none; margin-top: 10px;">
+            <div class="topbar-left">
+                <h2 class="group-title">
+                    <span class="material-symbols-rounded title-icon">emoji_events</span>
+                    {{ fase | replace('_',' ') | title }}
+                </h2>
+            </div>
+
+            <div class="topbar-right">
+                <button class="save-btn" id="btnActualizarResultados">
+                    <span class="material-symbols-rounded">save</span>
+                    Guardar Cambios
+                </button>
+            </div>
+        </section>
+
+
+        <!-- ALERTA -->
+        <section class="alert-box">
+            <span class="material-symbols-rounded">warning</span>
+            <p>
+                Esta acción recalculará automáticamente los puntos y el avance
+                de la fase eliminatoria.
+                <b>Los cambios serán definitivos.</b>
+            </p>
+        </section>
+
+
+        <!-- PARTIDOS -->
+        <section class="matches-grid" id="matchesGrid">
+          
+        </section>
+
+        <script>
+            const esActualizacion = true;
+            const faseActual = "{{ fase }}";
+        </script>
+
+
+        <!-- FOOTER -->
+        <footer class="admin-footer">
+            <p>© 2026 Fondo de Empleados FESANCHO - Panel Administrativo</p>
+        </footer>
+
+    </main>
+
+
+    <!-- MODAL LOGOUT -->
+    <div class="logout-modal" id="logoutModal">
+        <div class="logout-box">
+            <h3>¿Seguro que quieres salir?</h3>
+            <p>Se cerrará la sesión del administrador.</p>
+
+            <div class="logout-actions">
+                <button class="btn-cancel" id="cancelLogout">Cancelar</button>
+                <button class="btn-confirm" id="confirmLogout">Salir</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- FAB -->
+    <button class="sidebar-fab" id="sidebarFab">
+        <span class="material-symbols-rounded">menu</span>
+    </button>
+
+
+    <!-- JS-->
+    <script src="{{ url_for('static', filename='js/admin_actualizar_eliminatorias.js') }}"></script>
+
+</body>
+</html>

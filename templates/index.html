@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- ================= METADATOS BÁSICOS ================= -->
+    <meta charset="UTF-8">
+    <!-- IMPORTANTE: Este meta es CRUCIAL para el responsive -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Polla Mundialista 2026 | Fondo de Empleados</title>
+
+    <!-- ================= ICONOS GOOGLE ================= -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded">
+
+    <!-- ================= CSS PRINCIPAL ================= -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
+
+    <!-- ================= JAVASCRIPT ================= -->
+    <script src="{{ url_for('static', filename='js/index.js') }}" defer></script>
+
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/logo2.png') }}?v=2">
+</head>
+
+<body>
+
+<!-- ================= HEADER / NAVBAR ================= -->
+<header>
+
+    <nav class="navbar">
+      
+        <!-- Botón menú hamburguesa (mobile) - AHORA PRIMERO -->
+        <span class="hamburger-btn material-symbols-rounded">menu</span>
+
+        <!-- Logo - AHORA SEGUNDO -->
+        <a href="#" class="logo">
+            <img src="{{ url_for('static', filename='images/logo.png') }}" alt="FESANCHO">
+            <h2>FESANCHO</h2>
+        </a>
+
+
+        <!-- Links de navegación (menú desktop y móvil) -->
+        <ul class="links">
+            <li><a href="{{ url_for('routes.inicio') }}"class="active">Inicio</a></li>
+            <li><a href="{{ url_for('routes.reglas') }}">Reglas</a></li>
+            <li><a href="{{ url_for('routes.premios') }}">Premios</a></li>
+            <li><a href="{{ url_for('routes.contacto') }}">Contacto</a></li>
+        </ul>
+
+        <!-- Botón login - AHORA TERCERO (se moverá a la derecha con CSS) -->
+        <button class="login-btn">INGRESAR</button>
+    </nav>
+</header>
+
+<!-- ================= HERO MUNDIAL 2026 ================= -->
+<section class="hero-mundial">
+    <div class="hero-content">
+        <h1>Vive la emoción del Mundial 2026</h1>
+        <p>
+            Participa en la <strong>Polla Mundialista FESANCHO</strong>  
+            y demuestra quién sabe más de fútbol.
+        </p>
+
+        <div class="countdown">
+            <div class="time-box">
+                <span id="days">00</span>
+                <small>Días</small>
+            </div>
+            <div class="time-box">
+                <span id="hours">00</span>
+                <small>Horas</small>
+            </div>
+            <div class="time-box">
+                <span id="minutes">00</span>
+                <small>Min</small>
+            </div>
+            <div class="time-box">
+                <span id="seconds">00</span>
+                <small>Seg</small>
+            </div>
+        </div>
+
+        <button id="heroLoginBtn" class="hero-btn glow-gold">
+            Participar Ahora
+        </button>
+    </div>
+</section>
+
+
+
+
+
+<!-- ================= INFORMACIÓN ESTADIO ================= -->
+<section class="info-mundial">
+
+    <div class="info-container">
+
+        <div class="info-text">
+            <h2>Copa Mundial de la FIFA 2026</h2>
+
+            <p class="info-intro">
+                La edición 2026 representará una transformación histórica del torneo,
+                ampliando el número de selecciones participantes y consolidando
+                una organización multinacional sin precedentes.
+            </p>
+
+            <ul class="info-list">
+                <li>48 selecciones nacionales.</li>
+                <li>104 encuentros oficiales.</li>
+                <li>Sedes en Estados Unidos, México y Canadá.</li>
+                <li>Proyección de récord mundial en audiencia global.</li>
+            </ul>
+
+            <p class="info-desc">
+                Nuestra plataforma de pronósticos permite a los participantes
+                realizar análisis estratégicos, acumular puntaje por resultados
+                acertados y competir dentro del ranking general del torneo.
+            </p>
+
+            <a href="https://www.fifa.com/fifaplus/es/tournaments/mens/worldcup/canadamexicousa2026"
+               target="_blank"
+               class="btn-oficial">
+               Más información oficial
+            </a>
+        </div>
+
+        <div class="info-image">
+            <img src="static/images/imagenMundial.jpg" alt="Mundial 2026">
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= ESTADÍSTICAS MUNDIAL 2026 ================= -->
+<section class="stats-mundial">
+    <div class="stats-container">
+
+        <div class="stat-box">
+            <h2 class="counter" data-target="48"></h2>
+            <p>Selecciones Nacionales</p>
+        </div>
+
+        <div class="stat-box">
+            <h2 class="counter" data-target="104">0</h2>
+            <p>Partidos del Mundial</p>
+        </div>
+
+        <div class="stat-box">
+            <h2 class="counter" data-target="3">0</h2>
+            <p>Países anfitriones</p>
+        </div>
+
+
+    </div>
+</section>
+
+<section class="info-mundial reverse">
+
+    <div class="info-container">
+
+        <div class="info-text">
+            <h2>Vive la Competencia Como un Verdadero Experto</h2>
+
+            <p class="info-intro">
+                La Polla Mundialista FESANCHO 2026 transforma cada partido
+                en una oportunidad estratégica para demostrar tu visión futbolística.
+            </p>
+
+            <ul class="info-list">
+                <li>Predicciones detalladas en cada fase del torneo.</li>
+                <li>Puntajes especiales por marcadores exactos.</li>
+                <li>Clasificación general dinámica y actualizada.</li>
+                <li>Reconocimiento a los mejores analistas del campeonato.</li>
+            </ul>
+
+            <p class="info-desc">
+                No se trata solo de suerte, sino de análisis, intuición y
+                conocimiento del juego. Cada jornada puede cambiar el ranking,
+                y cada acierto te acerca al liderazgo absoluto.
+            </p>
+        </div>
+
+        <div class="info-image">
+            <img src="{{ url_for('static', filename='images/imagenInfo.png') }}" 
+                 alt="Competencia Mundialista">
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+<!-- Fondo oscuro cuando el popup está activo -->
+<div class="blur-bg-overlay"></div>
+
+<!-- ================= POPUP LOGIN / REGISTRO ================= -->
+<div class="form-popup">
+    <!-- Botón para cerrar el popup -->
+    <button type="button" class="close-btn material-symbols-rounded">close</button>
+
+    <!-- ================= LOGIN ================= -->
+    <div class="form-box login">
+        <div class="form-details">
+            <h2>Bienvenido</h2>
+            <p>
+                Accede a la <strong>Polla Mundialista 2026</strong><br>
+                exclusiva para los empleados del fondo.
+            </p>
+        </div>
+
+        <div class="form-content">
+            <h2>Iniciar Sesión</h2>
+            <form id="form-login">
+                <div class="input-field">
+                    <input type="email" name="correo" required>
+                    <label>Correo institucional</label>
+                </div>
+
+                <div class="input-field password-field">
+                    <input type="password" name="password" required>
+                    <label>Contraseña</label>
+                    <span class="toggle-password material-symbols-rounded">
+                        visibility
+                    </span>
+                </div>
+
+                <button type="submit">Ingresar</button>
+            </form>
+
+            <div class="bottom-link">
+                <li>
+                    <a href="{{ url_for('routes.recuperar') }}">
+                        ¿Olvidaste tu contraseña?
+                    </a>
+                </li>
+            </div>
+
+            <div class="bottom-link">
+                ¿No estás registrado?
+                <a href="#" id="signup-link">Crear cuenta</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= REGISTRO ================= -->
+    <div class="form-box signup">
+        <div class="form-details">
+            <h2>Únete a la Polla</h2>
+            <p>
+                Acceso exclusivo para empleados<br>
+                del fondo.
+            </p>
+        </div>
+
+        <div class="form-content">
+            <h2>Registro</h2>
+
+            <form id="form-correo">
+                <div class="input-field">
+                    <input type="email" name="email" required>
+                    <label>Correo institucional</label>
+                </div>
+
+                <div class="policy-text">
+                    <input type="checkbox" id="policy" required>
+                    <label for="policy">
+                        Acepto los
+                        <a href="javascript:void(0);" id="openTerms">términos y condiciones</a>
+                    </label>
+                </div>
+
+                <button type="submit">Enviar código</button>
+            </form>
+
+            <form id="form-codigo" style="display:none;">
+                <div class="input-field">
+                    <input type="text" name="codigo" maxlength="6" required>
+                    <label>Código de verificación</label>
+                </div>
+                <button type="submit">Verificar código</button>
+            </form>
+
+            <p id="msg" style="margin-top:10px;"></p>
+
+            <div class="bottom-link">
+                ¿Ya tienes cuenta?
+                <a href="#" id="login-link">Iniciar sesión</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<footer>
+    <p>© 2026 Fondo de Empleados FESANCHO - Plataforma Mundialista</p>
+</footer>
+
+<!-- ================= MODAL TÉRMINOS Y CONDICIONES ================= -->
+<div id="termsModal" class="terms-modal">
+    <div class="terms-content">
+        <span class="close-terms material-symbols-rounded">close</span>
+
+        <h2>Términos y Condiciones</h2>
+
+        <div class="terms-scroll">
+<p>
+Al registrarse y participar en la <strong>Polla Mundialista FESANCHO 2026</strong>, 
+el usuario acepta cumplir las siguientes condiciones:
+</p>
+
+<h3>1. Objeto de la actividad</h3>
+<p>
+La Polla Mundialista es una actividad recreativa organizada por el Fondo de Empleados,
+con el objetivo de fomentar la integración y participación durante la Copa Mundial 2026.
+No constituye una actividad de apuestas comerciales ni tiene fines lucrativos externos.
+</p>
+
+<h3>2. Participantes</h3>
+<p>
+La participación está limitada exclusivamente a empleados activos del Fondo de Empleados.
+El registro es personal e intransferible. Cada participante podrá tener una única cuenta.
+</p>
+
+<h3>3. Registro y veracidad de la información</h3>
+<p>
+El usuario se compromete a suministrar información veraz y actualizada.
+El uso indebido de datos falsos o la suplantación de identidad podrá generar la
+descalificación inmediata de la competencia.
+</p>
+
+<h3>4. Responsabilidad sobre la cuenta</h3>
+<p>
+Cada participante es responsable de la confidencialidad de sus credenciales
+de acceso. La organización no se hace responsable por accesos no autorizados
+derivados del uso inadecuado de la contraseña.
+</p>
+
+<h3>5. Mecánica y asignación de puntajes</h3>
+<p>
+Los puntajes serán asignados conforme al reglamento oficial publicado en la
+sección "Reglas" de la plataforma. Los resultados oficiales del torneo serán
+la única fuente válida para la asignación de puntos.
+</p>
+
+<h3>6. Cierre de pronósticos</h3>
+<p>
+Los pronósticos deberán realizarse antes del inicio de cada partido.
+Una vez iniciado el encuentro, no será posible modificar el resultado registrado.
+</p>
+
+<h3>7. Premios</h3>
+<p>
+Los premios y reconocimientos serán otorgados según las condiciones
+establecidas en la sección "Premios". La organización podrá realizar
+verificaciones antes de entregar cualquier incentivo.
+</p>
+
+<h3>8. Conducta y juego limpio</h3>
+<p>
+Se espera que todos los participantes actúen con respeto y transparencia.
+Cualquier intento de manipulación del sistema, vulneración de la plataforma
+o conducta indebida podrá implicar la exclusión inmediata.
+</p>
+
+<h3>9. Tratamiento de datos personales</h3>
+<p>
+La información suministrada será utilizada exclusivamente para la gestión
+administrativa de la competencia, control de participantes y asignación
+de resultados. No será compartida con terceros externos al Fondo.
+</p>
+
+<h3>10. Modificaciones</h3>
+<p>
+La organización podrá realizar ajustes a estos términos o al reglamento
+cuando sea necesario para garantizar transparencia, equidad y correcto
+funcionamiento de la actividad.
+</p>
+
+<h3>11. Soporte y contacto</h3>
+<p>
+Si el participante presenta dificultades técnicas, dudas sobre puntajes
+o requiere asistencia, deberá dirigirse al apartado "Soporte" o "Contacto"
+dentro de la plataforma y comunicarse con alguno de los responsables allí
+indicados.
+</p>
+
+<p>
+La participación en la Polla Mundialista implica la aceptación total de
+los presentes Términos y Condiciones.
+</p>
+        </div>
+
+        <button id="acceptTermsBtn">Entendido</button>
+    </div>
+</div>
+</body>
+</html>

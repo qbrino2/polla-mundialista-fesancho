@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consulta de Mis Apuestas | {{ fase|capitalize }}</title>
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/mis_apuestas_grupos.css') }}">
+    <script src="{{ url_for('static', filename='js/mis_apuestas_grupos.js') }}"></script>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/logo2.png') }}?v=2">
+    
+</head>
+
+<body data-fase="grupos">
+
+<header>
+    <nav class="navbar">
+        <a href="{{ url_for('routes.inicio') }}" class="logo">
+            <img src="{{ url_for('static', filename='images/logo.png') }}" alt="FESANCHO">
+            <div class="logo-text">
+                <h2>FESANCHO</h2>
+                <p>Polla Mundialista 2026</p>
+            </div>
+        </a>
+
+        <ul class="nav-links">
+            <li><a href="{{ url_for('routes.home') }}">Inicio</a></li>
+            <li><a href="#" class="active">Mis Apuestas Grupos</a></li>
+            <li><a href="{{ url_for('routes.vista_mis_apuestas_eliminatorias') }}">Mis Apuestas Eliminatorias</a></li>
+            <li><a href="{{ url_for('routes.mis_apuestas_menu') }}">Mis Apuestas Menu</a></li>
+        </ul>
+
+        <button class="btn-logout" id="logoutBtn">
+            Cerrar sesión
+        </button>
+    </nav>
+</header>
+
+<main class="main-container">
+
+    <!-- INFORMACIÓN DEL USUARIO -->
+    <section class="top-info">
+        <div class="profile-box">
+            <div class="avatar">
+                <span class="material-symbols-rounded">person</span>
+            </div>
+
+            <div class="profile-data">
+                <h2>Bienvenido, <span class="user-name">{{ nombre }}</span></h2>
+                <p class="user-mail">{{ correo }}</p>
+                <p>
+                    A continuación podrá consultar las apuestas registradas correspondientes a la fase 
+                    <strong>Grupos</strong>.
+                </p>
+            </div>
+
+            <div class="points-box">
+                <h3>{{ puntos }}</h3>
+                <p>Puntos acumulados</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- TÍTULO PRINCIPAL -->
+    <section class="group-title">
+        <h1>Consulta de Apuestas - GRUPOS</h1>
+        <p>
+            Visualice el detalle de sus pronósticos registrados para los encuentros de esta fase del torneo.
+        </p>
+    </section>
+
+    <!-- FILTROS -->
+<section class="filters-section">
+
+    <div class="filter-panel">
+
+        <div class="filter-group">
+            <label>Estado del partido</label>
+            <select id="filterEstado">
+                <option value="todos">Todos</option>
+                <option value="jugado">Jugado</option>
+                <option value="pendiente">Pendiente</option>
+            </select>
+        </div>
+
+        <div class="filter-group">
+            <label>Fecha</label>
+            <input type="date" id="filterFecha">
+        </div>
+
+        <div class="filter-group">
+            <label>Grupo</label>
+            <select id="filterGrupo">
+                <option value="todos">Todos</option>
+            </select>
+        </div>
+
+        <button class="filter-clear" id="clearFilters">
+            Restablecer
+        </button>
+
+        <!-- RESUMEN MINI A LA DERECHA -->
+        <div class="resumen-inline">
+            <span class="gold"><b id="contadorPartidos">0</b> partidos</span>
+        </div>
+
+    </div>
+
+</section>
+
+  
+
+
+</div>
+    <!-- CONTENEDOR DONDE EL JS CARGARÁ LAS APUESTAS -->
+    <section class="matches-grid" id="matchesGrid">
+    </section>
+</main>
+
+<!-- MODAL LOGOUT -->
+<div class="logout-modal" id="logoutModal">
+    <div class="logout-box">
+        <h3>Confirmación de cierre de sesión</h3>
+        <p>Al cerrar sesión, finalizará su acceso actual a la plataforma.</p>
+
+        <div class="logout-actions">
+            <button class="btn-cancel" id="cancelLogout">Cancelar</button>
+            <button class="btn-confirm" id="confirmLogout">Cerrar sesión</button>
+        </div>
+    </div>
+</div>
+
+<!-- MENSAJE INFORMATIVO -->
+    <section class="alert-box">
+        <span class="material-symbols-rounded">info</span>
+        <p>
+            Esta sección es únicamente informativa. Las apuestas mostradas corresponden a registros previamente realizados y no pueden ser modificadas.
+        </p>
+    </section>
+
+<footer>
+    <p>© 2026 Fondo de Empleados FESANCHO - Plataforma Mundialista</p>
+</footer>
+
+</body>
+</html>

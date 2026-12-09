@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Completar registro | Polla Mundialista 2026</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/registro.css') }}">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/logo2.png') }}?v=2">
+</head>
+<body class="registro-page">
+
+    <div class="gold-particles"></div>
+    <div class="blur-bg-overlay"></div>
+
+    <main class="registro-container">
+        <div class="spotlight"></div>
+
+        <section class="registro-panel">
+
+            <!-- HEADER -->
+            <div class="registro-header">
+                <div class="registro-badge">
+                    <span class="material-symbols-rounded">emoji_events</span>
+                    Polla Mundialista 2026 - FESANCHO
+                </div>
+                <h2>Completa tu registro</h2>
+                <p class="registro-sub">Usuario verificado</p>
+                <div class="registro-email-pill">
+                    <span class="material-symbols-rounded">mail</span>
+                    {{ correo }}
+                </div>
+            </div>
+
+            <!-- FORM -->
+            <form id="registroForm"
+                  method="post"
+                  action="{{ url_for('routes.guardar_registro') }}"
+                  class="registro-form">
+                <input type="hidden" name="correo" value="{{ correo }}">
+
+                <!-- ── Datos personales ── -->
+                <div class="form-section-label">
+                    <span class="material-symbols-rounded">person</span>
+                    Datos personales
+                </div>
+
+                <!-- Cédula: type=text + inputmode=numeric para bloquear letras -->
+                <div class="input-field">
+                    <div class="input-wrapper">
+                        <span class="input-icon material-symbols-rounded">badge</span>
+                        <input
+                            type="text"
+                            inputmode="numeric"
+                            pattern="\d*"
+                            name="cedula"
+                            id="cedula"
+                            autocomplete="off"
+                            maxlength="12"
+                            placeholder=" "
+                            required>
+                        <label for="cedula">Cédula de ciudadanía</label>
+                        <span class="input-status material-symbols-rounded" id="status-cedula"></span>
+                    </div>
+                    <span class="field-hint">
+                        <span class="material-symbols-rounded">info</span>
+                        Solo números · Sin puntos ni guiones · 5 a 12 dígitos
+                    </span>
+                </div>
+
+                <!-- Celular -->
+                <div class="input-field">
+                    <div class="input-wrapper">
+                        <span class="input-icon material-symbols-rounded">phone_android</span>
+                        <input
+                            type="text"
+                            inputmode="numeric"
+                            pattern="\d*"
+                            name="telefono"
+                            id="telefono"
+                            autocomplete="tel"
+                            maxlength="10"
+                            placeholder=" "
+                            required>
+                        <label for="telefono">Celular</label>
+                        <span class="input-status material-symbols-rounded" id="status-telefono"></span>
+                    </div>
+                    <span class="field-hint">
+                        <span class="material-symbols-rounded">info</span>
+                        10 dígitos · Debe empezar por 3 · Ej: 3001234567
+                    </span>
+                </div>
+
+                <!-- ── Seguridad ── -->
+                <div class="form-section-label" style="margin-top:4px">
+                    <span class="material-symbols-rounded">lock</span>
+                    Seguridad
+                </div>
+
+                <!-- Contraseña -->
+                <div class="input-field">
+                    <div class="input-wrapper">
+                        <span class="input-icon material-symbols-rounded">lock</span>
+                        <input
+                            type="password"
+                            name="password"
+                            id="password"
+                            autocomplete="new-password"
+                            placeholder=" "
+                            required>
+                        <label for="password">Contraseña</label>
+                        <button type="button" class="toggle-password" aria-label="Mostrar contraseña">
+                            <span class="material-symbols-rounded">visibility</span>
+                        </button>
+                    </div>
+                    <div class="strength-wrap">
+                        <div class="strength-bar">
+                            <span class="sb" id="sb1"></span>
+                            <span class="sb" id="sb2"></span>
+                            <span class="sb" id="sb3"></span>
+                            <span class="sb" id="sb4"></span>
+                        </div>
+                        <span class="strength-label" id="strengthLabel">—</span>
+                    </div>
+                    <span class="field-hint">
+                        <span class="material-symbols-rounded">info</span>
+                        Mínimo 6 caracteres · Una mayúscula · Un número
+                    </span>
+                </div>
+
+                <!-- Confirmar contraseña -->
+                <div class="input-field">
+                    <div class="input-wrapper">
+                        <span class="input-icon material-symbols-rounded">lock</span>
+                        <input
+                            type="password"
+                            name="confirm_password"
+                            id="confirm_password"
+                            autocomplete="new-password"
+                            placeholder=" "
+                            required>
+                        <label for="confirm_password">   Confirmar contraseña</label>
+                        <button type="button" class="toggle-password" aria-label="Mostrar contraseña">
+                            <span class="material-symbols-rounded">visibility</span>
+                        </button>
+                    </div>
+                    <span class="match-indicator" id="matchIndicator"></span>
+                </div>
+
+                <button type="submit" class="btn-submit">
+                    <span class="material-symbols-rounded">how_to_reg</span>
+                    Finalizar registro
+                </button>
+            </form>
+        </section>
+    </main>
+
+    <!-- MODAL CONFIRMACIÓN -->
+    <div id="confirmModal" class="confirm-modal" role="dialog" aria-modal="true">
+        <div class="confirm-box">
+            <div class="confirm-icon-wrap">
+                <span class="material-symbols-rounded">verified</span>
+            </div>
+            <h3>¿Tus datos son correctos?</h3>
+            <p>Revisa la información antes de continuar.<br>Una vez guardada no podrás modificarla fácilmente.</p>
+            <div class="confirm-summary" id="confirmSummary"></div>
+            <div class="confirm-buttons">
+                <button id="confirmYes" class="btn-confirm">
+                    <span class="material-symbols-rounded">check_circle</span> Sí, guardar
+                </button>
+                <button id="confirmNo" class="btn-cancel">
+                    <span class="material-symbols-rounded">edit</span> Revisar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/registro.js') }}"></script>
+</body>
+</html>
